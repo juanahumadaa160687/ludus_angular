@@ -18,21 +18,12 @@ export class Producto {
     currency: 'CLP'
   })
 
-  producto_id: string;
-
-  productos:[{}];
 
   producto: any;
 
   constructor(private router: RouterOutlet, private activatedRoute: ActivatedRoute) {
-    this.producto_id = this.activatedRoute.snapshot.params['id'];
-    this.productos = getItem('productos');
-    this.producto = this.productos.find((producto: any) => producto.guid === this.producto_id);
-    console.log(this.producto);
+    let producto_id = this.activatedRoute.snapshot.params['id'];
+    let productos = getItem('productos') || [];
+    this.producto = productos.find((producto: any) => producto.guid === producto_id) || {};
   }
-
-
-
-
-
 }

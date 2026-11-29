@@ -6,11 +6,6 @@
     border-radius: 25px;
     background-color: var(--color-surface-a10);
 
-    h5{
-      font-size: var(--font-size-title);
-      font-weight: var(--font-weight-title);
-    }
-
     .form-control{
       background-color: transparent;
       color: var(--color-primary-a10);

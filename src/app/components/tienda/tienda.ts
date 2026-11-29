@@ -1,4 +1,4 @@
-import {Component, inject} from '@angular/core';
+import {Component} from '@angular/core';
 import {RouterLink, RouterOutlet} from '@angular/router';
 import {getItem} from '../../utils/storage';
 
@@ -18,12 +18,11 @@ export class Tienda {
     currency: 'CLP'
   })
 
-  productos = getItem('productos');
+  productos = getItem('productos') || [];
 
   sale_products = this.productos.filter((producto: any) => producto.sale === true);
 
   constructor(private router: RouterOutlet) {
-    console.log(JSON.stringify(this.sale_products));
   }
 
 }

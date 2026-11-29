@@ -1,5 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { PasswordReset } from './password-reset';
+import {provideRouter, RouterOutlet} from '@angular/router';
 
 describe('PasswordReset', () => {
   let component: PasswordReset;
@@ -8,6 +9,9 @@ describe('PasswordReset', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [PasswordReset],
+      providers: [
+        {provide: RouterOutlet, useValue: {} },
+      ]
     }).compileComponents();
 
     fixture = TestBed.createComponent(PasswordReset);

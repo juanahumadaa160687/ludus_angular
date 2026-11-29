@@ -46,11 +46,6 @@
         color: var(--color-error-a0);
       }
 
-      h5{
-        font-size: var(--font-size-subtitle);
-        font-weight: var(--font-weight-header);
-      }
-
       #old-price{
         text-decoration: line-through;
       }

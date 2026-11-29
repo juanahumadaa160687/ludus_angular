@@ -2,7 +2,7 @@
   <div class="container-fluid md:container my-9" id="sign-up-container">
     <div class="container-fluid p-5 md:p-8" id="first-container">
       <div class="container-fluid d-flex justify-content-start align-items-center">
-        <h5 class="text-center md:text-start">Registro de Usuario</h5>
+        <h1 class="text-center md:text-start">Registro de Usuario</h1>
       </div>
       <div class="container-fluid d-flex justify-content-center md:justify-content-end align-items-center">
         <p>¿Ya tienes cuenta? <a href="/sign-in">Inicia Sesión</a></p>
@@ -14,6 +14,10 @@
           <input type="text" placeholder="Ingresa tu nombre" id="firstName" name="firstName" class="form-control" formControlName="firstName" [ngClass]="{'is-valid border border-success': signUpForm.get('firstName')?.valid && signUpForm.get('firstName')?.touched, 'is-invalid border border-danger': signUpForm.get('firstName')?.invalid && signUpForm.get('firstName')?.touched}" />
           @if (signUpForm.get('firstName')?.hasError('required') && signUpForm.get('firstName')?.touched) {
             <div class="invalid-feedback"><i class="bi bi-exclamation-circle-fill"></i> Este campo es obligatorio.</div>
+          } @else if (signUpForm.get('firstName')?.hasError('validName') && signUpForm.get('firstName')?.touched) {
+            <div class="invalid-feedback"><i class="bi bi-exclamation-circle-fill"></i> El nombre sólo permite letras.</div>
+          }@else if (signUpForm.get('firstName')?.hasError('noTrailingSpaces') && signUpForm.get('firstName')?.touched) {
+            <div class="invalid-feedback"><i class="bi bi-exclamation-circle-fill"></i> Ingresa un nombre válido.</div>
           } @else {
             <div class="valid-feedback"><i class="bi bi-check-circle-fill"></i> Se ve bien.</div>
           }
@@ -24,6 +28,10 @@
           <input type="text" placeholder="Ingresa tu apellido" id="lastName" name="lastName" class="form-control" formControlName="lastName" [ngClass]="{'is-valid border border-success': signUpForm.get('lastName')?.valid && signUpForm.get('lastName')?.touched, 'is-invalid border border-danger': signUpForm.get('lastName')?.invalid && signUpForm.get('lastName')?.touched}" />
           @if (signUpForm.get('lastName')?.hasError('required') && signUpForm.get('lastName')?.touched) {
             <div class="invalid-feedback"><i class="bi bi-exclamation-circle-fill"></i> Este campo es obligatorio.</div>
+          } @else if (signUpForm.get('lastName')?.hasError('validName') && signUpForm.get('lastName')?.touched) {
+            <div class="invalid-feedback"><i class="bi bi-exclamation-circle-fill"></i> El apellido sólo permite letras.</div>
+          } @else if (signUpForm.get('lastName')?.hasError('noTrailingSpaces') && signUpForm.get('lastName')?.touched) {
+            <div class="invalid-feedback"><i class="bi bi-exclamation-circle-fill"></i> Ingresa un apellido válido.</div>
           } @else {
             <div class="valid-feedback"><i class="bi bi-check-circle-fill"></i> Se ve bien.</div>
           }
@@ -64,6 +72,8 @@
           <input type="text" placeholder="Ingresa un nombre de usuario" id="username" name="username" class="form-control" formControlName="username" [ngClass]="{'is-valid border border-success': signUpForm.get('username')?.valid && signUpForm.get('username')?.touched, 'is-invalid border border-danger': signUpForm.get('username')?.invalid && signUpForm.get('username')?.touched}" />
           @if (signUpForm.get('username')?.hasError('required') && signUpForm.get('username')?.touched) {
             <div class="invalid-feedback"><i class="bi bi-exclamation-circle-fill"></i> Este campo es obligatorio.</div>
+          } @else if (signUpForm.get('username')?.hasError('validUsername') && signUpForm.get('username')?.touched) {
+            <div class="invalid-feedback"><i class="bi bi-exclamation-circle-fill"></i> El nombre de usuario sólo permite letras, números y guiones bajos.</div>
           } @else {
             <div class="valid-feedback"><i class="bi bi-check-circle-fill"></i> Se ve bien.</div>
           }
@@ -74,12 +84,14 @@
           <input type="password" placeholder="Ingresa una contraseña" id="password" name="password" class="form-control" formControlName="password" [ngClass]="{'is-valid border border-success': signUpForm.get('password')?.valid && signUpForm.get('password')?.touched, 'is-invalid border border-danger': signUpForm.get('password')?.invalid && signUpForm.get('password')?.touched}" />
           @if (signUpForm.get('password')?.hasError('required') && signUpForm.get('password')?.touched) {
             <div class="invalid-feedback"><i class="bi bi-exclamation-circle-fill"></i> Este campo es obligatorio.</div>
-          } @else if (signUpForm.get('password')?.hasError('minLength') && signUpForm.get('password')?.touched) {
-            <div class="invalid-feedback"><i class="bi bi-exclamation-circle-fill"></i> La contraseña debe tener al menos 6 caracteres.</div>
-          } @else if (signUpForm.get('password')?.hasError('maLength') && signUpForm.get('password')?.touched) {
-            <div class="invalid-feedback"><i class="bi bi-exclamation-circle-fill"></i> La contraseña debe tener un máximo de 18 caracteres.</div>
-          } @else if (signUpForm.get('password')?.hasError('pattern') && signUpForm.get('password')?.touched) {
-            <div class="invalid-feedback"><i class="bi bi-exclamation-circle-fill"></i> La contraseña debe tener al menos una mayúscula, una minúscula y un dígito.</div>
+          } @else if (signUpForm.get('password')?.hasError('hasNoUpperCase') && signUpForm.get('password')?.touched) {
+            <div class="invalid-feedback"><i class="bi bi-exclamation-circle-fill"></i> La contraseña debe tener al menos una mayúscula.</div>
+          } @else if (signUpForm.get('password')?.hasError('hasNoLowerCase') && signUpForm.get('password')?.touched) {
+            <div class="invalid-feedback"><i class="bi bi-exclamation-circle-fill"></i> La contraseña debe tener al menos una minúscula.</div>
+          } @else if (signUpForm.get('password')?.hasError('hasNoNumber') && signUpForm.get('password')?.touched) {
+            <div class="invalid-feedback"><i class="bi bi-exclamation-circle-fill"></i> La contraseña debe tener al menos un dígito.</div>
+          } @else if (signUpForm.get('password')?.hasError('minLengthMaxLength') && signUpForm.get('password')?.touched) {
+            <div class="invalid-feedback"><i class="bi bi-exclamation-circle-fill"></i> La contraseña debe tener entre 6 y 18 caracteres.</div>
           } @else {
             <div class="valid-feedback"><i class="bi bi-check-circle-fill"></i> Se ve bien.</div>
           }
@@ -98,7 +110,7 @@
 
         <div class="col-12 gap-5 d-flex flex-column md:flex-row justify-content-center md:justify-content-end align-items-center">
           <button type="submit" class="cta-button">Enviar</button>
-          <button type="reset" class="primary-button">Limpiar</button>
+          <button type="button" class="primary-button" (click)="clearForm()">Limpiar</button>
         </div>
 
       </form>

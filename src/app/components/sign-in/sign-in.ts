@@ -1,12 +1,13 @@
 import { Component } from '@angular/core';
-import {Router, RouterOutlet} from "@angular/router";
+import {Router, RouterLink, RouterOutlet} from "@angular/router";
 import {FormBuilder, FormGroup, ReactiveFormsModule, Validators} from '@angular/forms';
 import {getItem, saveSessionStorage} from '../../utils/storage';
 
 @Component({
   imports: [
     RouterOutlet,
-    ReactiveFormsModule
+    ReactiveFormsModule,
+    RouterLink
   ],
   selector: 'app-sign-in',
   styleUrl: './sign-in.css',
@@ -18,18 +19,18 @@ export class SignIn {
 
   constructor(private routerOutlet: RouterOutlet, private formBuilder: FormBuilder, private router: Router) {
     this.signInForm = this.formBuilder.group({
-      email: ['', [Validators.required, Validators.email]],
+      username: ['', Validators.required],
       password: ['', Validators.required]
     })
   }
 
   onSubmit() {
 
+    let usuarios = getItem('usuarios') || [];
+
+    let usuario: any = usuarios.find((user: any) => user.username === this.signInForm.value.username);
+
     if (this.signInForm.valid) {
-
-      let usuarios = getItem('usuarios');
-
-      let usuario = usuarios.find((user: any) => user.email === this.signInForm.value.email);
 
       if (usuario && usuario.password === this.signInForm.value.password) {
         saveSessionStorage('usuario', usuario)
@@ -38,5 +39,9 @@ export class SignIn {
 
       }
     }
+  }
+
+  clearForm() {
+    this.signInForm.reset();
   }
 }

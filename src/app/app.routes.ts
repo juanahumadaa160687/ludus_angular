@@ -6,6 +6,12 @@ import {Producto} from './components/producto/producto';
 import {SignIn} from './components/sign-in/sign-in';
 import {SignUp} from './components/sign-up/sign-up';
 import {UserProfile} from './components/user-profile/user-profile';
+import {JuegosMesa} from './components/juegos-mesa/juegos-mesa';
+import {JuegosCartas} from './components/juegos-cartas/juegos-cartas';
+import {JuegosRol} from './components/juegos-rol/juegos-rol';
+import {Accesorios} from './components/accesorios/accesorios';
+import {PasswordRecovery} from './components/password-recovery/password-recovery';
+import {PasswordReset} from './components/password-reset/password-reset';
 
 export const routes: Routes = [
 
@@ -31,22 +37,22 @@ export const routes: Routes = [
   },
   {
     path: 'juegos-mesa',
-    component: Tienda,
+    component: JuegosMesa,
     title: 'Juegos de Mesa'
   },
   {
-    path: 'juegos-de-cartas',
-    component: Tienda,
+    path: 'juegos-cartas',
+    component: JuegosCartas,
     title: 'Juegos de Cartas'
   },
   {
-    path: 'juegos-de-rol',
-    component: Tienda,
+    path: 'juegos-rol',
+    component: JuegosRol,
     title: 'Juegos de Rol'
   },
   {
     path: 'accesorios',
-    component: Tienda,
+    component: Accesorios,
     title: 'Accesorios'
   },
   {
@@ -63,6 +69,16 @@ export const routes: Routes = [
     path: 'profile',
     component: UserProfile,
     title: 'Ludus Arcanus Store'
+  },
+  {
+    path: 'password-recovery/:user',
+    component: PasswordRecovery,
+    title: 'Recuperar Contraseña'
+  },
+  {
+    path: 'password-reset',
+    component: PasswordReset,
+    title: 'Restablecer Contraseña'
   },
   {
     path: '**',

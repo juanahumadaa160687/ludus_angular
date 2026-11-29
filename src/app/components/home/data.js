@@ -170,15 +170,15 @@ export let products = [
     "image": "pokemon_charizard.webp"
   }, {
     "guid": "177b52ee-cdd2-4541-9878-819f4a6f2e9a",
-    "name": "Pokemon TCG: Masbosstiff Ex Showcase",
+    "name": "Pokemon TCG: Mabosstiff Ex Showcase",
     "category": "juegos-cartas",
-    "description": "¡Masbosstiff ex es un Pokémon tipo Agua que puede ser un gran aliado en tu baraja! Evoluciona de Masbosstiff y usa su habilidad y ataque para dominar el campo de batalla. Este conjunto también incluye 5 paquetes de refuerzo Pokémon TCG y una tarjeta lenticular de gran tamaño con el propio Pokémon.",
+    "description": "¡Mabosstiff ex es un Pokémon tipo Agua que puede ser un gran aliado en tu baraja! Evoluciona de Mabosstiff y usa su habilidad y ataque para dominar el campo de batalla. Este conjunto también incluye 5 paquetes de refuerzo Pokémon TCG y una tarjeta lenticular de gran tamaño con el propio Pokémon.",
     "brand": "The Pokémon Company",
     "stock": 0,
     "price": 20990,
     "sale": false,
     "discount": 0,
-    "image": "pokemon_masbosstiff.webp"
+    "image": "pokemon_mabosstiff.webp"
   }, {
     "guid": "8559e3e6-10f3-430c-910d-56faa8ca7f9d",
     "name": "Pokemon TCG: Lucario Ex Figure Collection",

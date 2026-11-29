@@ -4,7 +4,14 @@ import {FormBuilder, FormGroup, ReactiveFormsModule, Validators} from '@angular/
 import { Style, Avatar } from '@dicebear/core';
 import definition from '@dicebear/styles/pixelbot.json';
 import {NgClass} from '@angular/common';
-import {futureDate, minAge, passwordNotMatch} from '../../utils/validators';
+import {
+  futureDate, hasNoLowerCase, hasNoNumber,
+  hasNoUpperCase,
+  minAge, minLengthMaxLength,
+  noTrailingSpaces,
+  passwordNotMatch, validName,
+  validUsername
+} from '../../utils/validators';
 import {getItem, saveItem} from '../../utils/storage';
 
 @Component({
@@ -23,8 +30,22 @@ export class SignUp {
 
   constructor(private router_outlet: RouterOutlet, private router: Router, private formBuilder: FormBuilder) {
     this.signUpForm = this.formBuilder.group({
-      firstName: ['', Validators.required],
-      lastName: ['', Validators.required],
+      firstName: ['', {
+        validators: [
+          Validators.required,
+          noTrailingSpaces(),
+          validName()
+        ],
+      }],
+
+      lastName: ['', {
+        validators: [
+          Validators.required,
+          noTrailingSpaces(),
+          validName()
+        ],
+      }],
+
       birthday: ['', {
         validators: [
           Validators.required,
@@ -32,22 +53,30 @@ export class SignUp {
           futureDate()
         ],
       }],
+
       email: ['', {
         validators: [
           Validators.required,
           Validators.email
         ],
-        updateOn: 'blur'
       }],
-      username: ['', Validators.required],
+      username: ['', {
+        validators: [
+          Validators.required,
+          validUsername()
+        ]
+      }],
+
       password: ['', {
         validators: [
           Validators.required,
-          Validators.minLength(6),
-          Validators.maxLength(18),
-          Validators.pattern('^[a-zA-Z0-9]+$')
+          minLengthMaxLength(6, 18),
+          hasNoUpperCase(),
+          hasNoLowerCase(),
+          hasNoNumber(),
         ],
       }],
+
       confirmPassword: ['', {
         validators: [
           Validators.required,
@@ -90,8 +119,15 @@ export class SignUp {
 
       saveItem('usuarios', usuarios)
 
+      this.signUpForm.reset()
+
       this.router.navigate(['/sign-in'])
 
     }
   }
+
+  clearForm() {
+    this.signUpForm.reset()
+  }
+
 }

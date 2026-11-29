@@ -4,19 +4,18 @@
   min-height: 60dvh;
   padding: 60px;
   display: grid;
-  place-items: center;
+  justify-content: start;
+  align-items: center;
+  position: relative;
 
-  h1{
-    font-size: var(--font-size-hero);
-    font-weight: var(--font-weight-hero);
-    font-family: var(--font-family-hero), sans-serif;
-    margin: 0;
-  }
+  #hero-content{
+    position: absolute;
+    top: 65%;
+    left: 5%;
 
-  p{
-    font-size: var(--font-size-body);
-    font-weight: var(--font-weight-body);
-    width: 60%;
+    #hero-buttons{
+      margin-top: 24px;
+    }
   }
 }
 
@@ -24,9 +23,7 @@
 @media only screen and (max-width: 600px) {
   #hero {
     min-height: 100dvh;
-    p {
-      width: 100%;
-    }
+
     .cta-button{
       width: 100%;
     }
@@ -38,9 +35,7 @@
   #hero {
     justify-items: center;
     min-height: 100dvh;
-    p {
-      width: 100%;
-    }
+
     #hero-buttons{
       display: flex;
       justify-content: center;
@@ -59,9 +54,7 @@
   #hero {
     justify-items: center;
     min-height: 100dvh;
-    p {
-      width: 100%;
-    }
+
     #hero-buttons{
       display: flex;
       justify-content: center;
@@ -80,9 +73,7 @@
   #hero {
     justify-items: center;
     min-height: 100dvh;
-    p {
-      width: 60%;
-    }
+
     #hero-buttons{
       display: flex;
       justify-content: start;
@@ -100,9 +91,7 @@
   #hero {
     justify-items: center;
     min-height: 100dvh;
-    p {
-      width: 60%;
-    }
+
     #hero-buttons{
       display: flex;
       justify-content: start;

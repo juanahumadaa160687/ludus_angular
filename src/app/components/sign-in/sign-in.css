@@ -2,8 +2,12 @@
   display: grid;
   justify-content: center;
   align-items: center;
-  width: 25%;
+  width: 30%;
   margin: 5rem auto;
+
+  #sign-in-header{
+    margin: 2rem auto;
+  }
 
   #first-container{
     display: grid;
@@ -14,11 +18,6 @@
     padding: 44px 20px;
     border-radius: 15px;
     background-color: var(--color-surface-a10);
-
-    h5{
-      font-size: var(--font-size-title);
-      font-weight: var(--font-weight-title);
-    }
 
     .form-control{
       background-color: transparent;

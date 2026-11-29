@@ -56,23 +56,6 @@
   /** Links hover */
   --link-hover-color: var(--color-accent-a10);
 
-  /** Fuentes */
-  --font-size-hero: 48px;
-  --font-weight-hero: Bolder;
-  --font-family-hero: 'Arial Black';
-
-  --font-weight-title: Bold;
-  --font-family-title: 'Arial Black';
-  --font-size-title: 32px;
-
-  --font-size-subtitle: 28px;
-  --font-weight-subtitle: Bold;
-
-  --font-size-header: 20px;
-  --font-weight-header: Bold;
-
-  --font-weight-body: Regular;
-  --font-size-body: 16px;
 }
 
 body{
@@ -83,9 +66,41 @@ body{
   padding: 0;
 }
 
+h1{
+  font-size: 49px;
+  font-weight: bold;
+}
+
+h2{
+  font-size: 39px;
+  font-weight: bold;
+}
+
+h3{
+  font-size: 31px;
+  font-weight: bold;
+}
+
+h4{
+  font-size: 25px;
+  font-weight: bold;
+}
+
+h5{
+  font-size: 20px;
+  font-weight: bold;
+}
+
+p{
+  font-size: 16px;
+  font-weight: normal;
+}
+
 a{
   color: var(--link-color);
   text-decoration: none;
+  font-size: 16px;
+  font-weight: bold;
 
   &:hover{
     color: var(--link-hover-color);
