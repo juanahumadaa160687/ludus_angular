@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import {Router, RouterLink, RouterOutlet} from "@angular/router";
 import {FormBuilder, FormGroup, ReactiveFormsModule, Validators} from '@angular/forms';
 import {getItem, saveSessionStorage} from '../../utils/storage';
+import Swal from 'sweetalert2';
 
 @Component({
   imports: [
@@ -34,9 +35,19 @@ export class SignIn {
 
       if (usuario && usuario.password === this.signInForm.value.password) {
         saveSessionStorage('usuario', usuario)
-        this.router.navigate(['/tienda']);
+        if (usuario.role === 'administrador') {
+          this.router.navigate(['/admin']);
+        } else {
+          this.router.navigate(['/tienda']);
+        }
       } else{
-
+        Swal.fire({
+          icon: 'error',
+          title: 'Error',
+          text: 'Usuario o contraseña incorrectos',
+          confirmButtonText: 'Aceptar',
+          theme: 'dark'
+        })
       }
     }
   }

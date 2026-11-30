@@ -12,6 +12,7 @@ import {JuegosRol} from './components/juegos-rol/juegos-rol';
 import {Accesorios} from './components/accesorios/accesorios';
 import {PasswordRecovery} from './components/password-recovery/password-recovery';
 import {PasswordReset} from './components/password-reset/password-reset';
+import {AdminDashboard} from './components/admin-dashboard/admin-dashboard';
 
 export const routes: Routes = [
 
@@ -71,12 +72,17 @@ export const routes: Routes = [
     title: 'Ludus Arcanus Store'
   },
   {
-    path: 'password-recovery/:user',
+    path: 'admin',
+    component: AdminDashboard,
+    title: 'Panel de Administración'
+  },
+  {
+    path: 'password-recovery',
     component: PasswordRecovery,
     title: 'Recuperar Contraseña'
   },
   {
-    path: 'password-reset',
+    path: 'reset-password/:user',
     component: PasswordReset,
     title: 'Restablecer Contraseña'
   },

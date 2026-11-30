@@ -88,6 +88,8 @@ export class SignUp {
 
   onSubmit() {
 
+    let usuarios = getItem('usuarios')
+
     let style = new Style(definition);
     let avatar = new Avatar(style, {
       "tags": [
@@ -111,10 +113,9 @@ export class SignUp {
         username: this.signUpForm.value.username,
         password: this.signUpForm.value.password,
         avatar_img: user_avatar,
-        role: 'usuario'
+        role: 'cliente'
       }
 
-      let usuarios = getItem('usuarios')
       usuarios.push(newUser)
 
       saveItem('usuarios', usuarios)

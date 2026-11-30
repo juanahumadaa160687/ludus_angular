@@ -10,11 +10,13 @@ import {
 } from '../../utils/validators';
 import {getItem, saveItem} from '../../utils/storage';
 import Swal from 'sweetalert2';
+import {NgClass} from '@angular/common';
 
 @Component({
   imports: [
     RouterOutlet,
-    ReactiveFormsModule
+    ReactiveFormsModule,
+    NgClass
   ],
   selector: 'app-password-reset',
   styleUrl: '../password-recovery/password-recovery.css',

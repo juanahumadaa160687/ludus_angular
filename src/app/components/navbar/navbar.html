@@ -13,29 +13,29 @@
           </div>
           <div class="drawer-body mb-2 md:mb-0">
             <ul class="nav navbar-nav me-auto">
-              <li class="nav-item">
-                <a class="nav-link" aria-current="page" routerLink="/home">Home</a>
-              </li>
-              <li class="nav-item">
-                <button class="nav-link" type="button" data-bs-toggle="menu" aria-expanded="false" id="dropdownMenuButton">
-                  Tienda <i class="bi bi-caret-down-fill"></i>
-                </button>
-                <div class="menu">
-                  <a class="menu-item" routerLink="/juegos-mesa">Juegos de Mesa</a>
-                  <a class="menu-item" routerLink="/juegos-cartas">Juegos de Cartas</a>
-                  <a class="menu-item" routerLink="/juegos-rol">Juegos de Rol</a>
-                  <a class="menu-item" routerLink="/accesorios">Accesorios</a>
-                  <hr class="menu-divider">
-                  <a class="menu-item" aria-current="page" href="/tienda">Ofertas</a>
-                </div>
-              </li>
-              @if (usuario){
+              @if (usuario.role === 'cliente'){
+                <li class="nav-item">
+                  <a class="nav-link" aria-current="page" routerLink="/home">Home</a>
+                </li>
+                <li class="nav-item">
+                  <button class="nav-link" type="button" data-bs-toggle="menu" aria-expanded="false" id="dropdownMenuButton">
+                    Tienda <i class="bi bi-caret-down-fill"></i>
+                  </button>
+                  <div class="menu">
+                    <a class="menu-item" routerLink="/juegos-mesa">Juegos de Mesa</a>
+                    <a class="menu-item" routerLink="/juegos-cartas">Juegos de Cartas</a>
+                    <a class="menu-item" routerLink="/juegos-rol">Juegos de Rol</a>
+                    <a class="menu-item" routerLink="/accesorios">Accesorios</a>
+                    <hr class="menu-divider">
+                    <a class="menu-item" aria-current="page" href="/tienda">Ofertas</a>
+                  </div>
+                </li>
                 <li class="nav-item" id="user-avatar">
                   <a routerLink="/profile" class="nav-link">
-                  <span class="avatar">
-                    <img class="avatar-img" src="{{ usuario.avatar_img }}" alt="avatar del usuario" width="40" height="40" />
-                     Bienvenido {{ usuario.first_name }} {{ usuario.last_name }}
-                  </span>
+                    <span class="avatar">
+                      <img class="avatar-img" src="{{ usuario.avatar_img }}" alt="avatar del usuario" width="40" height="40" />
+                       Bienvenido {{ usuario.first_name }} {{ usuario.last_name }}
+                    </span>
                   </a>
                 </li>
                 <li class="nav-item d-none">
@@ -46,7 +46,27 @@
                 <li>
                   <a class="nav-link" role="button" (click)="signOut()">Cerrar Sesión</a>
                 </li>
-              }@else{
+              } @else if (usuario.role === 'administrador'){
+                <li>
+                  <a class="nav-link" role="button" (click)="signOut()">Cerrar Sesión</a>
+                </li>
+              } @else{
+                <li class="nav-item">
+                  <a class="nav-link" aria-current="page" routerLink="/home">Home</a>
+                </li>
+                <li class="nav-item">
+                  <button class="nav-link" type="button" data-bs-toggle="menu" aria-expanded="false" id="dropdownMenuButton">
+                    Tienda <i class="bi bi-caret-down-fill"></i>
+                  </button>
+                  <div class="menu">
+                    <a class="menu-item" routerLink="/juegos-mesa">Juegos de Mesa</a>
+                    <a class="menu-item" routerLink="/juegos-cartas">Juegos de Cartas</a>
+                    <a class="menu-item" routerLink="/juegos-rol">Juegos de Rol</a>
+                    <a class="menu-item" routerLink="/accesorios">Accesorios</a>
+                    <hr class="menu-divider">
+                    <a class="menu-item" aria-current="page" href="/tienda">Ofertas</a>
+                  </div>
+                </li>
                 <li class="nav-item">
                   <a class="nav-link" aria-current="page" routerLink="/sign-in">Ingresar</a>
                 </li>

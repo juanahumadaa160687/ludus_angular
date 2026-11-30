@@ -83,3 +83,7 @@
     }
   }
 }
+
+span{
+  color: var(--color-primary-a10);
+}

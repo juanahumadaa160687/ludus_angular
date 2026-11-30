@@ -16,11 +16,12 @@ export class Navbar {
 
   constructor(private router: Router) {}
 
-  usuario = getSessionStorage('usuario');
+  usuario = getSessionStorage('usuario') || {};
 
   signOut(){
     clearSessionStorage()
 
-    this.router.navigate(['/home']);
+    this.router.navigate(['/home'])
+      .then(window.location.reload);
   }
 }

@@ -8,8 +8,9 @@ export let users = [
     "address": "2988 Melvin Way",
     "username": "ckinghorne0",
     "password": "iH8+W@~7wD",
-    "role": "usuario",
-    "avatar_img": "https://api.dicebear.com/10.x/pixelbot/svg?tags=animation&seed=e44e2ed9"
+    "role": "cliente",
+    "avatar_img": "https://api.dicebear.com/10.x/pixelbot/svg?tags=animation&seed=e44e2ed9",
+    "fecha_registro": "22/07/2026"
   }, {
     "guid": "732e2705-3688-4375-8613-2f9cd325479d",
     "first_name": "Judi",
@@ -19,8 +20,9 @@ export let users = [
     "address": "65326 Maywood Road",
     "username": "jgoman1",
     "password": "kM4&W_Yn}9fEd2w",
-    "role": "usuario",
-    "avatar_img": "https://api.dicebear.com/10.x/pixelbot/svg?tags=animation&seed=732e2705"
+    "role": "cliente",
+    "avatar_img": "https://api.dicebear.com/10.x/pixelbot/svg?tags=animation&seed=732e2705",
+    "fecha_registro": "10/05/2026"
   }, {
     "guid": "de6a8a5e-b9cc-43a9-be45-6068b88c1508",
     "first_name": "Norri",
@@ -30,8 +32,9 @@ export let users = [
     "address": "69746 Vahlen Road",
     "username": "nclac2",
     "password": "mJ3{ZPGs,=",
-    "role": "usuario",
-    "avatar_img": "https://api.dicebear.com/10.x/pixelbot/svg?tags=animation&seed=de6a8a5e"
+    "role": "cliente",
+    "avatar_img": "https://api.dicebear.com/10.x/pixelbot/svg?tags=animation&seed=de6a8a5e",
+    "fecha_registro": "15/09/2026"
   }, {
     "guid": "3dc4a75a-9fad-4047-bcf9-397f28dd61f7",
     "first_name": "Forester",
@@ -42,7 +45,8 @@ export let users = [
     "username": "fpfeffle3",
     "password": "fQ9'PdA)VuP",
     "role": "administrador",
-    "avatar_img": "https://api.dicebear.com/10.x/pixelbot/svg?tags=animation&seed=3dc4a75a"
+    "avatar_img": "https://api.dicebear.com/10.x/pixelbot/svg?tags=animation&seed=3dc4a75a",
+    "fecha_registro": "10/10/2026"
   }, {
     "guid": "658b0f85-16e2-47b3-84dd-9bc960a13b12",
     "first_name": "Nicoli",
@@ -53,7 +57,8 @@ export let users = [
     "username": "ntowe4",
     "password": "dG8>=#B.Evje",
     "role": "administrador",
-    "avatar_img": "https://api.dicebear.com/10.x/pixelbot/svg?tags=animation&seed=658b0f85"
+    "avatar_img": "https://api.dicebear.com/10.x/pixelbot/svg?tags=animation&seed=658b0f85",
+    "fecha_registro": "11/11/2026"
   }
 ]
 
@@ -118,7 +123,7 @@ export let products = [
     "name": "Catan Base",
     "category": "juegos-mesa",
     "description": "Pocos juegos combinan la emoción de la estrategia, el comercio inteligente y la construcción como Los Colonos de Catan. Este galardonado juego de mesa ofrece una mecánica innovadora que atraerá incluso al jugador más exigente.",
-    "brand": "",
+    "brand": "Devir",
     "stock": 0,
     "price": 36990,
     "sale": false,
