@@ -56,6 +56,9 @@ export class PasswordReset {
     });
   }
 
+  /*
+  * @description función que recibe el nuevo password, si es valido, modifica el password del usuario y lo lleva a iniciar sesión nuevamente
+  */
   onSubmit() {
 
     if (this.passwordResetForm.valid) {
@@ -91,6 +94,9 @@ export class PasswordReset {
     }
   }
 
+  /*
+  * @description función que permite limpiar el formulario
+  */
   clearForm() {
     this.passwordResetForm.reset();
   }

@@ -16,11 +16,19 @@ import {FormControl, FormGroup, FormsModule, ReactiveFormsModule} from '@angular
 })
 export class Producto {
 
+  /*
+  * @description permite el cambio a formato moneda chilena
+  * @param recibe como parámetro una variable de tipo number
+  * @returns regresa un elemento con formato moneda ($0.000)
+  */
   currency_format = new Intl.NumberFormat('es-CL', {
     style: 'currency',
     currency: 'CLP'
   })
 
+  /*
+  * @description formulario que recoge la cantidad de producto seleccionada
+  */
   cantidadForm = new FormGroup({
     cantidad: new FormControl(1)
   })
@@ -36,11 +44,17 @@ export class Producto {
   }
 
   ngOnInit() {
+    /*
+    * @description suscripción a los cambios en el valor de la cantidad de producto
+    */
     this.cantidadForm.valueChanges.subscribe(change => {
       this.cantidad = change.cantidad || 1
     })
   }
 
+  /*
+  * @description función que permite agregar un producto al carro de compras
+  */
   addToCart(){
 
     let shoppingCart = getSessionStorage('cart') || [];

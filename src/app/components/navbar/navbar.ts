@@ -18,6 +18,9 @@ export class Navbar {
 
   usuario = getSessionStorage('usuario') || {};
 
+  /*
+  * @description función para cerrar sesión
+  */
   signOut(){
     clearSessionStorage()
     window.location.href="/home";

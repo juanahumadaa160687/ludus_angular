@@ -23,6 +23,9 @@ export class PasswordRecovery {
     });
   }
 
+  /*
+  * @description función que recibe el email ingresado, si es valido, busca al usuario que corresponde con el email y pasa al cambio de password, enviando en la url el identificador del usuario
+  */
   onSubmit() {
     if (this.passwordRecoveryForm.valid) {
       let usuarios = getItem('usuarios') || [];
@@ -56,6 +59,9 @@ export class PasswordRecovery {
     }
   }
 
+  /*
+  * @description función que permite limpiar el formulario
+  */
   clearForm() {
     this.passwordRecoveryForm.reset();
   }

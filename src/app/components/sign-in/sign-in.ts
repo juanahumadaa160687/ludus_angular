@@ -25,6 +25,9 @@ export class SignIn {
     })
   }
 
+  /*
+  * @description función que permite iniciar sesión en la página, si los datos son válidos y el usuario es cliente, será redirigido a la tienda, si es administrador, irá a su dashboard
+  */
   onSubmit() {
 
     let usuarios = getItem('usuarios') || [];
@@ -53,6 +56,9 @@ export class SignIn {
     }
   }
 
+  /*
+  * @description función que permite limpiar el formulario
+  */
   clearForm() {
     this.signInForm.reset();
   }

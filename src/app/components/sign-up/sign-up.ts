@@ -88,6 +88,9 @@ export class SignUp {
     })
   }
 
+  /*
+  * @description función que permite registrar al usuario en la página, si la información es válida, lo enviará a iniciar sesión.
+  */
   onSubmit() {
 
     let usuarios = getItem('usuarios')
@@ -130,6 +133,9 @@ export class SignUp {
     }
   }
 
+  /*
+  * @description función que permite limpiar el formulario
+  */
   clearForm() {
     this.signUpForm.reset()
   }

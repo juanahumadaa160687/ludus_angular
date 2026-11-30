@@ -20,6 +20,9 @@ export class UserProfile {
 
   usuario = getSessionStorage('usuario') || {};
 
+  /*
+  * @description formulario que recoge la información editable del usuario
+  */
   editUserForm = new FormGroup({
     firstName: new FormControl(this.usuario.first_name, [validName, noTrailingSpaces]),
     lastName: new FormControl(this.usuario.last_name, [validName, noTrailingSpaces]),
@@ -40,6 +43,9 @@ export class UserProfile {
   constructor(private router: RouterOutlet) {}
 
   ngOnInit() {
+    /*
+    * @description suscripción a los cambios en los valores del formulario de edición de usuario
+    */
     this.editUserForm.valueChanges.subscribe(change => {
       this.nombre = change.firstName;
       this.apellido = change.lastName;
@@ -51,6 +57,9 @@ export class UserProfile {
     })
   }
 
+  /*
+  * @description función que recibe los datos modificados y si estos son validos, actualiza la página
+  */
   onSubmit() {
     if (this.editUserForm.valid) {
       let usuarios = getItem('usuarios')
@@ -73,6 +82,9 @@ export class UserProfile {
     }
   }
 
+  /*
+  * @description función que da de baja al usuario
+  */
   deleteClient(){
     let users = getItem('usuarios')
 
