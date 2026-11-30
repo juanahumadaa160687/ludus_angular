@@ -36,9 +36,10 @@ export class SignIn {
       if (usuario && usuario.password === this.signInForm.value.password) {
         saveSessionStorage('usuario', usuario)
         if (usuario.role === 'administrador') {
-          this.router.navigate(['/admin']);
+
+          window.location.href = '/admin';
         } else {
-          this.router.navigate(['/tienda']);
+          window.location.href = '/tienda';
         }
       } else{
         Swal.fire({

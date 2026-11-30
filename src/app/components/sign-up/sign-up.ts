@@ -46,6 +46,8 @@ export class SignUp {
         ],
       }],
 
+      address: ['', {}],
+
       birthday: ['', {
         validators: [
           Validators.required,
@@ -113,7 +115,8 @@ export class SignUp {
         username: this.signUpForm.value.username,
         password: this.signUpForm.value.password,
         avatar_img: user_avatar,
-        role: 'cliente'
+        role: 'cliente',
+        fecha_registro: new Date()
       }
 
       usuarios.push(newUser)

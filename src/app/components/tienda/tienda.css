@@ -72,7 +72,7 @@
 
     #description{
       display: -webkit-box;
-      -webkit-line-clamp: 4;
+      -webkit-line-clamp: 3;
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
@@ -169,4 +169,17 @@ a{
     transform: translateZ(0);
     opacity: 1;
   }
+}
+
+form{
+  width: 60%;
+}
+
+label{
+  color: var(--color-primary-a10);
+}
+
+input{
+  background-color: transparent;
+  color: var(--color-primary-a10);
 }

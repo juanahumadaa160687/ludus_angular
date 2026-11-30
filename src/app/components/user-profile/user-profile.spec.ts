@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { UserProfile } from './user-profile';
-import {provideRouter, RouterOutlet} from '@angular/router';
+import {ActivatedRoute, provideRouter, RouterOutlet} from '@angular/router';
 
 describe('UserProfile', () => {
   let component: UserProfile;
@@ -11,6 +11,7 @@ describe('UserProfile', () => {
       imports: [UserProfile],
       providers: [
         {provide: RouterOutlet, useValue: {} },
+        {provide: ActivatedRoute, useValue: {} },
       ]
     }).compileComponents();
 

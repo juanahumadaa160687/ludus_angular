@@ -33,9 +33,9 @@
         <div class="d-flex justify-content-end align-items-center w-100">
           @if(producto.stock > 10){
             <p id="stock-normal">Quedan {{ producto.stock }} unidades</p>
-          } @else if (producto.stock < 10 && producto.stock > 5){
+          } @else if (producto.stock < 10 && producto.stock > 1){
             <p id="stock-bajo">Quedan {{ producto.stock }} unidades</p>
-          }@else {
+          }@else if (producto.stock === 0) {
             <p id="sin-stock">Producto sin stock</p>
           }
         </div>
@@ -50,14 +50,23 @@
               <p class="me-4 mb-0" id="old-price">{{ currency_format.format(producto.price) }}</p>
               <p id="descuento" class="mb-0">-{{ producto.discount }}%</p>
             </div>
-            <h5>{{ currency_format.format(producto.price - producto.price * producto.discount/100) }}</h5>
+            <h3>{{ currency_format.format(producto.price - producto.price * producto.discount/100) }}</h3>
           } @else {
             <h5>{{ currency_format.format(producto.price) }}</h5>
           }
         </div>
+        <div class="d-flex justify-content-center md:justify-content-start text-center md:text-start">
+          <form action="" [formGroup]="cantidadForm">
+            <label for="cantidad" class="form-label">Cantidad</label>
+            <input type="number" id="cantidad" class="form-control" formControlName="cantidad">
+          </form>
+        </div>
         <div id="buttons-container">
-          <button class="primary-button btn-solid"><i class="bi bi-cart-plus"></i> Agregar al Carrito</button>
-          <button class="cta-button btn-solid">Comprar</button>
+          @if(producto.stock > 0) {
+            <button class="cta-button" (click)="addToCart()"><i class="bi bi-cart-plus"></i> Agregar al Carrito</button>
+          } @else {
+            <button class="disabled-button"><i class="bi bi-cart-plus"></i> Agregar al Carrito</button>
+          }
         </div>
       </div>
     </div>

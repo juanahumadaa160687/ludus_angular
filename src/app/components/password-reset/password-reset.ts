@@ -75,7 +75,7 @@ export class PasswordReset {
           theme: 'dark'
         }).then((result) => {
           if (result.isConfirmed) {
-            this.router.navigate(['/sign-in']);
+            window.location.href = '/sign-in';
           }
         })
 

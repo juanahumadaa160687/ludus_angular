@@ -1,1 +1,19 @@
-<p>not-found works!</p>
+<router-outlet>
+  <br>
+  <br>
+  <div class="container-fluid">
+    <div class="container">
+      <img ngSrc="img/not-found.svg" alt="error 404" class="img-fluid mx-auto d-block" width="200" height="200">
+      <br>
+      <h1 class="text-center">Página no encontrada</h1>
+      <br>
+      <p class="text-center">Lo sentimos, la página que estás buscando no existe.</p>
+      <br>
+      <div class="text-center">
+        <button routerLink="/home" class="cta-button">Volver al inicio</button>
+      </div>
+    </div>
+  </div>
+  <br>
+  <br>
+</router-outlet>

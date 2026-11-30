@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { SignIn } from './sign-in';
-import {provideRouter, RouterOutlet} from '@angular/router';
+import {ActivatedRoute, provideRouter, RouterOutlet} from '@angular/router';
 import {it} from 'vitest';
 
 describe('SignIn', () => {
@@ -12,6 +12,7 @@ describe('SignIn', () => {
       imports: [SignIn],
       providers: [
         {provide: RouterOutlet, useValue: {} },
+        {provide: ActivatedRoute, useValue: {} },
       ]
     }).compileComponents();
 

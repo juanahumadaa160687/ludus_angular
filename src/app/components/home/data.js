@@ -345,7 +345,7 @@ export let products = [
     "category": "accesorios",
     "description": "Os traemos uno de nuestros mayores éxitos de venta, el modelo Sidekick, en una versión profesional mejorada. El modelo Sidekick PRO 100+ XL es una caja para mazos de calidad prémium, diseñada específicamente para el popular formato Commander de Magic: The Gathering™. ",
     "brand": "",
-    "stock": 5,
+    "stock": 0,
     "price": 34990,
     "sale": true,
     "discount": 10,
@@ -419,81 +419,29 @@ export let products = [
   }
 ]
 
-export let regiones = [
+export let shoppingCart = [
   {
-    "region": "Selecciona tu Región",
-    "comunas": []
+    "guid": "ca77dcc4-e464-4bf6-ba29-abad9a326fae",
+    "name": "Alien: El Juego de Rol - Dados de Tensión",
+    "category": "accesorios",
+    "image": "dados_alien.webp",
+    "price": 16990,
+    "qty": 1
   },
   {
-    "region": "Arica y Parinacota",
-    "comunas": ["Selecciona tu ciudad", "Arica", "Camarones", "Putre", "General Lagos"]
+    "guid": "8bb3600e-8451-4a0d-ab97-dc3dde589440",
+    "name": "Pokemon TCG: Baraja de Combate Deluxe Ninetales",
+    "category": "juegos-cartas",
+    "image": "pokemon_ninetales.webp",
+    "price": 24990,
+    "qty": 1
   },
   {
-    "region": "Tarapacá",
-    "comunas": ["Selecciona tu ciudad", "Iquique", "Alto Hospicio", "Pozo Almonte", "Camiña", "Colchane", "Huara", "Pica"]
-  },
-  {
-    "region": "Antofagasta",
-    "comunas": ["Selecciona tu ciudad", "Antofagasta", "Mejillones", "Sierra Gorda", "Taltal", "Calama", "Ollagüe", "San Pedro de Atacama", "Tocopilla", "María Elena"]
-  },
-  {
-    "region": "Atacama",
-    "comunas": ["Selecciona tu ciudad", "Copiapó", "Caldera", "Tierra Amarilla", "Chañaral", "Diego de Almagro", "Vallenar", "Alto del Carmen", "Freirina", "Huasco"]
-  },
-  {
-    "region": "Coquimbo",
-    "comunas": ["Selecciona tu ciudad", "La Serena", "Coquimbo", "Andacollo", "La Higuera", "Paiguano", "Vicuña", "Illapel", "Canela", "Los Vilos", "Salamanca", "Ovalle", "Combarbalá", "Monte Patria", "Punitaqui", "Río Hurtado"]
-  },
-  {
-    "region": "Valparaíso",
-    "comunas": ["Selecciona tu ciudad", "Valparaíso", "Casablanca", "Concón", "Juan Fernández", "Puchuncaví", "Quintero", "Viña del Mar", "Isla de Pascua", "Los Andes", "Calle Larga", "Rinconada", "San Esteban", "La Ligua", "Cabildo", "Papudo", "Petorca", "Zapallar", "Quillota", "Calera", "Hijuelas", "La Cruz", "Nogales", "San Antonio", "Algarrobo", "Cartagena", "El Quisco", "El Tabo", "Santo Domingo", "San Felipe", "Catemu", "Llaillay", "Panquehue", "Putaendo", "Santa María", "Quilpué", "Limache", "Olmué", "Villa Alemana"]
-  },
-  {
-    "region": "Región del Libertador Gral. Bernardo O’Higgins",
-    "comunas": ["Selecciona tu ciudad", "Rancagua", "Codegua", "Coinco", "Coltauco", "Doñihue", "Graneros", "Las Cabras", "Machalí", "Malloa", "Mostazal", "Olivar", "Peumo", "Pichidegua", "Quinta de Tilcoco", "Rengo", "Requínoa", "San Vicente", "Pichilemu", "La Estrella", "Litueche", "Marchihue", "Navidad", "Paredones", "San Fernando", "Chépica", "Chimbarongo", "Lolol", "Nancagua", "Palmilla", "Peralillo", "Placilla", "Pumanque", "Santa Cruz"]
-  },
-  {
-    "region": "Región del Maule",
-    "comunas": ["Selecciona tu ciudad", "Talca", "Constitución", "Curepto", "Empedrado", "Maule", "Pelarco", "Pencahue", "Río Claro", "San Clemente", "San Rafael", "Cauquenes", "Chanco", "Pelluhue", "Curicó", "Hualañé", "Licantén", "Molina", "Rauco", "Romeral", "Sagrada Familia", "Teno", "Vichuquén", "Linares", "Colbún", "Longaví", "Parral", "Retiro", "San Javier", "Villa Alegre", "Yerbas Buenas"]
-  },
-  {
-    "region": "Región de Ñuble",
-    "comunas": ["Selecciona tu ciudad", "Cobquecura", "Coelemu", "Ninhue", "Portezuelo", "Quirihue", "Ránquil", "Treguaco", "Bulnes", "Chillán Viejo", "Chillán", "El Carmen", "Pemuco", "Pinto", "Quillón", "San Ignacio", "Yungay", "Coihueco", "Ñiquén", "San Carlos", "San Fabián", "San Nicolás"]
-  },
-  {
-    "region": "Región del Biobío",
-    "comunas": ["Selecciona tu ciudad", "Concepción", "Coronel", "Chiguayante", "Florida", "Hualqui", "Lota", "Penco", "San Pedro de la Paz", "Santa Juana", "Talcahuano", "Tomé", "Hualpén", "Lebu", "Arauco", "Cañete", "Contulmo", "Curanilahue", "Los Álamos", "Tirúa", "Los Ángeles", "Antuco", "Cabrero", "Laja", "Mulchén", "Nacimiento", "Negrete", "Quilaco", "Quilleco", "San Rosendo", "Santa Bárbara", "Tucapel", "Yumbel", "Alto Biobío"]
-  },
-  {
-    "region": "Región de la Araucanía",
-    "comunas": ["Selecciona tu ciudad", "Temuco", "Carahue", "Cunco", "Curarrehue", "Freire", "Galvarino", "Gorbea", "Lautaro", "Loncoche", "Melipeuco", "Nueva Imperial", "Padre las Casas", "Perquenco", "Pitrufquén", "Pucón", "Saavedra", "Teodoro Schmidt", "Toltén", "Vilcún", "Villarrica", "Cholchol", "Angol", "Collipulli", "Curacautín", "Ercilla", "Lonquimay", "Los Sauces", "Lumaco", "Purén", "Renaico", "Traiguén", "Victoria"]
-  },
-  {
-    "region": "Región de Los Ríos",
-    "comunas": ["Selecciona tu ciudad", "Valdivia", "Corral", "Lanco", "Los Lagos", "Máfil", "Mariquina", "Paillaco", "Panguipulli", "La Unión", "Futrono", "Lago Ranco", "Río Bueno"]
-  },
-  {
-    "region": "Región de Los Lagos",
-    "comunas": ["Selecciona tu ciudad", "Puerto Montt", "Calbuco", "Cochamó", "Fresia", "Frutillar", "Los Muermos", "Llanquihue", "Maullín", "Puerto Varas", "Castro", "Ancud", "Chonchi", "Curaco de Vélez", "Dalcahue", "Puqueldón", "Queilén", "Quellón", "Quemchi", "Quinchao", "Osorno", "Puerto Octay", "Purranque", "Puyehue", "Río Negro", "San Juan de la Costa", "San Pablo", "Chaitén", "Futaleufú", "Hualaihué", "Palena"]
-  },
-  {
-    "region": "Región Aisén del Gral. Carlos Ibáñez del Campo",
-    "comunas": ["Selecciona tu ciudad", "Coihaique", "Lago Verde", "Aisén", "Cisnes", "Guaitecas", "Cochrane", "O’Higgins", "Tortel", "Chile Chico", "Río Ibáñez"]
-  },
-  {
-    "region": "Región de Magallanes y de la Antártica Chilena",
-    "comunas": ["Selecciona tu ciudad", "Punta Arenas", "Laguna Blanca", "Río Verde", "San Gregorio", "Cabo de Hornos (Ex Navarino)", "Antártica", "Porvenir", "Primavera", "Timaukel", "Natales", "Torres del Paine"]
-  },
-  {
-    "region": "Región Metropolitana de Santiago",
-    "comunas": ["Selecciona tu ciudad", "Cerrillos", "Cerro Navia", "Conchalí", "El Bosque", "Estación Central", "Huechuraba", "Independencia", "La Cisterna", "La Florida", "La Granja", "La Pintana", "La Reina", "Las Condes", "Lo Barnechea", "Lo Espejo", "Lo Prado", "Macul", "Maipú", "Ñuñoa", "Pedro Aguirre Cerda", "Peñalolén", "Providencia", "Pudahuel", "Quilicura", "Quinta Normal", "Recoleta", "Renca", "Santiago", "San Joaquín", "San Miguel", "San Ramón", "Vitacura", "Puente Alto", "Pirque", "San José de Maipo", "Colina", "Lampa", "Tiltil", "San Bernardo", "Buin", "Calera de Tango", "Paine", "Melipilla", "Alhué", "Curacaví", "María Pinto", "San Pedro", "Talagante", "El Monte", "Isla de Maipo", "Padre Hurtado", "Peñaflor"]
+    "guid": "0cc82262-0c75-400d-a6fc-0c1bf7ae9032",
+    "name": "Catan – El despertar de la humanidad",
+    "category": "juegos-mesa",
+    "image": "catan_despertar.webp",
+    "price": 64990,
+    "qty": 1
   }
 ]
-
-//sessionStorage.clear()
-//
-//localStorage.setItem("usuarios", JSON.stringify(users))
-//
-//localStorage.setItem("productos", JSON.stringify(products))
-//
-//localStorage.setItem("regiones", JSON.stringify(regiones))

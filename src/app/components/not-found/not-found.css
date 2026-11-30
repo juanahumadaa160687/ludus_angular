@@ -1,0 +1,11 @@
+.container-fluid{
+  min-height: 45vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+h1, p{
+  color: var(--color-primary-a10);
+}

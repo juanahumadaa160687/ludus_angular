@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { PasswordRecovery } from './password-recovery';
-import {provideRouter, RouterOutlet} from '@angular/router';
+import {ActivatedRoute, provideRouter, RouterOutlet} from '@angular/router';
 
 describe('PasswordRecovery', () => {
   let component: PasswordRecovery;
@@ -11,6 +11,7 @@ describe('PasswordRecovery', () => {
       imports: [PasswordRecovery],
       providers: [
         {provide: RouterOutlet, useValue: {} },
+        {provide: ActivatedRoute, useValue: {} },
       ]
     }).compileComponents();
 

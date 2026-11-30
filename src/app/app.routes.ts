@@ -13,6 +13,10 @@ import {Accesorios} from './components/accesorios/accesorios';
 import {PasswordRecovery} from './components/password-recovery/password-recovery';
 import {PasswordReset} from './components/password-reset/password-reset';
 import {AdminDashboard} from './components/admin-dashboard/admin-dashboard';
+import {Cart} from './components/cart/cart';
+import {Terminos} from './components/terminos/terminos';
+import {Privacidad} from './components/privacidad/privacidad';
+import {Envios} from './components/envios/envios';
 
 export const routes: Routes = [
 
@@ -62,6 +66,11 @@ export const routes: Routes = [
     title: 'Iniciar Sesión'
   },
   {
+    path: 'cart',
+    component: Cart,
+    title: 'Carrito de Compras'
+  },
+  {
     path: 'sign-up',
     component: SignUp,
     title: 'Registrarse'
@@ -85,6 +94,21 @@ export const routes: Routes = [
     path: 'reset-password/:user',
     component: PasswordReset,
     title: 'Restablecer Contraseña'
+  },
+  {
+    path: 'terminos-condiciones',
+    component: Terminos,
+    title: 'Terminos y Condiciones'
+  },
+  {
+    path: 'politica-privacidad',
+    component: Privacidad,
+    title: 'Política de Privacidad'
+  },
+  {
+    path: 'condiciones-envio',
+    component: Envios,
+    title: 'Condiciones de Envío'
   },
   {
     path: '**',

@@ -4,7 +4,7 @@
       <div class="card" style="width: 25rem;">
         <div class="card-body">
           <img src="{{usuario.avatar_img}}" class="card-img rounded-circle" alt="">
-          <h5 class="mt-4 mb-0 card-title">{{usuario.first_name + ' ' + usuario.last_name}}</h5>
+          <h5 class="mt-4 mb-0 card-title text-center">{{usuario.first_name + ' ' + usuario.last_name}}</h5>
         </div>
         <ul class="list-group list-group-flush">
           <li class="list-group-item">Email: {{usuario.email}}</li>
@@ -13,7 +13,10 @@
           <li class="list-group-item">Dirección de Despacho: {{usuario.address}}</li>
         </ul>
         <div class="card-body">
-          <button class="btn-solid theme-danger w-100" id="btn-eliminar">Eliminar Cuenta</button>
+          <button class="btn-solid theme-secondary w-100" id="btn-password" routerLink="/reset-password/{{usuario.guid}}">Cambiar Contraseña</button>
+        </div>
+        <div class="card-body">
+          <button class="btn-solid theme-danger w-100" id="btn-eliminar" (click)="deleteClient()">Eliminar Cuenta</button>
         </div>
       </div>
     </div>
@@ -58,40 +61,51 @@
       </div>
 
       <div class="col-12">
-        <form class="row g-3" action="" id="edit-user-form" data-bs-validate novalidate>
+        <form class="row g-3" action="" id="edit-user-form" [formGroup]="editUserForm" (ngSubmit)="onSubmit()" data-bs-validate novalidate>
           <div class="sign-container col-12 lg:col-6">
-            <label for="name">Nombre</label>
-            <input type="text" id="name" class="form-control" aria-describedby="name-validation" autocomplete="on" />
-            <div id="name-validation" class="invalid-feedback"></div>
+            <label for="name" class="form-label">Nombre</label>
+            <input type="text" placeholder="Ingresa tu nombre" id="firstName" name="firstName" class="form-control" formControlName="firstName" [ngClass]="{'is-valid border border-success': editUserForm.get('firstName')?.valid && editUserForm.get('firstName')?.touched, 'is-invalid border border-danger': editUserForm.get('firstName')?.invalid && editUserForm.get('firstName')?.touched}" />
+            @if (editUserForm.get('firstName')?.hasError('validName') && editUserForm.get('firstName')?.touched) {
+              <div class="invalid-feedback"><i class="bi bi-exclamation-circle-fill"></i> El nombre sólo permite letras.</div>
+            }@else if (editUserForm.get('firstName')?.hasError('noTrailingSpaces') && editUserForm.get('firstName')?.touched) {
+              <div class="invalid-feedback"><i class="bi bi-exclamation-circle-fill"></i> Ingresa un nombre válido.</div>
+            }
           </div>
           <div class="sign-container col-12 lg:col-6">
-            <label for="lastname">Apellido</label>
-            <input type="text" id="lastname" class="form-control" aria-describedby="lastname-validation" autocomplete="on" />
-            <div id="lastname-validation" class="invalid-feedback"></div>
+            <label for="lastname" class="form-label">Apellido</label>
+            <input type="text" placeholder="Ingresa tu apellido" id="lastName" name="lastName" class="form-control" formControlName="lastName" [ngClass]="{'is-valid border border-success': editUserForm.get('lastName')?.valid && editUserForm.get('lastName')?.touched, 'is-invalid border border-danger': editUserForm.get('lastName')?.invalid && editUserForm.get('lastName')?.touched}" />
+            @if (editUserForm.get('lastName')?.hasError('validName') && editUserForm.get('lastName')?.touched) {
+              <div class="invalid-feedback"><i class="bi bi-exclamation-circle-fill"></i> El apellido sólo permite letras.</div>
+            } @else if (editUserForm.get('lastName')?.hasError('noTrailingSpaces') && editUserForm.get('lastName')?.touched) {
+              <div class="invalid-feedback"><i class="bi bi-exclamation-circle-fill"></i> Ingresa un apellido válido.</div>
+            }
           </div>
           <div class="sign-container col-12 lg:col-4">
-            <label for="email">Correo Electrónico</label>
-            <input type="email" id="email" class="form-control" aria-describedby="email-validation" autocomplete="on" />
-            <div id="email-validation" class="invalid-feedback"></div>
+            <label for="email" class="form-label">Correo Electrónico</label>
+            <input type="email" placeholder="email@example.com" id="email" name="email" class="form-control" formControlName="email" [ngClass]="{'is-valid border border-success': editUserForm.get('email')?.valid && editUserForm.get('email')?.touched, 'is-invalid border border-danger': editUserForm.get('email')?.invalid && editUserForm.get('email')?.touched}" />
+            @if (editUserForm.get('email')?.hasError('email') && editUserForm.get('email')?.touched){
+              <div class="invalid-feedback"><i class="bi bi-exclamation-circle-fill"></i> Ingresa un correo válido</div>
+            }
           </div>
           <div class="sign-container col-12 lg:col-4">
-            <label for="username">Nombre de Usuario</label>
-            <input type="text" id="username" class="form-control" aria-describedby="username-validation" autocomplete="on"/>
-            <div id="username-validation" class="invalid-feedback"></div>
+            <label for="username" class="form-label">Nombre de Usuario</label>
+            <input type="text" placeholder="Ingresa un nombre de usuario" id="username" name="username" class="form-control" formControlName="username" [ngClass]="{'is-valid border border-success': editUserForm.get('username')?.valid && editUserForm.get('username')?.touched, 'is-invalid border border-danger': editUserForm.get('username')?.invalid && editUserForm.get('username')?.touched}" />
+            @if (editUserForm.get('username')?.hasError('validUsername') && editUserForm.get('username')?.touched) {
+              <div class="invalid-feedback"><i class="bi bi-exclamation-circle-fill"></i> El nombre de usuario sólo permite letras, números y guiones bajos.</div>
+            }
           </div>
           <div class="sign-container col-12 lg:col-4">
-            <label for="birthday">Fecha de Nacimiento</label>
-            <div class="form-control form-adorn form-adorn-end">
-              <div class="form-adorn-icon">
-                <i class="bi bi-calendar3"></i>
-              </div>
-              <input type="text" id="birthday" class="form-ghost" data-bs-toggle="datepicker" autocomplete="off" placeholder="Seleccione una fecha..." aria-describedby="birthday-validation" data-bs-placement="right" />
-            </div>
-            <div id="birthday-validation" class="invalid-feedback"></div>
+            <label for="birthday" class="form-label">Fecha de Nacimiento</label>
+            <input type="text" placeholder="Ingresa tu fecha de nacimiento" class="form-control" id="birthday" data-bs-toggle="datepicker" autocomplete="off" formControlName="birthday" [ngClass]="{'is-valid border border-success': editUserForm.get('birthday')?.valid && editUserForm.get('birthday')?.touched, 'is-invalid border border-danger': editUserForm.get('birthday')?.invalid && editUserForm.get('birthday')?.touched}">
+            @if (editUserForm.get('birthday')?.hasError('minAge') && editUserForm.get('birthday')?.touched){
+              <div class="invalid-feedback"><i class="bi bi-exclamation-circle-fill"></i> Debes ser mayor de 13 años para suscribirte.</div>
+            } @else if (editUserForm.get('birthday')?.hasError('futureDate') && editUserForm.get('birthday')?.touched) {
+              <div class="invalid-feedback"><i class="bi bi-exclamation-circle-fill"></i> No puedes ingresar una fecha del futuro</div>
+            }
           </div>
           <div class="sign-container col-12">
             <label for="address">Dirección de Despacho</label>
-            <input type="text" id="address" class="form-control" autocomplete="on" />
+            <input type="text" placeholder="Ingresa una dirección de despacho" id="address" name="address" class="form-control" formControlName="address" />
           </div>
           <div class="d-flex justify-content-end align-items-center my-4 lg:my-8 gap-2 lg:gap-5 pt-3 lg:pt-5">
             <button class="primary-button" type="reset">Limpiar</button>

@@ -20,8 +20,6 @@ export class Navbar {
 
   signOut(){
     clearSessionStorage()
-
-    this.router.navigate(['/home'])
-      .then(window.location.reload);
+    window.location.href="/home";
   }
 }

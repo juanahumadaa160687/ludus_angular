@@ -116,7 +116,7 @@ a{
   font-size: 1rem;
   transition: background-color 0.3s;
   border-radius: 10px;
-  width: 200px;
+  width: 250px;
 
   &:hover{
     background-color: var(--cta-button-hover-background);
@@ -133,7 +133,7 @@ a{
   transition: background-color 0.3s;
   border-radius: 10px;
   cursor: not-allowed;
-  width: 200px;
+  width: 250px;
 }
 
 .primary-button{
@@ -144,7 +144,7 @@ a{
   font-size: 1rem;
   transition: background-color 0.3s;
   border-radius: 10px;
-  width: 200px;
+  width: 250px;
 
   &:hover{
     background-color: var(--primary-button-hover-background);

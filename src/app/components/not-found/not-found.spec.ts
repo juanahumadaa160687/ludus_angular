@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { NotFound } from './not-found';
-import {provideRouter, RouterOutlet} from '@angular/router';
+import {ActivatedRoute, provideRouter, RouterOutlet} from '@angular/router';
 
 describe('NotFound', () => {
   let component: NotFound;
@@ -11,6 +11,7 @@ describe('NotFound', () => {
       imports: [NotFound],
       providers: [
         {provide: RouterOutlet, useValue: {} },
+        {provide: ActivatedRoute, useValue: {} },
       ]
     }).compileComponents();
 

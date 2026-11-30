@@ -30,24 +30,24 @@
                     <a class="menu-item" aria-current="page" href="/tienda">Ofertas</a>
                   </div>
                 </li>
+                <li class="nav-item">
+                  <a class="nav-link" aria-current="page" routerLink="/cart">
+                    <i class="bi bi-cart4"></i>
+                  </a>
+                </li>
                 <li class="nav-item" id="user-avatar">
                   <a routerLink="/profile" class="nav-link">
                     <span class="avatar">
                       <img class="avatar-img" src="{{ usuario.avatar_img }}" alt="avatar del usuario" width="40" height="40" />
-                       Bienvenido {{ usuario.first_name }} {{ usuario.last_name }}
                     </span>
+                    Bienvenido {{ usuario.first_name }} {{ usuario.last_name }}
                   </a>
                 </li>
-                <li class="nav-item d-none">
-                  <a class="nav-link position-relative" aria-current="page" routerLink="#">
-                    <i class="bi bi-cart4"></i>
-                  </a>
-                </li>
-                <li>
+                <li class="nav-item">
                   <a class="nav-link" role="button" (click)="signOut()">Cerrar Sesión</a>
                 </li>
               } @else if (usuario.role === 'administrador'){
-                <li>
+                <li class="nav-item">
                   <a class="nav-link" role="button" (click)="signOut()">Cerrar Sesión</a>
                 </li>
               } @else{
@@ -66,6 +66,11 @@
                     <hr class="menu-divider">
                     <a class="menu-item" aria-current="page" href="/tienda">Ofertas</a>
                   </div>
+                </li>
+                <li class="nav-item d-none">
+                  <a class="nav-link" aria-current="page" routerLink="/cart">
+                    <i class="bi bi-cart4"></i>
+                  </a>
                 </li>
                 <li class="nav-item">
                   <a class="nav-link" aria-current="page" routerLink="/sign-in">Ingresar</a>
