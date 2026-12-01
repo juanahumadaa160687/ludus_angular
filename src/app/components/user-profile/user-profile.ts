@@ -52,8 +52,7 @@ export class UserProfile {
       this.correo = change.email;
       this.nombreUsuario = change.username;
       this.fechaNacimiento = change.birthday;
-      this.direccion = change.birthday;
-      console.log(this.apellido)
+      this.direccion = change.address;
     })
   }
 

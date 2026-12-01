@@ -126,9 +126,7 @@ export class SignUp {
 
       saveItem('usuarios', usuarios)
 
-      this.signUpForm.reset()
-
-      this.router.navigate(['/sign-in'])
+      window.location.href='/sign-in'
 
     }
   }

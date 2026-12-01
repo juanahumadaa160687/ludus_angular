@@ -44,7 +44,7 @@
 
         <div class="md:col-4">
           <label for="birthday" class="form-label">Fecha de Nacimiento</label>
-          <input type="text" placeholder="Ingresa tu fecha de nacimiento" class="form-control" id="birthday" data-bs-toggle="datepicker" autocomplete="off" formControlName="birthday" [ngClass]="{'is-valid border border-success': signUpForm.get('birthday')?.valid && signUpForm.get('birthday')?.touched, 'is-invalid border border-danger': signUpForm.get('birthday')?.invalid && signUpForm.get('birthday')?.touched}">
+          <input type="date" placeholder="Ingresa tu fecha de nacimiento" class="form-control" id="birthday" formControlName="birthday" [ngClass]="{'is-valid border border-success': signUpForm.get('birthday')?.valid && signUpForm.get('birthday')?.touched, 'is-invalid border border-danger': signUpForm.get('birthday')?.invalid && signUpForm.get('birthday')?.touched}">
           @if (signUpForm.get('birthday')?.hasError('required') && signUpForm.get('birthday')?.touched) {
             <div class="invalid-feedback"><i class="bi bi-exclamation-circle-fill"></i> Este campo es obligatorio.</div>
           } @else if (signUpForm.get('birthday')?.hasError('minAge') && signUpForm.get('birthday')?.touched){

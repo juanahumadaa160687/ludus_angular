@@ -1,0 +1,1141 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>ludus-arcanus-angular documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">ludus-arcanus-angular documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search">
+    <input type="text" placeholder="Type to search">
+    <button type="button"
+        class="search-input-clear"
+        aria-label="Clear search"
+        data-search-input-clear>&times;</button>
+</div>
+            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content component">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Components</li>
+  <li class="breadcrumb-item"
+  >
+  JuegosMesa</li>
+</ol>
+
+<div class="io-file io-file-path" data-compodoc="entity-file-path">
+    <span class="icon ion-ios-document" aria-hidden="true"></span>
+    <code>src/app/components/juegos-mesa/juegos-mesa.ts</code>
+</div>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#api" class="nav-link"
+                role="tab" id="api-tab" data-bs-toggle="tab" data-link="api">API</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" class="nav-link"
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+        <li class="nav-item">
+            <a href="#templateData" class="nav-link"
+                role="tab" id="templateData-tab" data-bs-toggle="tab" data-link="template">Template</a>
+        </li>
+        <li class="nav-item">
+            <a href="#styleData" class="nav-link"
+                role="tab" id="styleData-tab" data-bs-toggle="tab" data-link="style">Styles</a>
+        </li>
+        <li class="nav-item">
+            <a href="#tree" class="nav-link"
+                role="tab" id="tree-tab" data-bs-toggle="tab" data-link="dom-tree">DOM Tree</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+
+
+
+
+<section data-compodoc="block-metadata">
+    <h3>Metadata</h3>
+    <table class="table table-sm table-hover metadata">
+        <tbody>
+
+            <tr>
+                <td class="col-md-3">changeDetection</td>
+                <td class="col-md-9"><code>ChangeDetectionStrategy.OnPush</code></td>
+            </tr>
+
+
+
+
+
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">selector</td>
+                <td class="col-md-9"><code>app-juegos-mesa</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">standalone</td>
+                <td class="col-md-9"><code>true</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">imports</td>
+                <td class="col-md-9">
+                        <div>        <code><a href="https://angular.dev/api/router/RouterOutlet" target="_blank" >RouterOutlet</a></code>
+</div>
+                        <div>        <code><a href="https://angular.dev/api/router/RouterLink" target="_blank" >RouterLink</a></code>
+</div>
+                        <div>        <code><a href="https://angular.dev/api/forms/FormsModule" target="_blank" >FormsModule</a></code>
+</div>
+                        <div>        <code><a href="https://angular.dev/api/forms/ReactiveFormsModule" target="_blank" >ReactiveFormsModule</a></code>
+</div>
+                </td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">styleUrls</td>
+                <td class="col-md-9"><code>../tienda/tienda.css</code></td>
+            </tr>
+
+
+
+
+            <tr>
+                <td class="col-md-3">templateUrl</td>
+                <td class="col-md-9"><code>./juegos-mesa.html</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">styleUrl</td>
+                <td class="col-md-9"><code>../tienda/tienda.css</code></td>
+            </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+        <section data-compodoc="block-relationships">
+            <h3>Relationships</h3>
+
+            <div class="row pt-3">
+                <div class="col-sm-6">
+                    <h4>Used by</h4>
+                        <p class="comment"><i>No results matching.</i></p>
+                </div>
+
+                <div class="col-sm-6">
+                    <h4>Depends on</h4>
+                        <ul class="list-unstyled relationships-list">
+                                <li>
+                                            <code><a href="https://angular.dev/api/router/RouterOutlet" target="_blank" >RouterOutlet</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="https://angular.dev/api/router/RouterLink" target="_blank" >RouterLink</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="https://angular.dev/api/forms/FormsModule" target="_blank" >FormsModule</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="https://angular.dev/api/forms/ReactiveFormsModule" target="_blank" >ReactiveFormsModule</a></code>
+                                </li>
+                        </ul>
+                </div>
+            </div>
+        </section>
+</div>
+
+    <div class="tab-pane fade " id="api">    <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Properties</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#boardGamesProducts" >boardGamesProducts</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#cantidad" >cantidad</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#cantidadForm" >cantidadForm</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#currency_format" >currency_format</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#addToCart" >addToCart</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#ngOnInit" >ngOnInit</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+
+
+
+
+</section>
+
+    <section data-compodoc="block-constructor">
+    <h3 id="constructor">Constructor</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+<code>constructor(router: <a href="https://angular.dev/api/router/RouterOutlet" target="_blank">RouterOutlet</a>)</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="39" class="link-to-prism">src/app/components/juegos-mesa/juegos-mesa.ts:39</a></div>
+                            </td>
+                        </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                            <div>
+                                    <b>Parameters :</b>
+                                    <table class="params">
+                                        <thead>
+                                            <tr>
+                                                <td>Name</td>
+                                                    <td>Type</td>
+                                                <td>Optional</td>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr>
+                                                        <td>router</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="https://angular.dev/api/router/RouterOutlet" target="_blank" >RouterOutlet</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                        </tbody>
+                                    </table>
+                            </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+
+
+
+
+    <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="addToCart"></a>
+                    <span class="name">
+                        <span ><b>addToCart</b></span>
+                        <a href="#addToCart"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>addToCart(guid: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="60"
+                                    class="link-to-prism">src/app/components/juegos-mesa/juegos-mesa.ts:60</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>guid</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ngOnInit"></a>
+                    <span class="name">
+                        <span ><b>ngOnInit</b></span>
+                        <a href="#ngOnInit"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>ngOnInit()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="46"
+                                    class="link-to-prism">src/app/components/juegos-mesa/juegos-mesa.ts:46</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Properties
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="boardGamesProducts"></a>
+                    <span class="name">
+                        <span ><b>boardGamesProducts</b></span>
+                        <a href="#boardGamesProducts"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="39" class="link-to-prism">src/app/components/juegos-mesa/juegos-mesa.ts:39</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="cantidad"></a>
+                    <span class="name">
+                        <span ><b>cantidad</b></span>
+                        <a href="#cantidad"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>1</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="37" class="link-to-prism">src/app/components/juegos-mesa/juegos-mesa.ts:37</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="cantidadForm"></a>
+                    <span class="name">
+                        <span ><b>cantidadForm</b></span>
+                        <a href="#cantidadForm"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>new FormGroup({
+    cantidad: new FormControl(1)
+  })</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="33" class="link-to-prism">src/app/components/juegos-mesa/juegos-mesa.ts:33</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="currency_format"></a>
+                    <span class="name">
+                        <span ><b>currency_format</b></span>
+                        <a href="#currency_format"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>new Intl.NumberFormat(&#x27;es-CL&#x27;, {
+    style: &#x27;currency&#x27;,
+    currency: &#x27;CLP&#x27;
+  })</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="25" class="link-to-prism">src/app/components/juegos-mesa/juegos-mesa.ts:25</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+</section>
+
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component } from &#x27;@angular/core&#x27;;
+import {RouterLink, RouterOutlet} from &#x27;@angular/router&#x27;;
+import {getItem, getSessionStorage, saveSessionStorage} from &#x27;../../utils/storage&#x27;;
+import Swal from &#x27;sweetalert2&#x27;;
+import {FormControl, FormGroup, FormsModule, ReactiveFormsModule} from &#x27;@angular/forms&#x27;;
+
+@Component({
+  imports: [
+    RouterOutlet,
+    RouterLink,
+    FormsModule,
+    ReactiveFormsModule
+  ],
+  selector: &#x27;app-juegos-mesa&#x27;,
+  styleUrl: &#x27;../tienda/tienda.css&#x27;,
+  templateUrl: &#x27;./juegos-mesa.html&#x27;,
+})
+export class JuegosMesa {
+
+  /*
+  * @description permite el cambio a formato moneda chilena
+  * @param recibe como parámetro una variable de tipo number
+  * @returns regresa un elemento con formato moneda ($0.000)
+  */
+  currency_format &#x3D; new Intl.NumberFormat(&#x27;es-CL&#x27;, {
+    style: &#x27;currency&#x27;,
+    currency: &#x27;CLP&#x27;
+  })
+
+  /*
+  * @description formulario que recoge la cantidad de producto seleccionada
+  */
+  cantidadForm &#x3D; new FormGroup({
+    cantidad: new FormControl(1)
+  })
+
+  cantidad &#x3D; 1;
+
+  boardGamesProducts: any;
+
+  constructor(private router: RouterOutlet) {
+    let productos &#x3D; getItem(&#x27;productos&#x27;) || [];
+    this.boardGamesProducts &#x3D; productos.filter((producto: any) &#x3D;&gt; producto.category &#x3D;&#x3D;&#x3D; &#x27;juegos-mesa&#x27;) || {};
+  }
+
+  ngOnInit() {
+    /*
+    * @description suscripción a los cambios en el valor de la cantidad de producto
+    */
+    this.cantidadForm.valueChanges.subscribe(change &#x3D;&gt; {
+      this.cantidad &#x3D; change.cantidad || 1
+    })
+  }
+
+  /*
+  * @description función que permite agregar un producto al carro de compras
+  * @param recibe como parámetro una variable de tipo string que es el identificador del producto
+  * @returns no regresa un valor
+  */
+  addToCart(guid: string){
+
+    let user &#x3D; getSessionStorage(&#x27;usuario&#x27;)
+
+    if (user){
+
+      let productos &#x3D; getItem(&#x27;productos&#x27;) || [];
+
+      let producto &#x3D; productos.find((producto: any) &#x3D;&gt; producto.guid &#x3D;&#x3D;&#x3D; guid);
+
+      let shoppingCart &#x3D; getSessionStorage(&#x27;cart&#x27;) || [];
+
+      let item &#x3D; {
+        guid: producto.guid,
+        name: producto.name,
+        category: producto.category,
+        image: producto.image,
+        price: producto.price,
+        qty: this.cantidad,
+      }
+
+      shoppingCart.push(item);
+
+      saveSessionStorage(&#x27;cart&#x27;, shoppingCart)
+
+      window.location.href&#x3D;&#x27;/cart&#x27;
+    }
+    else{
+      Swal.fire({
+        icon: &#x27;error&#x27;,
+        title: &#x27;Error&#x27;,
+        text: &#x27;Debes iniciar sesión para comprar&#x27;,
+        theme: &#x27;dark&#x27;,
+        showCancelButton: true,
+        cancelButtonColor: &#x27;#ff8080&#x27;,
+        cancelButtonText: &#x27;Cancelar&#x27;,
+        showConfirmButton: true,
+        confirmButtonColor: &#x27;#3085d6&#x27;,
+        confirmButtonText: &#x27;Iniciar Sesión&#x27;,
+      }).then((result) &#x3D;&gt; {
+        if (result.isConfirmed) {
+          window.location.href&#x3D;&#x27;/sign-in&#x27;
+        } else{
+          window.location.reload();
+        }
+      })
+    }
+  }
+}
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="templateData">
+        <pre class="line-numbers"><code class="language-html">&lt;router-outlet&gt;
+  &lt;div class&#x3D;&quot;container-fluid &quot; id&#x3D;&quot;main-container&quot;&gt;
+
+    &lt;div class&#x3D;&quot;container-fluid d-flex justify-content-start align-items-center &quot;&gt;
+      &lt;nav aria-label&#x3D;&quot;breadcrumb&quot;&gt;
+        &lt;ol class&#x3D;&quot;breadcrumb&quot;&gt;
+          &lt;li class&#x3D;&quot;breadcrumb-item&quot;&gt;
+            &lt;a class&#x3D;&quot;breadcrumb-link&quot; routerLink&#x3D;&quot;/tienda&quot;&gt;Tienda&lt;/a&gt;
+          &lt;/li&gt;
+          &lt;li class&#x3D;&quot;breadcrumb-divider&quot;&gt;&lt;/li&gt;
+          &lt;li class&#x3D;&quot;breadcrumb-item&quot;&gt;
+            &lt;a class&#x3D;&quot;breadcrumb-link&quot; routerLink&#x3D;&quot;/juegos-mesa&quot;&gt;Juegos de Mesa&lt;/a&gt;
+          &lt;/li&gt;
+        &lt;/ol&gt;
+      &lt;/nav&gt;
+    &lt;/div&gt;
+
+    &lt;div class&#x3D;&quot;container-fluid d-none lg:d-flex justify-content-end align-items-center mt-5 mb-5&quot;&gt;
+      &lt;div class&#x3D;&quot;btn-group btn-group-divider&quot; role&#x3D;&quot;group&quot; aria-label&#x3D;&quot;Solid example&quot;&gt;
+        &lt;button type&#x3D;&quot;button&quot; class&#x3D;&quot;btn-solid is-active&quot; routerLink&#x3D;&quot;/juegos-mesa&quot;&gt;Juegos de Mesa&lt;/button&gt;
+        &lt;button type&#x3D;&quot;button&quot; class&#x3D;&quot;btn-solid&quot; routerLink&#x3D;&quot;/juegos-cartas&quot;&gt;Juegos de Cartas&lt;/button&gt;
+        &lt;button type&#x3D;&quot;button&quot; class&#x3D;&quot;btn-solid&quot; routerLink&#x3D;&quot;/juegos-rol&quot;&gt;Juegos de Rol&lt;/button&gt;
+        &lt;button type&#x3D;&quot;button&quot; class&#x3D;&quot;btn-solid&quot; routerLink&#x3D;&quot;/accesorios&quot;&gt;Accesorios&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;div class&#x3D;&quot;container-fluid d-flex flex-column justify-content-center align-items-center md:align-items-start&quot; id&#x3D;&quot;title-container&quot;&gt;
+      &lt;h1 class&#x3D;&quot;text-center md:text-start&quot;&gt;Juegos de Mesa&lt;/h1&gt;
+      &lt;h5 class&#x3D;&quot;text-center md:text-start&quot;&gt;Descubre nuestra selección de los mejores juegos de mesa para disfrutar con amigos y familiares.&lt;/h5&gt;
+    &lt;/div&gt;
+
+    &lt;div class&#x3D;&quot;container-fluid row g-5 lg:g-8 d-flex justify-content-center&quot; id&#x3D;&quot;products-container&quot;&gt;
+      @for (producto of boardGamesProducts; track producto.guid){
+        &lt;div class&#x3D;&quot;col d-flex justify-content-center&quot;&gt;
+          &lt;div class&#x3D;&quot;card&quot;&gt;
+            &lt;img src&#x3D;&quot;img/{{producto.category}}/{{producto.image}}&quot; alt&#x3D;&quot;{{producto.name}}&quot; class&#x3D;&quot;card-img-top&quot;&gt;
+            &lt;div class&#x3D;&quot;card-body&quot;&gt;
+              &lt;div class&#x3D;&quot;d-flex justify-ccontent-between w-100&quot;&gt;
+                &lt;div&gt;
+                  @if(producto.stock &#x3D;&#x3D;&#x3D; 0){
+                    &lt;p class&#x3D;&quot;card-text text-end&quot;&gt;&lt;small&gt;Agotado&lt;/small&gt;&lt;/p&gt;
+                  } @else {
+                    &lt;p class&#x3D;&quot;card-text text-end&quot;&gt;&lt;small&gt;&amp;nbsp;&lt;/small&gt;&lt;/p&gt;
+                  }
+                &lt;/div&gt;
+                &lt;div&gt;
+                  @if(producto.discount &gt; 0){
+                    &lt;p class&#x3D;&quot;card-text text-end&quot;&gt;&lt;small&gt;{{ producto.discount }}% de descuento&lt;/small&gt;&lt;/p&gt;
+                  } @else {
+                    &lt;p class&#x3D;&quot;card-text text-end&quot;&gt;&lt;small&gt;&amp;nbsp;&lt;/small&gt;&lt;/p&gt;
+                  }
+                &lt;/div&gt;
+              &lt;/div&gt;
+              &lt;div&gt;
+                &lt;h5 class&#x3D;&quot;&quot;&gt;{{producto.name}}&lt;/h5&gt;
+                &lt;p class&#x3D;&quot;card-text&quot; id&#x3D;&quot;description&quot;&gt;{{ producto.description }}&lt;/p&gt;
+                &lt;p class&#x3D;&quot;card-title text-end&quot;&gt;&lt;a href&#x3D;&quot;/producto/{{ producto.guid }}&quot;&gt;Ver más&lt;/a&gt;&lt;/p&gt;
+              &lt;/div&gt;
+              &lt;div&gt;
+                &lt;h5 class&#x3D;&quot;card-title price&quot;&gt;{{currency_format.format(producto.price - producto.price * producto.discount/100)}}&lt;/h5&gt;
+              &lt;/div&gt;
+              &lt;div class&#x3D;&quot;footer&quot;&gt;
+                &lt;div&gt;
+                  &lt;form action&#x3D;&quot;&quot; [formGroup]&#x3D;&quot;cantidadForm&quot;&gt;
+                    &lt;input type&#x3D;&quot;number&quot; id&#x3D;&quot;cantidad&quot; class&#x3D;&quot;form-control&quot; formControlName&#x3D;&quot;cantidad&quot;&gt;
+                  &lt;/form&gt;
+                &lt;/div&gt;
+                &lt;div class&#x3D;&quot;d-flex justify-content-end&quot;&gt;
+                  &lt;button class&#x3D;&quot;buy-button btn-solid&quot; (click)&#x3D;&quot;addToCart(producto.guid)&quot;&gt;&lt;i class&#x3D;&quot;bi bi-cart4&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+                &lt;/div&gt;
+              &lt;/div&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      } @empty {
+        &lt;h5&gt;No existen productos en esta categoría&lt;/h5&gt;
+      }
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/router-outlet&gt;
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="styleData">
+                <p class="comment">
+                    <code>../tienda/tienda.css</code>
+                </p>
+                <pre class="line-numbers"><code class="language-scss">#main-container{
+  display: grid;
+  grid-template-rows: repeat(4, auto);
+  gap: 0.5rem;
+  justify-items: center;
+  align-items: center;
+  padding: 5rem 0;
+
+}
+
+#title-container{
+  margin-top: 3rem !important;
+  margin-bottom: 6rem !important;
+  padding: 0 2rem;
+}
+
+#carousel-container{
+  display: grid;
+  justify-items: center;
+  align-items: center;
+  padding: 1rem;
+  margin: 3.5rem 0;
+}
+
+.card{
+  width: 320px;
+  background-color: var(--color-surface-a10);
+  border: none;
+  border-radius: 24px;
+  color: var(--color-light-a0);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  &amp;:hover{
+    -webkit-animation: shadow-drop-2-center 0.4s cubic-bezier(0.250, 0.460, 0.450, 0.940) both;
+    animation: shadow-drop-2-center 0.4s cubic-bezier(0.250, 0.460, 0.450, 0.940) both;
+    .card-body{
+      opacity: 1;
+    }
+  }
+
+  img{
+    border-radius: 24px;
+  }
+  .card-body{
+    border-top: none;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.5));
+    backdrop-filter: blur(5px);
+    border-radius: 24px;
+    opacity: 0;
+    display: grid;
+    grid-template-rows: auto auto auto;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 0.3s;
+
+    .container-stock{
+      display: flex;
+      justify-content: end;
+      align-items: center;
+      width: 100%;
+      margin-bottom: 16px;
+    }
+
+    #description{
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .price{
+      margin-top: 0;
+      margin-bottom: 0;
+    }
+
+    .footer{
+      background-color: transparent;
+      display: grid;
+      grid-template-columns: auto auto;
+      justify-content: space-between;
+      align-items: end;
+      border: none;
+    }
+  }
+}
+
+@keyframes shadow-drop-2-center {
+  0% {
+    -webkit-transform: translateZ(0);
+    transform: translateZ(0);
+    -webkit-box-shadow: 0 0 0 0 rgba(45, 254, 233);
+    box-shadow: 0 0 0 0 rgba(45, 254, 233);
+  }
+  100% {
+    -webkit-transform: translateZ(60px);
+    transform: translateZ(60px);
+    -webkit-box-shadow: 0 0 30px 0 rgba(45, 254, 233, 0.75);
+    box-shadow: 0 0 30px 0 rgba(45, 254, 233, 0.75);
+  }
+}
+
+.buy-button{
+  color: var(--color-primary-a10);
+  background-color: var(--primary-button-background);
+  border: 2px solid var(--color-primary-a10);
+  border-radius: 25px;
+  padding: 10px 20px;
+}
+
+.buy-button:hover{
+  background-color: var(--color-primary-a10);
+  color: var(--color-dark-a0);
+}
+
+a{
+  color: var(--color-primary-a10);
+}
+
+#products-container{
+  -webkit-animation: fade-in-products 2s cubic-bezier(0.390, 0.575, 0.565, 1.000) both;
+  animation: fade-in-products 2s cubic-bezier(0.390, 0.575, 0.565, 1.000) both;
+}
+
+.breadcrumb-link{
+  color: var(--color-primary-a10);
+  text-decoration: none;
+
+  &amp;:hover{
+    background-color: transparent;
+    color: var(--link-hover-color);
+    text-decoration: underline;
+  }
+}
+
+.btn-group{
+  button {
+    background-color: transparent;
+    color: var(--color-primary-a10);
+    border: 1px solid var(--color-primary-a10);
+
+&amp;:hover{
+      background-color: var(--primary-button-hover-background);
+      color: var(--primary-button-hover-color);
+    }
+  }
+  .is-active{
+    background-color: var(--primary-button-hover-background);
+    color: var(--primary-button-hover-color);
+  }
+}
+
+@keyframes fade-in-products {
+  0% {
+    -webkit-transform: translateZ(80px);
+    transform: translateZ(80px);
+    opacity: 0;
+  }
+  100% {
+    -webkit-transform: translateZ(0);
+    transform: translateZ(0);
+    opacity: 1;
+  }
+}
+
+form{
+  width: 60%;
+}
+
+label{
+  color: var(--color-primary-a10);
+}
+
+input{
+  background-color: transparent;
+  color: var(--color-primary-a10);
+}
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="tree">
+        <div id="tree-container"></div>
+        <div class="tree-legend">
+            <div class="title">
+                <b>Legend</b>
+            </div>
+            <div>
+                <div class="color htmlelement"></div><span>Html element</span>
+            </div>
+            <div>
+                <div class="color component"></div><span>Component</span>
+            </div>
+            <div>
+                <div class="color directive"></div><span>Html element with directive</span>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<script src="../js/libs/vis-network.min.js"></script>
+<script src="../js/libs/htmlparser.js"></script>
+<script src="../js/libs/deep-iterator.js"></script>
+<script>
+        var COMPONENT_TEMPLATE = '<div><router-outlet>  <div class="container-fluid " id="main-container">    <div class="container-fluid d-flex justify-content-start align-items-center ">      <nav aria-label="breadcrumb">        <ol class="breadcrumb">          <li class="breadcrumb-item">            <a class="breadcrumb-link" routerLink="/tienda">Tienda</a>          </li>          <li class="breadcrumb-divider"></li>          <li class="breadcrumb-item">            <a class="breadcrumb-link" routerLink="/juegos-mesa">Juegos de Mesa</a>          </li>        </ol>      </nav>    </div>    <div class="container-fluid d-none lg:d-flex justify-content-end align-items-center mt-5 mb-5">      <div class="btn-group btn-group-divider" role="group" aria-label="Solid example">        <button type="button" class="btn-solid is-active" routerLink="/juegos-mesa">Juegos de Mesa</button>        <button type="button" class="btn-solid" routerLink="/juegos-cartas">Juegos de Cartas</button>        <button type="button" class="btn-solid" routerLink="/juegos-rol">Juegos de Rol</button>        <button type="button" class="btn-solid" routerLink="/accesorios">Accesorios</button>      </div>    </div>    <div class="container-fluid d-flex flex-column justify-content-center align-items-center md:align-items-start" id="title-container">      <h1 class="text-center md:text-start">Juegos de Mesa</h1>      <h5 class="text-center md:text-start">Descubre nuestra selección de los mejores juegos de mesa para disfrutar con amigos y familiares.</h5>    </div>    <div class="container-fluid row g-5 lg:g-8 d-flex justify-content-center" id="products-container">      @for (producto of boardGamesProducts; track producto.guid){        <div class="col d-flex justify-content-center">          <div class="card">            <img src="img/{{producto.category}}/{{producto.image}}" alt="{{producto.name}}" class="card-img-top">            <div class="card-body">              <div class="d-flex justify-ccontent-between w-100">                <div>                  @if(producto.stock === 0){                    <p class="card-text text-end"><small>Agotado</small></p>                  } @else {                    <p class="card-text text-end"><small>&nbsp;</small></p>                  }                </div>                <div>                  @if(producto.discount > 0){                    <p class="card-text text-end"><small>{{ producto.discount }}% de descuento</small></p>                  } @else {                    <p class="card-text text-end"><small>&nbsp;</small></p>                  }                </div>              </div>              <div>                <h5 class="">{{producto.name}}</h5>                <p class="card-text" id="description">{{ producto.description }}</p>                <p class="card-title text-end"><a href="/producto/{{ producto.guid }}">Ver más</a></p>              </div>              <div>                <h5 class="card-title price">{{currency_format.format(producto.price - producto.price * producto.discount/100)}}</h5>              </div>              <div class="footer">                <div>                  <form action="" [formGroup]="cantidadForm">                    <input type="number" id="cantidad" class="form-control" formControlName="cantidad">                  </form>                </div>                <div class="d-flex justify-content-end">                  <button class="buy-button btn-solid" (click)="addToCart(producto.guid)"><i class="bi bi-cart4"></i></button>                </div>              </div>            </div>          </div>        </div>      } @empty {        <h5>No existen productos en esta categoría</h5>      }    </div>  </div></router-outlet></div>'
+    var COMPONENTS = [{'name': 'Accesorios', 'selector': 'app-accesorios'},{'name': 'AdminDashboard', 'selector': 'app-admin-dashboard'},{'name': 'App', 'selector': 'app-root'},{'name': 'Cart', 'selector': 'app-cart'},{'name': 'Envios', 'selector': 'app-envios'},{'name': 'Footer', 'selector': 'app-footer'},{'name': 'Home', 'selector': 'app-home'},{'name': 'JuegosCartas', 'selector': 'app-juegos-cartas'},{'name': 'JuegosMesa', 'selector': 'app-juegos-mesa'},{'name': 'JuegosRol', 'selector': 'app-juegos-rol'},{'name': 'Navbar', 'selector': 'app-navbar'},{'name': 'NotFound', 'selector': 'app-not-found'},{'name': 'PasswordRecovery', 'selector': 'app-password-recovery'},{'name': 'PasswordReset', 'selector': 'app-password-reset'},{'name': 'Privacidad', 'selector': 'app-privacidad'},{'name': 'Producto', 'selector': 'app-producto'},{'name': 'SignIn', 'selector': 'app-sign-in'},{'name': 'SignUp', 'selector': 'app-sign-up'},{'name': 'Terminos', 'selector': 'app-terminos'},{'name': 'Tienda', 'selector': 'app-tienda'},{'name': 'UserProfile', 'selector': 'app-user-profile'}];
+    var DIRECTIVES = [];
+    var ACTUAL_COMPONENT = {'name': 'JuegosMesa'};
+</script>
+<script src="../js/tree.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
+            var COMPODOC_CURRENT_PAGE_URL = 'JuegosMesa.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var updateDarkModeSwitchOffset = function () {
+                    var content = document.querySelector('.content');
+                    var scrollbarWidth = 0;
+
+                    if (content) {
+                         scrollbarWidth = Math.max(0, content.offsetWidth - content.clientWidth);
+                    }
+
+                    document.documentElement.style.setProperty(
+                         '--content-scrollbar-width',
+                         scrollbarWidth + 'px'
+                    );
+               };
+
+               updateDarkModeSwitchOffset();
+               requestAnimationFrame(updateDarkModeSwitchOffset);
+               window.addEventListener('resize', updateDarkModeSwitchOffset);
+
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

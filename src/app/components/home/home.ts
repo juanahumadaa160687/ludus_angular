@@ -1,6 +1,6 @@
 import { Component, inject } from '@angular/core';
 import {Router, RouterLink, RouterOutlet} from '@angular/router';
-import {users, products, shoppingCart} from './data.js'
+import {users, products} from './data.js'
 
 @Component({
   imports: [
@@ -20,8 +20,6 @@ export class Home {
     localStorage.setItem('usuarios', JSON.stringify(users))
     //Cargar datos de productos en el localStorage
     localStorage.setItem('productos', JSON.stringify(products))
-    //Cargar datos de carro de compras
-    sessionStorage.setItem('cart', JSON.stringify(shoppingCart))
   }
 
 }

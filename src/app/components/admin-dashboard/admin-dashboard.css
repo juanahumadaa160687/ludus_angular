@@ -1,0 +1,91 @@
+#main-container{
+  padding: 5rem 2rem;
+  display: grid;
+  grid-template-columns: auto auto;
+
+  gap: 1rem;
+}
+
+#admin-buttons{
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+}
+
+.card {
+  background-color: var(--color-surface-a0);
+  border: none;
+
+  h5, p{
+    color: var(--color-primary-a10);
+  }
+}
+
+#dashboard{
+  display: grid;
+  grid-template-rows: repeat(3, auto);
+  justify-items: center;
+  align-items: center;
+  gap: 2.5rem;
+}
+
+#data{
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  justify-items: center;
+  align-items: center;
+  gap: 1rem;
+
+  .info{
+    width: 300px;
+    background-color: var(--color-surface-a10);
+    border-radius: 20px;
+    padding: 30px;
+  }
+}
+
+#graficos{
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  justify-items: center;
+  align-items: center;
+  gap: 2rem;
+
+  .graph{
+    width: 600px;
+    background-color: var(--color-surface-a10);
+    padding: 30px;
+    border-radius: 30px;
+  }
+}
+
+#formularios{
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  justify-content: center;
+  align-items: center;
+  gap: 1.5rem;
+
+  .form{
+    width: 600px;
+    background-color: var(--color-surface-a10);
+    padding: 30px;
+    border-radius: 30px;
+  }
+}
+
+.form-control{
+  background-color: transparent;
+  color: var(--color-primary-a10);
+  height: 56px;
+
+  &:focus{
+    outline: 2px solid var(--color-accent-a10);
+    box-shadow: 0 0 5px 2px var(--color-accent-a10);
+  }
+}
+label{
+  color: var(--color-primary-a10);
+}

@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import {ActivatedRoute, RouterLink, RouterOutlet} from '@angular/router';
 import {clearSessionStorage, getItem, getSessionStorage, saveItem, saveSessionStorage} from '../../utils/storage';
 import {FormControl, FormGroup, FormsModule, ReactiveFormsModule} from '@angular/forms';
+import Swal from 'sweetalert2';
 
 @Component({
   imports: [
@@ -57,21 +58,45 @@ export class Producto {
   */
   addToCart(){
 
-    let shoppingCart = getSessionStorage('cart') || [];
+    let user = getSessionStorage('usuario')
 
-    let item = {
-      guid: this.producto.guid,
-      name: this.producto.name,
-      category: this.producto.category,
-      image: this.producto.image,
-      price: this.producto.price,
-      qty: this.cantidad,
+    if(user){
+      let shoppingCart = getSessionStorage('cart') || [];
+
+      let item = {
+        guid: this.producto.guid,
+        name: this.producto.name,
+        category: this.producto.category,
+        image: this.producto.image,
+        price: this.producto.price,
+        qty: this.cantidad,
+      }
+
+      shoppingCart.push(item);
+
+      saveSessionStorage('cart', shoppingCart)
+
+      window.location.href='/cart'
+    }else{
+      Swal.fire({
+        icon: 'error',
+        title: 'Error',
+        text: 'Debes iniciar sesión para comprar',
+        theme: 'dark',
+        showCancelButton: true,
+        cancelButtonColor: '#ff8080',
+        cancelButtonText: 'Cancelar',
+        showConfirmButton: true,
+        confirmButtonColor: '#3085d6',
+        confirmButtonText: 'Iniciar Sesión',
+      }).then((result) => {
+        if (result.isConfirmed) {
+          window.location.href='/sign-in'
+        } else{
+          window.location.reload();
+        }
+      })
     }
 
-    shoppingCart.push(item);
-
-    saveSessionStorage('cart', shoppingCart)
-
-    window.location.href='/cart'
   }
 }

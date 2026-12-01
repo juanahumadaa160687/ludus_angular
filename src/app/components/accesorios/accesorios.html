@@ -1,0 +1,80 @@
+<router-outlet>
+  <div class="container-fluid " id="main-container">
+
+    <div class="container-fluid d-flex justify-content-start align-items-center ">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item">
+            <a class="breadcrumb-link" routerLink="/tienda">Tienda</a>
+          </li>
+          <li class="breadcrumb-divider"></li>
+          <li class="breadcrumb-item">
+            <a class="breadcrumb-link" routerLink="/accesorios">Accesorios</a>
+          </li>
+        </ol>
+      </nav>
+    </div>
+
+    <div class="container-fluid d-none lg:d-flex justify-content-end align-items-center mt-5 mb-5">
+      <div class="btn-group btn-group-divider" role="group" aria-label="Solid example">
+        <button type="button" class="btn-solid" routerLink="/juegos-mesa">Juegos de Mesa</button>
+        <button type="button" class="btn-solid" routerLink="/juegos-cartas">Juegos de Cartas</button>
+        <button type="button" class="btn-solid" routerLink="/juegos-rol">Juegos de Rol</button>
+        <button type="button" class="btn-solid is-active" routerLink="/accesorios">Accesorios</button>
+      </div>
+    </div>
+
+    <div class="container-fluid d-flex flex-column justify-content-center align-items-center md:align-items-start" id="title-container">
+      <h1 class="text-center md:text-start">Accesorios</h1>
+      <h5 class="text-center md:text-start">Descubre nuestra selección de los mejores accesorios para tus juegos de rol.</h5>
+    </div>
+
+    <div class="container-fluid row g-5 lg:g-8 d-flex justify-content-center" id="products-container">
+      @for (producto of accessoriesProducts; track producto.guid){
+        <div class="col d-flex justify-content-center">
+          <div class="card">
+            <img src="img/{{producto.category}}/{{producto.image}}" alt="{{producto.name}}" class="card-img-top">
+            <div class="card-body">
+              <div class="d-flex justify-ccontent-between w-100">
+                <div>
+                  @if(producto.stock === 0){
+                    <p class="card-text text-end"><small>Agotado</small></p>
+                  } @else {
+                    <p class="card-text text-end"><small>&nbsp;</small></p>
+                  }
+                </div>
+                <div>
+                  @if(producto.discount > 0){
+                    <p class="card-text text-end"><small>{{ producto.discount }}% de descuento</small></p>
+                  } @else {
+                    <p class="card-text text-end"><small>&nbsp;</small></p>
+                  }
+                </div>
+              </div>
+              <div>
+                <h5 class="">{{producto.name}}</h5>
+                <p class="card-text" id="description">{{ producto.description }}</p>
+                <p class="card-title text-end"><a href="/producto/{{ producto.guid }}">Ver más</a></p>
+              </div>
+              <div>
+                <h5 class="card-title price">{{currency_format.format(producto.price - producto.price * producto.discount/100)}}</h5>
+              </div>
+              <div class="footer">
+                <div>
+                  <form action="" [formGroup]="cantidadForm">
+                    <input type="number" id="cantidad" class="form-control" formControlName="cantidad">
+                  </form>
+                </div>
+                <div class="d-flex justify-content-end">
+                  <button class="buy-button btn-solid" (click)="addToCart(producto.guid)"><i class="bi bi-cart4"></i></button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      } @empty {
+        <h5>No existen productos en esta categoría</h5>
+      }
+    </div>
+  </div>
+</router-outlet>

@@ -1,0 +1,197 @@
+<router-outlet>
+  <div class="container-fluid" id="main-container">
+    <div id="sidebar" class="d-flex flex-column justify-content-start align-items-center">
+      <div>
+        <div class="card" style="width: 25rem;">
+          <div class="card-body">
+            <img src="{{admin.avatar_img}}" class="card-img rounded-circle" alt="">
+            <h5 class="mt-4 mb-0 card-title text-center">{{admin.first_name + ' ' + admin.last_name}}</h5>
+            <p class="card-text text-center">{{admin.role}}</p>
+          </div>
+        </div>
+      </div>
+      <div id="admin-buttons">
+        <div>
+          <button class="btn-solid theme-primary w-100" routerLink="reset-password/{{admin.guid}}">Cambiar Contraseña</button>
+        </div>
+        <div>
+          <button class="btn-solid theme-danger w-100" (click)="deleteAdmin()">Eliminar Cuenta</button>
+        </div>
+      </div>
+    </div>
+    <div id="dashboard">
+      <div id="data">
+        <div class="info">
+          <p>Usuarios Registrados</p>
+          <h3 class="text-end">{{formatter.format(5000)}}</h3>
+        </div>
+        <div class="info">
+          <p>Usuarios Nuevos</p>
+          <h3 class="text-end">{{formatter.format(1000)}}</h3>
+        </div>
+        <div class="info">
+          <p>Ventas del Mes</p>
+          <h3 class="text-end">${{formatter.format(1000000)}}</h3>
+        </div>
+        <div class="info">
+          <p>Ventas del Año</p>
+          <h3 class="text-end">${{formatter.format(10000000)}}</h3>
+        </div>
+      </div>
+      <div id="graficos">
+        <div class="graph">
+          <canvas id="total-ventas">{{lineChart}}</canvas>
+        </div>
+        <div class="graph">
+          <canvas id="ventas-categoria">{{barChart}}</canvas>
+        </div>
+      </div>
+      <div id="formularios">
+        <div class="form">
+          <h3>Nuevo Administrador</h3>
+          <form action="" class="row g-5" [formGroup]="adminSignUpForm" (ngSubmit)="onSubmit()" data-bs-validate novalidate>
+            <div>
+              <label for="firstName" class="form-label">Nombre</label>
+              <input type="text" placeholder="Ingresa tu nombre" id="firstName" name="firstName" class="form-control" formControlName="firstName" [ngClass]="{'is-valid border border-success': adminSignUpForm.get('firstName')?.valid && adminSignUpForm.get('firstName')?.touched, 'is-invalid border border-danger': adminSignUpForm.get('firstName')?.invalid && adminSignUpForm.get('firstName')?.touched}" />
+              @if (adminSignUpForm.get('firstName')?.hasError('required') && adminSignUpForm.get('firstName')?.touched) {
+                <div class="invalid-feedback"><i class="bi bi-exclamation-circle-fill"></i> Este campo es obligatorio.</div>
+              } @else if (adminSignUpForm.get('firstName')?.hasError('validName') && adminSignUpForm.get('firstName')?.touched) {
+                <div class="invalid-feedback"><i class="bi bi-exclamation-circle-fill"></i> El nombre sólo permite letras.</div>
+              }@else if (adminSignUpForm.get('firstName')?.hasError('noTrailingSpaces') && adminSignUpForm.get('firstName')?.touched) {
+                <div class="invalid-feedback"><i class="bi bi-exclamation-circle-fill"></i> Ingresa un nombre válido.</div>
+              } @else {
+                <div class="valid-feedback"><i class="bi bi-check-circle-fill"></i> Se ve bien.</div>
+              }
+            </div>
+            <div>
+              <label for="lastname" class="form-label">Apellido</label>
+              <input type="text" placeholder="Ingresa tu apellido" id="lastName" name="lastName" class="form-control" formControlName="lastName" [ngClass]="{'is-valid border border-success': adminSignUpForm.get('lastName')?.valid && adminSignUpForm.get('lastName')?.touched, 'is-invalid border border-danger': adminSignUpForm.get('lastName')?.invalid && adminSignUpForm.get('lastName')?.touched}" />
+              @if (adminSignUpForm.get('lastName')?.hasError('required') && adminSignUpForm.get('lastName')?.touched) {
+                <div class="invalid-feedback"><i class="bi bi-exclamation-circle-fill"></i> Este campo es obligatorio.</div>
+              } @else if (adminSignUpForm.get('lastName')?.hasError('validName') && adminSignUpForm.get('lastName')?.touched) {
+                <div class="invalid-feedback"><i class="bi bi-exclamation-circle-fill"></i> El apellido sólo permite letras.</div>
+              } @else if (adminSignUpForm.get('lastName')?.hasError('noTrailingSpaces') && adminSignUpForm.get('lastName')?.touched) {
+                <div class="invalid-feedback"><i class="bi bi-exclamation-circle-fill"></i> Ingresa un apellido válido.</div>
+              } @else {
+                <div class="valid-feedback"><i class="bi bi-check-circle-fill"></i> Se ve bien.</div>
+              }
+            </div>
+            <div>
+              <label for="username" class="form-label">Nombre de Usuario</label>
+              <input type="text" placeholder="Ingresa un nombre de usuario" id="username" name="username" class="form-control" formControlName="username" [ngClass]="{'is-valid border border-success': adminSignUpForm.get('username')?.valid && adminSignUpForm.get('username')?.touched, 'is-invalid border border-danger': adminSignUpForm.get('username')?.invalid && adminSignUpForm.get('username')?.touched}" />
+              @if (adminSignUpForm.get('username')?.hasError('required') && adminSignUpForm.get('username')?.touched) {
+                <div class="invalid-feedback"><i class="bi bi-exclamation-circle-fill"></i> Este campo es obligatorio.</div>
+              } @else if (adminSignUpForm.get('username')?.hasError('validUsername') && adminSignUpForm.get('username')?.touched) {
+                <div class="invalid-feedback"><i class="bi bi-exclamation-circle-fill"></i> El nombre de usuario sólo permite letras, números y guiones bajos.</div>
+              } @else {
+                <div class="valid-feedback"><i class="bi bi-check-circle-fill"></i> Se ve bien.</div>
+              }
+            </div>
+            <div>
+              <label for="email" class="form-label">Correo Electrónico</label>
+              <input type="email" placeholder="email@example.com" id="email" name="email" class="form-control" formControlName="email" [ngClass]="{'is-valid border border-success': adminSignUpForm.get('email')?.valid && adminSignUpForm.get('email')?.touched, 'is-invalid border border-danger': adminSignUpForm.get('email')?.invalid && adminSignUpForm.get('email')?.touched}" />
+              @if (adminSignUpForm.get('email')?.hasError('required') && adminSignUpForm.get('email')?.touched) {
+                <div class="invalid-feedback"><i class="bi bi-exclamation-circle-fill"></i> Este campo es obligatorio.</div>
+              } @else if (adminSignUpForm.get('email')?.hasError('email') && adminSignUpForm.get('email')?.touched){
+                <div class="invalid-feedback"><i class="bi bi-exclamation-circle-fill"></i> Ingresa un correo válido</div>
+              } @else {
+                <div class="valid-feedback"><i class="bi bi-check-circle-fill"></i> Se ve bien.</div>
+              }
+            </div>
+            <div>
+              <label for="password" class="form-label">Contraseña</label>
+              <input type="password" placeholder="Ingresa una contraseña" id="password" name="password" class="form-control" formControlName="password" [ngClass]="{'is-valid border border-success': adminSignUpForm.get('password')?.valid && adminSignUpForm.get('password')?.touched, 'is-invalid border border-danger': adminSignUpForm.get('password')?.invalid && adminSignUpForm.get('password')?.touched}" />
+              @if (adminSignUpForm.get('password')?.hasError('required') && adminSignUpForm.get('password')?.touched) {
+                <div class="invalid-feedback"><i class="bi bi-exclamation-circle-fill"></i> Este campo es obligatorio.</div>
+              } @else if (adminSignUpForm.get('password')?.hasError('hasNoUpperCase') && adminSignUpForm.get('password')?.touched) {
+                <div class="invalid-feedback"><i class="bi bi-exclamation-circle-fill"></i> La contraseña debe tener al menos una mayúscula.</div>
+              } @else if (adminSignUpForm.get('password')?.hasError('hasNoLowerCase') && adminSignUpForm.get('password')?.touched) {
+                <div class="invalid-feedback"><i class="bi bi-exclamation-circle-fill"></i> La contraseña debe tener al menos una minúscula.</div>
+              } @else if (adminSignUpForm.get('password')?.hasError('hasNoNumber') && adminSignUpForm.get('password')?.touched) {
+                <div class="invalid-feedback"><i class="bi bi-exclamation-circle-fill"></i> La contraseña debe tener al menos un dígito.</div>
+              } @else if (adminSignUpForm.get('password')?.hasError('minLengthMaxLength') && adminSignUpForm.get('password')?.touched) {
+                <div class="invalid-feedback"><i class="bi bi-exclamation-circle-fill"></i> La contraseña debe tener entre 6 y 18 caracteres.</div>
+              } @else {
+                <div class="valid-feedback"><i class="bi bi-check-circle-fill"></i> Se ve bien.</div>
+              }
+            </div>
+            <div>
+              <label for="confirm-password" class="form-label">Confirmar Contraseña</label>
+              <input type="password" placeholder="Repite tu contraseña" id="confirmPassword" name="confirmPassword" class="form-control" formControlName="confirmPassword" [ngClass]="{'is-valid border border-success': adminSignUpForm.get('confirmPassword')?.valid && adminSignUpForm.get('confirmPassword')?.touched, 'is-invalid border border-danger': adminSignUpForm.get('confirmPassword')?.invalid && adminSignUpForm.get('confirmPassword')?.touched}" />
+              @if (adminSignUpForm.get('confirmPassword')?.hasError('required') && adminSignUpForm.get('confirmPassword')?.touched) {
+                <div class="invalid-feedback"><i class="bi bi-exclamation-circle-fill"></i> Este campo es obligatorio.</div>
+              } @else if (adminSignUpForm.get('confirmPassword')?.hasError('passwordNotMatch') && adminSignUpForm.get('confirmPassword')?.touched) {
+                <div class="invalid-feedback"><i class="bi bi-exclamation-circle-fill"></i> Las contraseñas no coinciden.</div>
+              } @else {
+                <div class="valid-feedback"><i class="bi bi-check-circle-fill"></i> Se ve bien.</div>
+              }
+            </div>
+            <div class="col-12 gap-5 d-flex flex-column md:flex-row justify-content-center align-items-center">
+              <button type="submit" class="cta-button">Guardar</button>
+              <button type="button" class="primary-button" (click)="clearAdminForm()">Limpiar</button>
+            </div>
+          </form>
+        </div>
+        <div class="form">
+          <h3>Ingresar Producto</h3>
+          <form action="" class="row g-5" [formGroup]="productForm" (ngSubmit)="onProductSubmit()" data-bs-validate novalidate>
+            <div class="col-12 md:col-6">
+              <label for="nombreProducto" class="form-label">Nombre del Producto</label>
+              <input type="text" id="nombreProducto" name="nombreProducto" class="form-control" formControlName="nombreProducto">
+            </div>
+            <div class="col-12 md:col-6">
+              <label for="marca" class="form-label">Marca</label>
+              <input type="text" id="marca" name="marca" class="form-control" formControlName="marca">
+            </div>
+            <div class="col-12">
+              <label class="form-label" for="categoria">Categoría</label>
+              <div class="combobox" data-bs-toggle="combobox" data-bs-name="categoria">
+                <input class="form-control combobox-input" id="categoria" placeholder="Selecciona" formControlName="categoria">
+              </div>
+              <div class="menu" aria-label="Categoria">
+                <button class="menu-item" type="button" data-bs-value="juegos-mesa">Juegos de Mesa</button>
+                <button class="menu-item" type="button" data-bs-value="juegos-cartas">Juegos de Cartas</button>
+                <button class="menu-item" type="button" data-bs-value="juegos-rol">Juegos de Rol</button>
+                <button class="menu-item" type="button" data-bs-value="accesorios">Accesorios</button>
+              </div>
+            </div>
+            <div>
+              <label for="descripcion" class="form-label">Descripción</label>
+              <textarea class="form-control" id="descripcion" formControlName="descripcion"></textarea>
+            </div>
+            <div class="col-12 md:col-6">
+              <label for="precio" class="form-label">Precio</label>
+              <input type="number" id="precio" name="precio" class="form-control" formControlName="precio">
+            </div>
+            <div class="col-12 md:col-6">
+              <label class="form-label" for="oferta">Oferta</label>
+              <div class="combobox" data-bs-toggle="combobox" data-bs-name="oferta">
+                <input class="form-control combobox-input" id="oferta" placeholder="Selecciona" formControlName="oferta">
+              </div>
+              <div class="menu" aria-label="Oferta">
+                <button class="menu-item" type="button" data-bs-value="true">Sí</button>
+                <button class="menu-item" type="button" data-bs-value="false">No</button>
+              </div>
+            </div>
+            <div class="col-12 md:col-6">
+              <label for="descuento" class="form-label">Descuento</label>
+              <input type="number" id="descuento" name="descuento" class="form-control" formControlName="descuento">
+            </div>
+            <div class="col-12 md:col-6">
+              <label for="stock" class="form-label">Stock</label>
+              <input type="number" id="stock" name="stock" class="form-control" formControlName="stock">
+            </div>
+            <div class="col-12">
+              <label for="imagen" class="form-label">Imagen del Producto</label>
+              <input type="text" placeholder="example.webp" id="imagen" name="imagen" class="form-control" formControlName="imagen">
+            </div>
+            <div class="col-12 gap-5 d-flex flex-column md:flex-row justify-content-center md:justify-content-end align-items-center">
+              <button type="submit" class="cta-button">Guardar</button>
+              <button type="button" class="primary-button" (click)="clearProductForm()">Limpiar</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</router-outlet>
