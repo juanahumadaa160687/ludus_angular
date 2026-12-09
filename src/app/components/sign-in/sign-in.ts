@@ -3,6 +3,7 @@ import {Router, RouterLink, RouterOutlet} from "@angular/router";
 import {FormBuilder, FormGroup, ReactiveFormsModule, Validators} from '@angular/forms';
 import {getItem, saveSessionStorage} from '../../utils/storage';
 import Swal from 'sweetalert2';
+import {UsersService} from '../../services/users/users-service';
 
 @Component({
   imports: [
@@ -10,6 +11,7 @@ import Swal from 'sweetalert2';
     ReactiveFormsModule,
     RouterLink
   ],
+  providers: [UsersService],
   selector: 'app-sign-in',
   styleUrl: './sign-in.css',
   templateUrl: './sign-in.html',
@@ -18,7 +20,7 @@ export class SignIn {
 
   signInForm!: FormGroup;
 
-  constructor(private routerOutlet: RouterOutlet, private formBuilder: FormBuilder, private router: Router) {
+  constructor(private formBuilder: FormBuilder, private usersService: UsersService) {
     this.signInForm = this.formBuilder.group({
       username: ['', Validators.required],
       password: ['', Validators.required]
@@ -30,29 +32,49 @@ export class SignIn {
   */
   onSubmit() {
 
-    let usuarios = getItem('usuarios') || [];
-
-    let usuario: any = usuarios.find((user: any) => user.username === this.signInForm.value.username);
-
     if (this.signInForm.valid) {
+      const username = this.signInForm.get('username')?.value;
+      const password = this.signInForm.get('password')?.value;
 
-      if (usuario && usuario.password === this.signInForm.value.password) {
-        saveSessionStorage('usuario', usuario)
-        if (usuario.role === 'administrador') {
-
-          window.location.href = '/admin';
+      this.usersService.getUsers().subscribe((users) => {
+        const user = users.find(u => u.username === username && u.password === password);
+        if (user) {
+          saveSessionStorage('usuario', user);
+          if (user.role === 'admin') {
+            Swal.fire({
+              icon: 'success',
+              title: 'Bienvenido Administrador',
+              text: `¡Hola ${user.first_name} ${user.last_name}! Has iniciado sesión correctamente.`,
+              confirmButtonText: 'Ir al Dashboard'
+            }).then(() => {
+              window.location.href = '/admin';
+            });
+          } else {
+            Swal.fire({
+              icon: 'success',
+              title: 'Bienvenido',
+              text: `¡Hola ${user.first_name} ${user.last_name}! Has iniciado sesión correctamente.`,
+              confirmButtonText: 'Ir a la Tienda'
+            }).then(() => {
+              window.location.href = '/tienda';
+            });
+          }
         } else {
-          window.location.href = '/tienda';
+          Swal.fire({
+            icon: 'error',
+            title: 'Error de inicio de sesión',
+            text: 'Usuario o contraseña incorrectos. Por favor, inténtalo de nuevo.',
+            confirmButtonText: 'Aceptar'
+          });
         }
-      } else{
-        Swal.fire({
-          icon: 'error',
-          title: 'Error',
-          text: 'Usuario o contraseña incorrectos',
-          confirmButtonText: 'Aceptar',
-          theme: 'dark'
-        })
-      }
+      });
+    } else {
+      Swal.fire({
+        icon: 'error',
+        title: 'Formulario inválido',
+        text: 'Por favor, completa todos los campos requeridos.',
+        confirmButtonText: 'Aceptar'
+      });
     }
   }
 

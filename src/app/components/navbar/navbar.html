@@ -2,7 +2,7 @@
   <header>
     <nav class="navbar md:navbar-expand sticky-top" id="navbar">
       <div class="container-fluid">
-        <img ngSrc="img/logo_ludus.png" alt="Ludus Arcanus Logo" width="65" height="40" class="d-inline-block">
+        <img ngSrc="img/logo_ludus.png" alt="Ludus Arcanus Logo" width="65" height="40" class="d-inline-block me-4">
         <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer" data-bs-target="#navbarDrawer" aria-controls="navbarDrawer" aria-expanded="false" aria-label="Toggle navigation">
           <span class="navbar-toggler-icon" aria-hidden="true"></span>
         </button>
@@ -12,7 +12,7 @@
             <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>
           </div>
           <div class="drawer-body mb-2 md:mb-0">
-            <ul class="nav navbar-nav me-auto">
+            <ul class="nav navbar-nav ms-auto me-auto">
               @if (usuario.role === 'cliente'){
                 <li class="nav-item">
                   <a class="nav-link" aria-current="page" routerLink="/home">Home</a>
@@ -32,7 +32,7 @@
                 </li>
                 <li class="nav-item">
                   <a class="nav-link" aria-current="page" routerLink="/cart">
-                    <i class="bi bi-cart4"></i>
+                    <i class="bi bi-cart4" style="font-size: 15pt"></i>
                   </a>
                 </li>
                 <li class="nav-item" id="user-avatar">
@@ -40,7 +40,7 @@
                     <span class="avatar">
                       <img class="avatar-img" src="{{ usuario.avatar_img }}" alt="avatar del usuario" width="40" height="40" />
                     </span>
-                    Bienvenido {{ usuario.first_name }} {{ usuario.last_name }}
+                    {{ usuario.first_name }} {{ usuario.last_name }}
                   </a>
                 </li>
                 <li class="nav-item">

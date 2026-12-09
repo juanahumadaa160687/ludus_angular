@@ -1,7 +1,7 @@
 import {Component} from '@angular/core';
 import {NgOptimizedImage} from '@angular/common';
 import {clearSessionStorage, getSessionStorage} from '../../utils/storage';
-import {Router, RouterLink} from '@angular/router';
+import {RouterLink} from '@angular/router';
 
 @Component({
   imports: [
@@ -14,7 +14,7 @@ import {Router, RouterLink} from '@angular/router';
 })
 export class Navbar {
 
-  constructor(private router: Router) {}
+  constructor() {}
 
   usuario = getSessionStorage('usuario') || {};
 

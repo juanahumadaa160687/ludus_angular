@@ -50,52 +50,57 @@
     </div>
 
     <div class="container-fluid row g-5 lg:g-8 d-flex justify-content-center" id="products-container">
-      @for (producto of sale_products; track producto.guid){
-        <div class="col d-flex justify-content-center">
-          <div class="card">
-            <img src="img/{{producto.category}}/{{producto.image}}" alt="{{producto.name}}" class="card-img-top">
-            <div class="card-body">
-              <div class="d-flex justify-ccontent-between w-100">
-                <div>
-                  @if(producto.stock === 0){
-                    <p class="card-text text-end"><small>Agotado</small></p>
-                  } @else {
-                    <p class="card-text text-end"><small>&nbsp;</small></p>
-                  }
+
+      @if(!loading()){
+        @for (producto of productos(); track producto.id){
+          <div class="col d-flex justify-content-center">
+            <div class="card">
+              <img src="img/{{producto.category}}/{{producto.image}}" alt="{{producto.name}}" class="card-img-top">
+              <div class="card-body">
+                <div class="d-flex justify-ccontent-between w-100">
+                  <div>
+                    @if(producto.stock === 0){
+                      <p class="card-text text-end"><small>Agotado</small></p>
+                    } @else {
+                      <p class="card-text text-end"><small>&nbsp;</small></p>
+                    }
+                  </div>
+                  <div>
+                    @if(producto.discount > 0){
+                      <p class="card-text text-end"><small>{{ producto.discount }}% de descuento</small></p>
+                    } @else {
+                      <p class="card-text text-end"><small>&nbsp;</small></p>
+                    }
+                  </div>
                 </div>
                 <div>
-                  @if(producto.discount > 0){
-                    <p class="card-text text-end"><small>{{ producto.discount }}% de descuento</small></p>
-                  } @else {
-                    <p class="card-text text-end"><small>&nbsp;</small></p>
-                  }
+                  <h5 class="">{{producto.name}}</h5>
+                  <p class="card-text" id="description">{{ producto.description }}</p>
+                  <p class="card-title text-end"><a href="/producto/{{ producto.id }}">Ver más</a></p>
                 </div>
-              </div>
-              <div>
-                <h5 class="">{{producto.name}}</h5>
-                <p class="card-text" id="description">{{ producto.description }}</p>
-                <p class="card-title text-end"><a href="/producto/{{ producto.guid }}">Ver más</a></p>
-              </div>
-              <div>
-                <h5 class="card-title price">{{currency_format.format(producto.price - producto.price * producto.discount/100)}}</h5>
-              </div>
-              <div class="footer">
                 <div>
-                  <form action="" [formGroup]="cantidadForm">
-                    <input type="number" id="cantidad" class="form-control" formControlName="cantidad">
-                  </form>
+                  <h5 class="card-title price">{{currency_format.format(producto.price - producto.price * producto.discount/100)}}</h5>
                 </div>
-                <div class="d-flex justify-content-end">
-                  @if(producto.stock !== 0){
-                    <button class="buy-button btn-solid" (click)="addToCart(producto.guid)"><i class="bi bi-cart4"></i></button>
-                  }
+                <div class="footer">
+                  <div>
+                    <form action="" [formGroup]="cantidadForm">
+                      <input type="number" id="cantidad" class="form-control" formControlName="cantidad">
+                    </form>
+                  </div>
+                  <div class="d-flex justify-content-end">
+                    @if(producto.stock !== 0){
+                      <button class="buy-button btn-solid" (click)="addToCart(producto.id)"><i class="bi bi-cart4"></i></button>
+                    }
+                  </div>
                 </div>
               </div>
             </div>
           </div>
+        }
+      }@else{
+        <div class="spinner-border" style="width: 3rem; height: 3rem;" role="status">
+          <span class="visually-hidden">Loading…</span>
         </div>
-      } @empty {
-        <h5>No existen productos en oferta</h5>
       }
 
     </div>

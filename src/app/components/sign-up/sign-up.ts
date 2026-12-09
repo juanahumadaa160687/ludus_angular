@@ -13,6 +13,9 @@ import {
   validUsername
 } from '../../utils/validators';
 import {getItem, saveItem} from '../../utils/storage';
+import {UsersService} from '../../services/users/users-service';
+import {Usuarios} from '../../models/Usuarios';
+import Swal from 'sweetalert2';
 
 @Component({
   imports: [
@@ -20,6 +23,7 @@ import {getItem, saveItem} from '../../utils/storage';
     ReactiveFormsModule,
     NgClass
   ],
+  providers: [UsersService],
   selector: 'app-sign-up',
   styleUrl: './sign-up.css',
   templateUrl: './sign-up.html',
@@ -28,7 +32,7 @@ export class SignUp {
 
   signUpForm!: FormGroup;
 
-  constructor(private router_outlet: RouterOutlet, private router: Router, private formBuilder: FormBuilder) {
+  constructor(private formBuilder: FormBuilder, private usersService: UsersService) {
     this.signUpForm = this.formBuilder.group({
       firstName: ['', {
         validators: [
@@ -93,8 +97,6 @@ export class SignUp {
   */
   onSubmit() {
 
-    let usuarios = getItem('usuarios')
-
     let style = new Style(definition);
     let avatar = new Avatar(style, {
       "tags": [
@@ -104,12 +106,12 @@ export class SignUp {
     });
     let user_avatar = avatar.toDataUri()
 
-    let guid = crypto.randomUUID()
+    let id = crypto.randomUUID()
 
     if (this.signUpForm.valid) {
 
-      const newUser = {
-        guid: guid,
+      const newUser: Usuarios = {
+        id: id,
         first_name: this.signUpForm.value.firstName,
         last_name: this.signUpForm.value.lastName,
         birthday: this.signUpForm.value.birthday,
@@ -117,17 +119,50 @@ export class SignUp {
         address: this.signUpForm.value.address,
         username: this.signUpForm.value.username,
         password: this.signUpForm.value.password,
-        avatar_img: user_avatar,
+        image: user_avatar,
         role: 'cliente',
-        fecha_registro: new Date()
+        created_at: new Date().toString(),
+        updated_at: new Date().toString()
       }
 
-      usuarios.push(newUser)
-
-      saveItem('usuarios', usuarios)
-
-      window.location.href='/sign-in'
-
+      this.usersService.createUser(newUser).subscribe({
+        next: () => {
+          Swal.fire({
+            title: "Usuario registrado correctamente",
+            text: `Bienvenido ${newUser.first_name} ${newUser.last_name}`,
+            icon: "success",
+            theme: 'dark',
+            confirmButtonText: 'Iniciar Sesión',
+            cancelButtonText: 'Cancelar',
+          }).then((result) => {
+            if (result.isConfirmed) {
+              window.location.href = '/sign-in';
+            }else{
+              window.location.href = '/home';
+            }
+          })
+        },
+        error: (error) => {
+          console.log(error);
+          Swal.fire({
+            title: "Algo salió mal...",
+            text: "Error en el registro de usuario, por favor inténtalo más tarde.",
+            icon: "error",
+            theme: 'dark',
+            timer: 3000,
+          }).then(() => {
+            window.location.href = '/home';
+          })
+        }
+      })
+    }else {
+      Swal.fire({
+        title: "Algo anda mal...",
+        text: "Revisa tus datos e inténta nuevamente.",
+        icon: "error",
+        theme: 'dark',
+        timer: 3000,
+      })
     }
   }
 

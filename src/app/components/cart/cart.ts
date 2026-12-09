@@ -1,8 +1,19 @@
-import {Component, SimpleChanges} from '@angular/core';
+import {ChangeDetectorRef, Component, signal} from '@angular/core';
 import {RouterLink, RouterOutlet} from '@angular/router';
-import {FormBuilder, FormControl, FormGroup, FormsModule, ReactiveFormsModule} from '@angular/forms';
-import {getItem, getSessionStorage, saveItem, saveSessionStorage} from '../../utils/storage';
+import {
+  FormArray,
+  FormBuilder,
+  FormControl,
+  FormGroup,
+  FormsModule,
+  ReactiveFormsModule,
+  Validators
+} from '@angular/forms';
+import {getSessionStorage} from '../../utils/storage';
 import Swal from 'sweetalert2';
+import {ShoppingCart} from '../../models/ShoppingCart';
+import {ShoppingCartService} from '../../services/shopping-cart/shopping-cart-service';
+import {Producto} from '../../models/Productos';
 
 @Component({
   imports: [
@@ -11,6 +22,7 @@ import Swal from 'sweetalert2';
     RouterLink,
     ReactiveFormsModule
   ],
+  providers: [ShoppingCartService],
   selector: 'app-cart',
   styleUrl: './cart.css',
   templateUrl: './cart.html',
@@ -27,42 +39,58 @@ export class Cart {
     currency: 'CLP'
   })
 
-  /*
-  * @description formulario que recoge el courrier seleccionado
-  */
-  envioForm = new FormGroup({
-    courrier: new FormControl(0)
-  })
+  readonly cart = signal<ShoppingCart>({} as ShoppingCart);
+  readonly loading = signal(true);
+  readonly error = signal('');
+  readonly cart_items = signal([{producto: {} as Producto, quantity: 1}]);
+  readonly subtotal = signal(0);
+  readonly cantidad = signal(0);
 
-  /*
-  * @description formulario que recoge el metodo de pago seleccionado
-  */
-  metodoPagoForm = new FormGroup({
-    pago: new FormControl('')
-  })
+  cantidadForm!: FormGroup;
 
-  subtotal = 0;
-  total = 0;
-  envio = 0;
+  usuario = getSessionStorage('usuario') || {};
 
-  shopping_cart = getSessionStorage('cart') || [];
+  value: any[] = []
 
-  constructor(private router: RouterOutlet) {
-    /*
-    * @description suma de los precios de los productos del carro de compras según la cantidad de producto
-    */
-    this.subtotal = this.shopping_cart.reduce((total: any, item: any) => {
-      return total + item.price * item.qty;
-    }, 0)
+  constructor(private shoppingCartService: ShoppingCartService, private formBuilder: FormBuilder) {
   }
 
   ngOnInit() {
-    /*
-    * @description suscripción a los cambios en el valor del courrier para el envío y cálculo del total de la compra
-    */
-    this.envioForm.valueChanges.subscribe(change => {
-      this.envio = change.courrier || 0
-      this.total = this.subtotal + parseInt(String(this.envio))
+    this.loadItems();
+    this.calcularSubtotal();
+  }
+
+  loadItems(){
+    this.loading.set(true); this.error.set('');
+    this.shoppingCartService.getCart(this.usuario.id).subscribe({
+      next: data => {
+        this.cart.set(data);
+        let items: any[] = [];
+
+        data.items.forEach((product, index) => {
+          items.push(product);
+          this.value.push({index: index, cantidad: product.quantity});
+        })
+        this.cart_items.set(items)
+        this.loading.set(false);
+      },
+      error: (error: any) => {
+        console.log("Error al cargar los productos:", error);
+        this.error.set('Error al cargar los productos. Por favor, inténtalo de nuevo más tarde.');
+        this.loading.set(false);
+      }
+    })
+  }
+
+  calcularSubtotal(){
+    this.shoppingCartService.getCart(this.usuario.id).subscribe({
+      next: items => {
+        let sub = 0;
+        items.items.forEach((valor) => {
+          sub += valor.producto.price * valor.quantity;
+        })
+        this.subtotal.set(sub)
+      }
     })
   }
 
@@ -70,27 +98,35 @@ export class Cart {
 * @description función que permite eliminar un producto del carro de compras
 * @param identificador del producto a eliminar
 */
-  deleteProduct(guid: string){
-    let index = this.shopping_cart.findIndex((item: any) => item.guid === guid)
-
-    Swal.fire({
-      icon: 'warning',
-      title: '¿Estás seguro?',
-      theme: 'dark',
-      showCancelButton: true,
-      cancelButtonColor: '#ff8080',
-      showConfirmButton: true,
-      confirmButtonColor: '#3085d6',
-      confirmButtonText: 'Sí',
-    }).then(result => {
-      if (result.isConfirmed) {
-        this.shopping_cart.splice(index, 1);
-        saveSessionStorage('cart', this.shopping_cart)
-        window.location.reload();
-      } else {
-        window.location.reload();
+  deleteItem(id: string) {
+    this.shoppingCartService.getCart(this.usuario.id).subscribe({
+      next: data => {
+        const index = data.items.findIndex(((producto: any) => producto.id === id))
+        data.items.splice(index, 1);
+        this.calcularSubtotal()
+      },
+      error: (error: any) => {
+        console.log('Error al eliminar el producto:', error);
       }
     })
   }
 
+  onChange(id: string){
+    this.shoppingCartService.getCart(this.usuario.id).subscribe({
+      next: data => {
+        let index = data.items.findIndex((producto: any) => producto.producto.id === id);
+
+        data.items[index].quantity = this.value[index].cantidad
+
+        this.value[index].cantidad = data.items[index].quantity
+
+        this.shoppingCartService.updateCart(data.items, new Date().toString()).subscribe({
+          next: () => {
+            this.calcularSubtotal()
+            this.loadItems()
+          }
+        })
+      }
+    })
+  }
 }

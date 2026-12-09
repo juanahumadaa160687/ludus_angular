@@ -30,7 +30,7 @@
     </div>
 
     <div class="container-fluid row g-5 lg:g-8 d-flex justify-content-center" id="products-container">
-      @for (producto of roleGamesProducts; track producto.guid){
+      @for (producto of productos(); track $index){
         <div class="col d-flex justify-content-center">
           <div class="card">
             <img src="img/{{producto.category}}/{{producto.image}}" alt="{{producto.name}}" class="card-img-top">
@@ -54,7 +54,7 @@
               <div>
                 <h5 class="">{{producto.name}}</h5>
                 <p class="card-text" id="description">{{ producto.description }}</p>
-                <p class="card-title text-end"><a href="/producto/{{ producto.guid }}">Ver más</a></p>
+                <p class="card-title text-end"><a href="/producto/{{ producto.id }}">Ver más</a></p>
               </div>
               <div>
                 <h5 class="card-title price">{{currency_format.format(producto.price - producto.price * producto.discount/100)}}</h5>
@@ -66,7 +66,7 @@
                   </form>
                 </div>
                 <div class="d-flex justify-content-end">
-                  <button class="buy-button btn-solid" (click)="addToCart(producto.guid)"><i class="bi bi-cart4"></i></button>
+                  <button class="buy-button btn-solid" (click)="addToCart(producto.id)"><i class="bi bi-cart4"></i></button>
                 </div>
               </div>
             </div>
