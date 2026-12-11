@@ -9,6 +9,8 @@ export interface Usuarios {
   password: string;
   role: string;
   image: string;
+  is_logged: boolean;
   created_at: string;
   updated_at: string;
+  logged_at: string;
 }

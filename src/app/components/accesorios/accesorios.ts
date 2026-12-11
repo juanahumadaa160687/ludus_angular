@@ -104,7 +104,7 @@ export class Accesorios {
                     confirmButtonColor: '#3085d6',
                     showCancelButton: true,
                     cancelButtonText: 'Seguir Comprando',
-                    cancelButtonColor: '#ff8080'
+                    cancelButtonColor: '#d33'
                   }).then((result) => {
                     if(result.isConfirmed) {
                       window.location.href='/cart'
@@ -132,7 +132,7 @@ export class Accesorios {
                         confirmButtonColor: '#3085d6',
                         showCancelButton: true,
                         cancelButtonText: 'Seguir Comprando',
-                        cancelButtonColor: '#ff8080'
+                        cancelButtonColor: '#d33'
                       }).then((result) => {
                         if(result.isConfirmed) {
                           window.location.href='/cart'
@@ -233,7 +233,7 @@ export class Accesorios {
         confirmButtonColor: '#3085d6',
         cancelButtonText: 'Cancelar',
         showCancelButton: true,
-        cancelButtonColor: '#ff8080'
+        cancelButtonColor: '#d33'
       }).then(result => {
         if (result.isConfirmed) {
           window.location.href = '/sign-in';

@@ -18,7 +18,7 @@
       "category": "juegos-mesa",
       "description": "En Ark Nova, planearás y diseñarás un zoológico moderno y científicamente administrado. Con el objetivo final de ser propietario del establecimiento zoológico más exitoso, construirás recintos, albergarás animales y apoyarás proyectos de conservación en todo el mundo.",
       "brand": "Devir",
-      "stock": 12,
+      "stock": 11,
       "price": 81990,
       "sale": true,
       "discount": 20,
@@ -42,7 +42,7 @@
       "category": "juegos-mesa",
       "description": "En El Señor de los Anillos: Aventura hacia el Monte del Destino, los jugadores siguen la historia del peligroso viaje de Frodo para destruir el Anillo Único en los fuegos del Monte del Destino. Está acompañado por su conocida Comunidad, encargada de protegerlo de los peligros que enfrentará en el camino.",
       "brand": "Devir",
-      "stock": 15,
+      "stock": 14,
       "price": 36990,
       "sale": true,
       "discount": 10,
@@ -54,7 +54,7 @@
       "category": "juegos-mesa",
       "description": "La Guerra del Pacífico es un juego de mesa ambientado en el conflicto armado ocurrido entre 1879 y 1883 en el que Perú y Bolivia se enfrentaron contra Chile, para 2, 3 o 4 jugadores, mayores de 10 años. Hay dos bandos por los que puedes jugar: la alianza de Perú y Bolivia o Chile.",
       "brand": "Devir",
-      "stock": 5,
+      "stock": 4,
       "price": 29990,
       "sale": true,
       "discount": 15,
@@ -126,7 +126,7 @@
       "category": "juegos-cartas",
       "description": "¡Mabosstiff ex es un Pokémon tipo Agua que puede ser un gran aliado en tu baraja! Evoluciona de Mabosstiff y usa su habilidad y ataque para dominar el campo de batalla. Este conjunto también incluye 5 paquetes de refuerzo Pokémon TCG y una tarjeta lenticular de gran tamaño con el propio Pokémon.",
       "brand": "The Pokémon Company",
-      "stock": 0,
+      "stock": -1,
       "price": 20990,
       "sale": false,
       "discount": 0,
@@ -390,67 +390,81 @@
       "id": "e44e2ed9-df4b-427a-9620-aa3caa2e1b0c",
       "first_name": "Clayborne",
       "last_name": "Kinghorne",
-      "email": "ckinghorne0@wired.com",
       "birthday": "22/09/1999",
       "address": "2988 Melvin Way",
       "username": "ckinghorne0",
+      "email": "ckinghorne0@wired.com",
       "password": "iH8+W@~7wD",
       "role": "cliente",
-      "avatar_img": "https://api.dicebear.com/10.x/pixelbot/svg?tags=animation&seed=e44e2ed9",
-      "created_at": "22/07/2026",
-      "updated_at": "22/07/2026"
+      "image": "https://api.dicebear.com/10.x/pixelbot/svg?tags=animation&seed=e44e2ed9",
+      "is_logged": false,
+      "created_at": "Mon Dec 07 2026 21:00:49 GMT-0300 (hora de verano de Chile)",
+      "updated_at": "Mon Dec 07 2026 21:00:49 GMT-0300 (hora de verano de Chile)",
+      "logged_at": "Wed Dec 09 2026 01:22:08 GMT-0300 (hora de verano de Chile)"
     },
     {
       "id": "732e2705-3688-4375-8613-2f9cd325479d",
       "first_name": "Judi",
       "last_name": "Goman",
-      "email": "jgoman1@walmart.com",
       "birthday": "18/01/1971",
       "address": "65326 Maywood Road",
       "username": "jgoman1",
+      "email": "jgoman1@walmart.com",
       "password": "kM4&W_Yn}9fEd2w",
       "role": "cliente",
-      "avatar_img": "https://api.dicebear.com/10.x/pixelbot/svg?tags=animation&seed=732e2705",
-      "fecha_registro": "10/05/2026"
+      "image": "https://api.dicebear.com/10.x/pixelbot/svg?tags=animation&seed=732e2705",
+      "is_logged": false,
+      "created_at": "Mon Dec 07 2026 21:00:49 GMT-0300 (hora de verano de Chile)",
+      "updated_at": "Mon Dec 07 2026 21:00:49 GMT-0300 (hora de verano de Chile)",
+      "logged_at": "Mon Dec 07 2026 21:00:49 GMT-0300 (hora de verano de Chile)"
     },
     {
       "id": "de6a8a5e-b9cc-43a9-be45-6068b88c1508",
       "first_name": "Norri",
       "last_name": "Clac",
-      "email": "nclac2@t-online.de",
       "birthday": "31/03/1969",
       "address": "69746 Vahlen Road",
       "username": "nclac2",
+      "email": "nclac2@t-online.de",
       "password": "mJ3{ZPGs,=",
       "role": "cliente",
-      "avatar_img": "https://api.dicebear.com/10.x/pixelbot/svg?tags=animation&seed=de6a8a5e",
-      "fecha_registro": "15/09/2026"
+      "image": "https://api.dicebear.com/10.x/pixelbot/svg?tags=animation&seed=de6a8a5e",
+      "is_logged": false,
+      "created_at": "Mon Dec 07 2026 21:00:49 GMT-0300 (hora de verano de Chile)",
+      "updated_at": "Mon Dec 07 2026 21:00:49 GMT-0300 (hora de verano de Chile)",
+      "logged_at": "Mon Dec 07 2026 21:00:49 GMT-0300 (hora de verano de Chile)"
     },
     {
       "id": "3dc4a75a-9fad-4047-bcf9-397f28dd61f7",
       "first_name": "Forester",
       "last_name": "Pfeffle",
-      "email": "fpfeffle3@epa.gov",
       "birthday": "05/08/1971",
       "address": "3321 Jay Center",
       "username": "fpfeffle3",
+      "email": "fpfeffle3@epa.gov",
       "password": "fQ9'PdA)VuP",
       "role": "administrador",
-      "avatar_img": "https://api.dicebear.com/10.x/pixelbot/svg?tags=animation&seed=3dc4a75a",
-      "fecha_registro": "10/10/2026"
+      "image": "https://api.dicebear.com/10.x/pixelbot/svg?tags=animation&seed=3dc4a75a",
+      "is_logged": true,
+      "created_at": "Mon Dec 07 2026 21:00:49 GMT-0300 (hora de verano de Chile)",
+      "updated_at": "Mon Dec 07 2026 21:00:49 GMT-0300 (hora de verano de Chile)",
+      "logged_at": "Thu Dec 10 2026 10:27:53 GMT-0300 (hora de verano de Chile)"
     },
     {
       "id": "658b0f85-16e2-47b3-84dd-9bc960a13b12",
       "first_name": "Nicoli",
       "last_name": "Towe",
-      "email": "ntowe4@wired.com",
       "birthday": "27/08/1992",
       "address": "66 Boyd Drive",
       "username": "ntowe4",
+      "email": "ntowe4@wired.com",
       "password": "dG8>=#B.Evje",
       "role": "administrador",
-      "avatar_img": "https://api.dicebear.com/10.x/pixelbot/svg?tags=animation&seed=658b0f85",
-      "fecha_registro": "11/11/2026"
+      "image": "https://api.dicebear.com/10.x/pixelbot/svg?tags=animation&seed=658b0f85",
+      "is_logged": false,
+      "created_at": "Mon Dec 07 2026 21:00:49 GMT-0300 (hora de verano de Chile)",
+      "updated_at": "Mon Dec 07 2026 21:00:49 GMT-0300 (hora de verano de Chile)",
+      "logged_at": "Mon Dec 07 2026 21:00:49 GMT-0300 (hora de verano de Chile)"
     }
   ],
   "cart": {
@@ -515,9 +529,682 @@
           "image": "guerra_pacifico.webp"
         },
         "quantity": 2
+      },
+      {
+        "producto": {
+          "id": "fae621c9-43a4-413b-a3f3-bf893965b2ef",
+          "name": "Ark Nova",
+          "category": "juegos-mesa",
+          "description": "En Ark Nova, planearás y diseñarás un zoológico moderno y científicamente administrado. Con el objetivo final de ser propietario del establecimiento zoológico más exitoso, construirás recintos, albergarás animales y apoyarás proyectos de conservación en todo el mundo.",
+          "brand": "Devir",
+          "stock": 12,
+          "price": 81990,
+          "sale": true,
+          "discount": 20,
+          "image": "ark_nova.webp"
+        },
+        "quantity": 1
       }
     ],
     "created_at": "Mon Dec 07 2026 21:00:49 GMT-0300 (hora de verano de Chile)",
-    "updated_at": "2026-12-08T20:15:56.794Z"
-  }
+    "updated_at": "Tue Dec 08 2026 21:59:40 GMT-0300 (hora de verano de Chile)"
+  },
+  "cities": [
+    {
+      "id": 0,
+      "region": "",
+      "comunas": []
+    },
+    {
+      "id": 1,
+      "region": "Arica y Parinacota",
+      "comunas": [
+        "Arica",
+        "Camarones",
+        "Putre",
+        "General Lagos"
+      ]
+    },
+    {
+      "id": 2,
+      "region": "Tarapacá",
+      "comunas": [
+        "Iquique",
+        "Alto Hospicio",
+        "Pozo Almonte",
+        "Camiña",
+        "Colchane",
+        "Huara",
+        "Pica"
+      ]
+    },
+    {
+      "id": 3,
+      "region": "Antofagasta",
+      "comunas": [
+        "Antofagasta",
+        "Mejillones",
+        "Sierra Gorda",
+        "Taltal",
+        "Calama",
+        "Ollagüe",
+        "San Pedro de Atacama",
+        "Tocopilla",
+        "María Elena"
+      ]
+    },
+    {
+      "id": 4,
+      "region": "Atacama",
+      "comunas": [
+        "Copiapó",
+        "Caldera",
+        "Tierra Amarilla",
+        "Chañaral",
+        "Diego de Almagro",
+        "Vallenar",
+        "Alto del Carmen",
+        "Freirina",
+        "Huasco"
+      ]
+    },
+    {
+      "id": 5,
+      "region": "Coquimbo",
+      "comunas": [
+        "La Serena",
+        "Coquimbo",
+        "Andacollo",
+        "La Higuera",
+        "Paiguano",
+        "Vicuña",
+        "Illapel",
+        "Canela",
+        "Los Vilos",
+        "Salamanca",
+        "Ovalle",
+        "Combarbalá",
+        "Monte Patria",
+        "Punitaqui",
+        "Río Hurtado"
+      ]
+    },
+    {
+      "id": 6,
+      "region": "Valparaíso",
+      "comunas": [
+        "Valparaíso",
+        "Casablanca",
+        "Concón",
+        "Juan Fernández",
+        "Puchuncaví",
+        "Quintero",
+        "Viña del Mar",
+        "Isla de Pascua",
+        "Los Andes",
+        "Calle Larga",
+        "Rinconada",
+        "San Esteban",
+        "La Ligua",
+        "Cabildo",
+        "Papudo",
+        "Petorca",
+        "Zapallar",
+        "Quillota",
+        "Calera",
+        "Hijuelas",
+        "La Cruz",
+        "Nogales",
+        "San Antonio",
+        "Algarrobo",
+        "Cartagena",
+        "El Quisco",
+        "El Tabo",
+        "Santo Domingo",
+        "San Felipe",
+        "Catemu",
+        "Llaillay",
+        "Panquehue",
+        "Putaendo",
+        "Santa María",
+        "Quilpué",
+        "Limache",
+        "Olmué",
+        "Villa Alemana"
+      ]
+    },
+    {
+      "id": 7,
+      "region": "Región del Libertador Gral. Bernardo O’Higgins",
+      "comunas": [
+        "Rancagua",
+        "Codegua",
+        "Coinco",
+        "Coltauco",
+        "Doñihue",
+        "Graneros",
+        "Las Cabras",
+        "Machalí",
+        "Malloa",
+        "Mostazal",
+        "Olivar",
+        "Peumo",
+        "Pichidegua",
+        "Quinta de Tilcoco",
+        "Rengo",
+        "Requínoa",
+        "San Vicente",
+        "Pichilemu",
+        "La Estrella",
+        "Litueche",
+        "Marchihue",
+        "Navidad",
+        "Paredones",
+        "San Fernando",
+        "Chépica",
+        "Chimbarongo",
+        "Lolol",
+        "Nancagua",
+        "Palmilla",
+        "Peralillo",
+        "Placilla",
+        "Pumanque",
+        "Santa Cruz"
+      ]
+    },
+    {
+      "id": 8,
+      "region": "Región del Maule",
+      "comunas": [
+        "Talca",
+        "Constitución",
+        "Curepto",
+        "Empedrado",
+        "Maule",
+        "Pelarco",
+        "Pencahue",
+        "Río Claro",
+        "San Clemente",
+        "San Rafael",
+        "Cauquenes",
+        "Chanco",
+        "Pelluhue",
+        "Curicó",
+        "Hualañé",
+        "Licantén",
+        "Molina",
+        "Rauco",
+        "Romeral",
+        "Sagrada Familia",
+        "Teno",
+        "Vichuquén",
+        "Linares",
+        "Colbún",
+        "Longaví",
+        "Parral",
+        "Retiro",
+        "San Javier",
+        "Villa Alegre",
+        "Yerbas Buenas"
+      ]
+    },
+    {
+      "id": 9,
+      "region": "Región de Ñuble",
+      "comunas": [
+        "Cobquecura",
+        "Coelemu",
+        "Ninhue",
+        "Portezuelo",
+        "Quirihue",
+        "Ránquil",
+        "Treguaco",
+        "Bulnes",
+        "Chillán Viejo",
+        "Chillán",
+        "El Carmen",
+        "Pemuco",
+        "Pinto",
+        "Quillón",
+        "San Ignacio",
+        "Yungay",
+        "Coihueco",
+        "Ñiquén",
+        "San Carlos",
+        "San Fabián",
+        "San Nicolás"
+      ]
+    },
+    {
+      "id": 10,
+      "region": "Región del Biobío",
+      "comunas": [
+        "Concepción",
+        "Coronel",
+        "Chiguayante",
+        "Florida",
+        "Hualqui",
+        "Lota",
+        "Penco",
+        "San Pedro de la Paz",
+        "Santa Juana",
+        "Talcahuano",
+        "Tomé",
+        "Hualpén",
+        "Lebu",
+        "Arauco",
+        "Cañete",
+        "Contulmo",
+        "Curanilahue",
+        "Los Álamos",
+        "Tirúa",
+        "Los Ángeles",
+        "Antuco",
+        "Cabrero",
+        "Laja",
+        "Mulchén",
+        "Nacimiento",
+        "Negrete",
+        "Quilaco",
+        "Quilleco",
+        "San Rosendo",
+        "Santa Bárbara",
+        "Tucapel",
+        "Yumbel",
+        "Alto Biobío"
+      ]
+    },
+    {
+      "id": 12,
+      "region": "Región de la Araucanía",
+      "comunas": [
+        "Temuco",
+        "Carahue",
+        "Cunco",
+        "Curarrehue",
+        "Freire",
+        "Galvarino",
+        "Gorbea",
+        "Lautaro",
+        "Loncoche",
+        "Melipeuco",
+        "Nueva Imperial",
+        "Padre las Casas",
+        "Perquenco",
+        "Pitrufquén",
+        "Pucón",
+        "Saavedra",
+        "Teodoro Schmidt",
+        "Toltén",
+        "Vilcún",
+        "Villarrica",
+        "Cholchol",
+        "Angol",
+        "Collipulli",
+        "Curacautín",
+        "Ercilla",
+        "Lonquimay",
+        "Los Sauces",
+        "Lumaco",
+        "Purén",
+        "Renaico",
+        "Traiguén",
+        "Victoria"
+      ]
+    },
+    {
+      "id": 13,
+      "region": "Región de Los Ríos",
+      "comunas": [
+        "Valdivia",
+        "Corral",
+        "Lanco",
+        "Los Lagos",
+        "Máfil",
+        "Mariquina",
+        "Paillaco",
+        "Panguipulli",
+        "La Unión",
+        "Futrono",
+        "Lago Ranco",
+        "Río Bueno"
+      ]
+    },
+    {
+      "id": 14,
+      "region": "Región de Los Lagos",
+      "comunas": [
+        "Puerto Montt",
+        "Calbuco",
+        "Cochamó",
+        "Fresia",
+        "Frutillar",
+        "Los Muermos",
+        "Llanquihue",
+        "Maullín",
+        "Puerto Varas",
+        "Castro",
+        "Ancud",
+        "Chonchi",
+        "Curaco de Vélez",
+        "Dalcahue",
+        "Puqueldón",
+        "Queilén",
+        "Quellón",
+        "Quemchi",
+        "Quinchao",
+        "Osorno",
+        "Puerto Octay",
+        "Purranque",
+        "Puyehue",
+        "Río Negro",
+        "San Juan de la Costa",
+        "San Pablo",
+        "Chaitén",
+        "Futaleufú",
+        "Hualaihué",
+        "Palena"
+      ]
+    },
+    {
+      "id": 15,
+      "region": "Región Aisén del Gral. Carlos Ibáñez del Campo",
+      "comunas": [
+        "Coihaique",
+        "Lago Verde",
+        "Aisén",
+        "Cisnes",
+        "Guaitecas",
+        "Cochrane",
+        "O’Higgins",
+        "Tortel",
+        "Chile Chico",
+        "Río Ibáñez"
+      ]
+    },
+    {
+      "id": 16,
+      "region": "Región de Magallanes y de la Antártica Chilena",
+      "comunas": [
+        "Punta Arenas",
+        "Laguna Blanca",
+        "Río Verde",
+        "San Gregorio",
+        "Cabo de Hornos (Ex Navarino)",
+        "Antártica",
+        "Porvenir",
+        "Primavera",
+        "Timaukel",
+        "Natales",
+        "Torres del Paine"
+      ]
+    },
+    {
+      "id": 17,
+      "region": "Región Metropolitana de Santiago",
+      "comunas": [
+        "Cerrillos",
+        "Cerro Navia",
+        "Conchalí",
+        "El Bosque",
+        "Estación Central",
+        "Huechuraba",
+        "Independencia",
+        "La Cisterna",
+        "La Florida",
+        "La Granja",
+        "La Pintana",
+        "La Reina",
+        "Las Condes",
+        "Lo Barnechea",
+        "Lo Espejo",
+        "Lo Prado",
+        "Macul",
+        "Maipú",
+        "Ñuñoa",
+        "Pedro Aguirre Cerda",
+        "Peñalolén",
+        "Providencia",
+        "Pudahuel",
+        "Quilicura",
+        "Quinta Normal",
+        "Recoleta",
+        "Renca",
+        "Santiago",
+        "San Joaquín",
+        "San Miguel",
+        "San Ramón",
+        "Vitacura",
+        "Puente Alto",
+        "Pirque",
+        "San José de Maipo",
+        "Colina",
+        "Lampa",
+        "Tiltil",
+        "San Bernardo",
+        "Buin",
+        "Calera de Tango",
+        "Paine",
+        "Melipilla",
+        "Alhué",
+        "Curacaví",
+        "María Pinto",
+        "San Pedro",
+        "Talagante",
+        "El Monte",
+        "Isla de Maipo",
+        "Padre Hurtado",
+        "Peñaflor"
+      ]
+    }
+  ],
+  "payments": [
+    {
+      "id": "d4ac1e72-6b1d-41ed-bcfe-dacd58ddb5c5",
+      "valor": 272440,
+      "metodo_pago": "",
+      "user_id": "e44e2ed9-df4b-427a-9620-aa3caa2e1b0c",
+      "envio": {
+        "direccion": "2988 Melvin Way",
+        "comuna": "Quinta de Tilcoco",
+        "region": "Región del Libertador Gral. Bernardo O’Higgins",
+        "empresa": "Bluexpress",
+        "valor": 12500
+      },
+      "created_at": "2026-10-10T12:44:37.357Z"
+    },
+    {
+      "id": "1cf1894a-9519-4074-9493-9ad81702c6e9",
+      "valor": 267940,
+      "metodo_pago": "paypal",
+      "user_id": "e44e2ed9-df4b-427a-9620-aa3caa2e1b0c",
+      "envio": {
+        "direccion": "2988 Melvin Way",
+        "comuna": "Coquimbo",
+        "region": "Coquimbo",
+        "empresa": "Starken",
+        "valor": 8000
+      },
+      "created_at": "2026-12-10T12:44:37.357Z"
+    },
+    {
+      "id": "1cf1894a-9519-4074-9493-9ad81702c6e9",
+      "valor": 267940,
+      "metodo_pago": "paypal",
+      "user_id": "e44e2ed9-df4b-427a-9620-aa3caa2e1b0c",
+      "envio": {
+        "direccion": "2988 Melvin Way",
+        "comuna": "Coquimbo",
+        "region": "Coquimbo",
+        "empresa": "Starken",
+        "valor": 8000
+      },
+      "created_at": "2026-11-10T12:44:37.357Z"
+    },
+    {
+      "id": "1cf1894a-9519-4074-9493-9ad81702c6e9",
+      "valor": 26940,
+      "metodo_pago": "paypal",
+      "user_id": "e44e2ed9-df4b-427a-9620-aa3caa2e1b0c",
+      "envio": {
+        "direccion": "2988 Melvin Way",
+        "comuna": "Coquimbo",
+        "region": "Coquimbo",
+        "empresa": "Starken",
+        "valor": 8000
+      },
+      "created_at": "2026-11-10T12:44:37.357Z"
+    }
+  ],
+  "sales": [
+    {
+      "id": "1",
+      "month": 6,
+      "year": 2026,
+      "total": 25980,
+      "producto": [
+        {
+          "id": "d40350ea-c1fe-4dca-93fb-802951273edd",
+          "name": "GG Galaxy Series - Aurora - RPG Dice Set",
+          "category": "accesorios",
+          "description": "Conjunto de 7 dados acrílicos de primera calidadGalaxy Series: colores atrayentes y efectos resplandecientes gracias a sus partículas de purpurina El paquete contiene D4, D6, D8, D10x2 (10 y 00), D12 y D20 Todos los dados tienen bordes redondeados Son perfectos para una gran variedad de juegos de rol y otros juegos parecidos",
+          "brand": "",
+          "stock": 7,
+          "price": 14990,
+          "sale": true,
+          "discount": 10,
+          "image": "dados_aurora.webp"
+        },
+        {
+          "id": "0f3ee268-f8d9-46a0-bffd-0f2b24ec9ffd",
+          "name": "Cultos Innombrables: Inous - Códigos Pnakóticos",
+          "category": "juegos-rol",
+          "description": "iNous es una aventura sobre nuevas tecnologías y dimensiones alternativas para Cultos Innombrables. Forma parte de la primera temporada de Códigos Pnakóticos, pero puede jugarse de forma totalmente independiente con cualquier culto dispuesto a descubrir nuevos secretos arcanos.",
+          "brand": "Nosolorol",
+          "stock": 13,
+          "price": 10990,
+          "sale": true,
+          "discount": 10,
+          "image": "inous_cultos.webp"
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "month": 11,
+      "year": 2026,
+      "total": 2750003,
+      "producto": [
+
+      ]
+    },
+    {
+      "id": "3",
+      "month": 10,
+      "year": 2026,
+      "total": 2750003,
+      "producto": [
+
+      ]
+    },
+    {
+      "id": "4",
+      "month": 7,
+      "year": 2026,
+      "total": 2750003,
+      "producto": [
+
+      ]
+    },
+    {
+      "id": "5",
+      "month": 11,
+      "year": 2026,
+      "total": 2750003,
+      "producto": [
+
+      ]
+    },
+    {
+      "id": "6",
+      "month": 11,
+      "year": 2026,
+      "total": 2750003,
+      "producto": [
+
+      ]
+    },
+    {
+      "id": "7",
+      "month": 11,
+      "year": 2026,
+      "total": 2750003,
+      "producto": [
+
+      ]
+    },
+    {
+      "id": "8",
+      "month": 11,
+      "year": 2026,
+      "total": 2750003,
+      "producto": [
+
+      ]
+    },
+    {
+      "id": "9",
+      "month": 11,
+      "year": 2026,
+      "total": 2750003,
+      "producto": [
+
+      ]
+    },
+    {
+      "id": "10",
+      "month": 11,
+      "year": 2026,
+      "total": 2750003,
+      "producto": [
+
+      ]
+    },
+    {
+      "id": "11",
+      "month": 11,
+      "year": 2026,
+      "total": 2750003,
+      "producto": [
+
+      ]
+    },
+    {
+      "id": "12",
+      "month": 11,
+      "year": 2026,
+      "total": 2750003,
+      "producto": [
+
+      ]
+    },
+    {
+      "id": "13",
+      "month": 11,
+      "year": 2026,
+      "total": 2750003,
+      "producto": [
+
+      ]
+    },
+    {
+      "id": "14",
+      "month": 11,
+      "year": 2026,
+      "total": 2750003,
+      "producto": [
+
+      ]
+    }
+  ]
 }

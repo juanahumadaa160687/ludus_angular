@@ -7,7 +7,7 @@ import {Producto} from '../../models/Productos';
 @Injectable()
 export class ShoppingCartService {
 
-  private productsUrl = 'http://127.0.0.1:3000/cart';
+  private shoppingCartUrl = 'http://127.0.0.1:3000/cart';
 
   httpOptions = {
     headers: {
@@ -18,18 +18,18 @@ export class ShoppingCartService {
   constructor(private http: HttpClient) {}
 
   getCart(id: string): Observable<ShoppingCart> {
-    return this.http.get<ShoppingCart>(`${this.productsUrl}`, this.httpOptions);
+    return this.http.get<ShoppingCart>(`${this.shoppingCartUrl}`, this.httpOptions);
   }
 
   createCart(cart: ShoppingCart): Observable<ShoppingCart> {
-    return this.http.post<ShoppingCart>(`${this.productsUrl}`, {cart}, this.httpOptions);
+    return this.http.post<ShoppingCart>(`${this.shoppingCartUrl}`, {cart}, this.httpOptions);
   }
 
   updateCart(items: {producto: Producto, quantity: number}[], updated_at: string): Observable<ShoppingCart> {
-    return this.http.patch<ShoppingCart>(`${this.productsUrl}`, {items, updated_at}, this.httpOptions);
+    return this.http.patch<ShoppingCart>(`${this.shoppingCartUrl}`, {items, updated_at}, this.httpOptions);
   }
 
   deleteCart(id: string): Observable<ShoppingCart> {
-    return this.http.delete<ShoppingCart>(`${this.productsUrl}`, this.httpOptions);
+    return this.http.delete<ShoppingCart>(`${this.shoppingCartUrl}`, this.httpOptions);
   }
 }

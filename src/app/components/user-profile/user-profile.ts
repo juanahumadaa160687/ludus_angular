@@ -1,9 +1,12 @@
-import { Component } from '@angular/core';
+import {Component, OnInit, signal} from '@angular/core';
 import {RouterLink, RouterOutlet} from '@angular/router';
 import {clearSessionStorage, getItem, getSessionStorage, saveItem, saveSessionStorage} from '../../utils/storage';
 import {FormBuilder, FormControl, FormGroup, ReactiveFormsModule, Validators} from '@angular/forms';
 import {NgClass} from '@angular/common';
 import {futureDate, minAge, noTrailingSpaces, validName, validUsername} from '../../utils/validators';
+import {UsersService} from '../../services/users/users-service';
+import Swal from 'sweetalert2';
+import {Usuarios} from '../../models/Usuarios';
 
 @Component({
   imports: [
@@ -12,47 +15,34 @@ import {futureDate, minAge, noTrailingSpaces, validName, validUsername} from '..
     NgClass,
     RouterLink
   ],
+  providers: [UsersService],
   selector: 'app-user-profile',
   styleUrl: './user-profile.css',
   templateUrl: './user-profile.html',
 })
-export class UserProfile {
+export class UserProfile implements OnInit {
 
-  usuario = getSessionStorage('usuario') || {};
+  usuario = signal<Usuarios[]>([]);
 
   /*
   * @description formulario que recoge la información editable del usuario
   */
   editUserForm = new FormGroup({
-    firstName: new FormControl(this.usuario.first_name, [validName, noTrailingSpaces]),
-    lastName: new FormControl(this.usuario.last_name, [validName, noTrailingSpaces]),
-    email: new FormControl(this.usuario.email, [Validators.email]),
-    username: new FormControl(this.usuario.username, [validUsername]),
-    birthday: new FormControl(this.usuario.birthday, [futureDate, minAge]),
-    address: new FormControl(this.usuario.address),
+    firstName: new FormControl(this.usuario()[0].first_name, [validName, noTrailingSpaces]),
+    lastName: new FormControl(this.usuario()[0].last_name, [validName, noTrailingSpaces]),
+    email: new FormControl(this.usuario()[0].email, [Validators.email]),
+    username: new FormControl(this.usuario()[0].username, [validUsername]),
+    birthday: new FormControl(this.usuario()[0].birthday, [futureDate, minAge]),
+    address: new FormControl(this.usuario()[0].address),
   })
 
-  nombre = '';
-  apellido = '';
-  correo = '';
-  nombreUsuario = '';
-  fechaNacimiento = '';
-  direccion = '';
-
-
-  constructor(private router: RouterOutlet) {}
+  constructor(private usersService: UsersService) {}
 
   ngOnInit() {
-    /*
-    * @description suscripción a los cambios en los valores del formulario de edición de usuario
-    */
-    this.editUserForm.valueChanges.subscribe(change => {
-      this.nombre = change.firstName;
-      this.apellido = change.lastName;
-      this.correo = change.email;
-      this.nombreUsuario = change.username;
-      this.fechaNacimiento = change.birthday;
-      this.direccion = change.address;
+    this.usersService.getLoggedUser().subscribe({
+      next: user => {
+        this.usuario.set(user)
+      }
     })
   }
 
@@ -61,23 +51,40 @@ export class UserProfile {
   */
   onSubmit() {
     if (this.editUserForm.valid) {
-      let usuarios = getItem('usuarios')
 
-      let index = usuarios.findIndex((user: any) => user.guid === this.usuario.guid);
+      const nombre = this.editUserForm.controls['firstName'].value || this.usuario()[0].first_name;
+      const apellido = this.editUserForm.controls['lastName'].value || this.usuario()[0].last_name;
+      const email = this.editUserForm.controls['email'].value || this.usuario()[0].email;
+      const username = this.editUserForm.controls['username'].value || this.usuario()[0].username;
+      const birthday = this.editUserForm.controls['birthday'].value || this.usuario()[0].birthday;
+      const direccion = this.editUserForm.controls['address'].value || this.usuario()[0].address;
+      const updated_at = new Date().toString();
 
-      usuarios[index].first_name = this.nombre;
-      usuarios[index].last_name = this.apellido;
-      usuarios[index].email = this.correo;
-      usuarios[index].username = this.nombreUsuario;
-      usuarios[index].birthday = this.fechaNacimiento;
-      usuarios[index].address = this.direccion;
-
-      saveItem('usuarios', usuarios)
-
-      saveSessionStorage('usuario', usuarios[index])
-
-      window.location.reload();
-
+      this.usersService.editUser(this.usuario()[0].id, nombre, apellido, email, username, birthday, direccion, updated_at).subscribe({
+        next: ()=> {
+          Swal.fire({
+            title: "Éxito.",
+            text: "El perfil de usuario ha sido actualizado",
+            icon: "success",
+            theme: "dark",
+            timer: 3000,
+          }).then(() => {
+            window.location.reload();
+          })
+        },
+        error: err => {
+          console.log(err);
+          Swal.fire({
+            title: "Algo salió mal...",
+            text: "No se pudo actualizar la información de usuario, por favor inténtalo más tarde.",
+            icon: "error",
+            theme: "dark",
+            timer: 3000,
+          }).then(() => {
+            window.location.reload();
+          })
+        }
+      })
     }
   }
 
@@ -85,16 +92,26 @@ export class UserProfile {
   * @description función que da de baja al usuario
   */
   deleteClient(){
-    let users = getItem('usuarios')
-
-    let index = users.findIndex((user: any) => user.guid === this.usuario.guid);
-
-    users.splice(index, 1);
-
-    saveItem('usuarios', users)
-
-    clearSessionStorage()
-
-    window.location.href='/home'
+    Swal.fire({
+      title:"¿Estás seguro?",
+      text: "Esta acción no se puede deshacer",
+      icon: "question",
+      theme: "dark",
+      confirmButtonColor: "danger",
+      confirmButtonText: "Sí, eliminar",
+      cancelButtonColor: "primary",
+      cancelButtonText: "Cancelar",
+    }).then((result) => {
+      if (result.isConfirmed) {
+        this.usersService.deleteUser(this.usuario()[0].id).subscribe({
+          next: () => {
+            clearSessionStorage()
+          },
+          complete: () => {
+            window.location.href="/home";
+          }
+        })
+      }
+    })
   }
 }

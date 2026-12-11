@@ -17,6 +17,7 @@ import {Cart} from './components/cart/cart';
 import {Terminos} from './components/terminos/terminos';
 import {Privacidad} from './components/privacidad/privacidad';
 import {Envios} from './components/envios/envios';
+import {Pagos} from './components/pagos/pagos';
 
 export const routes: Routes = [
 
@@ -66,14 +67,19 @@ export const routes: Routes = [
     title: 'Iniciar Sesión'
   },
   {
+    path: 'sign-up',
+    component: SignUp,
+    title: 'Registrarse'
+  },
+  {
     path: 'cart',
     component: Cart,
     title: 'Carrito de Compras'
   },
   {
-    path: 'sign-up',
-    component: SignUp,
-    title: 'Registrarse'
+    path: 'payment',
+    component: Pagos,
+    title: 'Pago'
   },
   {
     path: 'profile',

@@ -1,24 +1,26 @@
-import { Component } from '@angular/core';
-import {Router, RouterLink, RouterOutlet} from "@angular/router";
+import {Component, OnInit, signal} from '@angular/core';
+import {RouterLink, RouterOutlet} from "@angular/router";
 import {FormBuilder, FormGroup, ReactiveFormsModule, Validators} from '@angular/forms';
-import {getItem, saveSessionStorage} from '../../utils/storage';
 import Swal from 'sweetalert2';
 import {UsersService} from '../../services/users/users-service';
+import {Usuarios} from '../../models/Usuarios';
 
 @Component({
   imports: [
     RouterOutlet,
     ReactiveFormsModule,
-    RouterLink
+    RouterLink,
   ],
   providers: [UsersService],
   selector: 'app-sign-in',
   styleUrl: './sign-in.css',
   templateUrl: './sign-in.html',
 })
-export class SignIn {
+export class SignIn implements OnInit {
 
   signInForm!: FormGroup;
+
+  usuario = signal<Usuarios[]>([]);
 
   constructor(private formBuilder: FormBuilder, private usersService: UsersService) {
     this.signInForm = this.formBuilder.group({
@@ -27,45 +29,63 @@ export class SignIn {
     })
   }
 
+  ngOnInit() {
+
+  }
+
   /*
   * @description función que permite iniciar sesión en la página, si los datos son válidos y el usuario es cliente, será redirigido a la tienda, si es administrador, irá a su dashboard
   */
   onSubmit() {
 
     if (this.signInForm.valid) {
-      const username = this.signInForm.get('username')?.value;
-      const password = this.signInForm.get('password')?.value;
+      const username = this.signInForm.controls['username'].value;
+      const password = this.signInForm.controls['password'].value;
 
-      this.usersService.getUsers().subscribe((users) => {
-        const user = users.find(u => u.username === username && u.password === password);
-        if (user) {
-          saveSessionStorage('usuario', user);
-          if (user.role === 'admin') {
+      this.usersService.getUserByUsername(username).subscribe({
+        next: res => {
+          this.usuario.set(res)
+
+          if (this.usuario()[0].username === username && this.usuario()[0].password === password) {
+            this.usersService.updateUserStatus(this.usuario()[0].id, true, new Date().toString()).subscribe({
+              next: () => {
+
+                if(this.usuario()[0].role === 'administrador'){
+                  Swal.fire({
+                    icon: 'success',
+                    title: 'Éxito',
+                    text: `Bienvenido ${this.usuario()[0].first_name} ${this.usuario()[0].last_name}`,
+                    confirmButtonText: 'Aceptar',
+                    theme: 'dark'
+                  }).then((result) => {
+                    if (result.isConfirmed) {
+                      window.location.href = '/admin';
+                    }
+                  })
+                }else if (this.usuario()[0].role === 'cliente'){
+                  Swal.fire({
+                    icon: 'success',
+                    title: 'Éxito',
+                    text: `Bienvenido ${this.usuario()[0].first_name} ${this.usuario()[0].last_name}`,
+                    confirmButtonText: 'Aceptar',
+                    cancelButtonColor: 'primary',
+                    theme: 'dark'
+                  }).then((result) => {
+                    if (result.isConfirmed) {
+                      window.location.href = '/tienda';
+                    }
+                  })
+                }
+              }
+            })
+          }else {
             Swal.fire({
-              icon: 'success',
-              title: 'Bienvenido Administrador',
-              text: `¡Hola ${user.first_name} ${user.last_name}! Has iniciado sesión correctamente.`,
-              confirmButtonText: 'Ir al Dashboard'
-            }).then(() => {
-              window.location.href = '/admin';
-            });
-          } else {
-            Swal.fire({
-              icon: 'success',
-              title: 'Bienvenido',
-              text: `¡Hola ${user.first_name} ${user.last_name}! Has iniciado sesión correctamente.`,
-              confirmButtonText: 'Ir a la Tienda'
-            }).then(() => {
-              window.location.href = '/tienda';
+              icon: 'error',
+              title: 'Error de inicio de sesión',
+              text: 'Usuario o contraseña incorrectos. Por favor, inténtalo de nuevo.',
+              confirmButtonText: 'Aceptar'
             });
           }
-        } else {
-          Swal.fire({
-            icon: 'error',
-            title: 'Error de inicio de sesión',
-            text: 'Usuario o contraseña incorrectos. Por favor, inténtalo de nuevo.',
-            confirmButtonText: 'Aceptar'
-          });
         }
       });
     } else {

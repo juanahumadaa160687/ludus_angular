@@ -8,11 +8,11 @@
           </li>
           <li class="breadcrumb-divider"></li>
           <li class="breadcrumb-item">
-            @if (producto.category === 'juegos-mesa'){
+            @if (producto().category === 'juegos-mesa'){
               <a class="breadcrumb-link" routerLink="/juegos-mesa">Juegos de Mesa</a>
-            }@else if (producto.category === 'juegos-cartas'){
+            }@else if (producto().category === 'juegos-cartas'){
               <a class="breadcrumb-link" routerLink="/juegos-cartas">Juegos de Cartas</a>
-            }@else if (producto.category === 'juegos-rol'){
+            }@else if (producto().category === 'juegos-rol'){
               <a class="breadcrumb-link" routerLink="/juegos-rol">Juegos de Rol</a>
             }@else{
               <a class="breadcrumb-link" routerLink="/accesorios">Accesorios</a>
@@ -20,39 +20,39 @@
           </li>
           <li class="breadcrumb-divider"></li>
           <li class="breadcrumb-item">
-            <a class="breadcrumb-link" routerLink="producto/{{producto.guid}}">{{producto.name}}</a>
+            <a class="breadcrumb-link" routerLink="producto/{{producto().id}}">{{producto().name}}</a>
           </li>
         </ol>
       </nav>
     </div>
     <div class="container" id="product-container">
       <div class="" id="img-container">
-        <img src="img/{{ producto.category }}/{{ producto.image }}" alt="{{ producto.name }}">
+        <img src="img/{{ producto().category }}/{{ producto().image }}" alt="{{ producto().name }}">
       </div>
       <div class="" id="info-container">
         <div class="d-flex justify-content-end align-items-center w-100">
-          @if(producto.stock > 10){
-            <p id="stock-normal">Quedan {{ producto.stock }} unidades</p>
-          } @else if (producto.stock < 10 && producto.stock > 1){
-            <p id="stock-bajo">Quedan {{ producto.stock }} unidades</p>
-          }@else if (producto.stock === 0) {
+          @if(producto().stock > 10){
+            <p id="stock-normal">Quedan {{ producto().stock }} unidades</p>
+          } @else if (producto().stock < 10 && producto().stock > 1){
+            <p id="stock-bajo">Quedan {{ producto().stock }} unidades</p>
+          }@else if (producto().stock === 0) {
             <p id="sin-stock">Producto sin stock</p>
           }
         </div>
         <div class="d-flex flex-column justify-content-center md:justify-content-start text-center md:text-start">
-          <p><small>{{ producto.brand }}</small></p>
-          <h5>{{ producto.name }}</h5>
-          <p>{{ producto.description }}</p>
+          <p><small>{{ producto().brand }}</small></p>
+          <h5>{{ producto().name }}</h5>
+          <p>{{ producto().description }}</p>
         </div>
         <div class="d-flex flex-column justify-content-center md:justify-content-start text-center md:text-start">
-          @if(producto.discount > 0) {
+          @if(producto().discount > 0) {
             <div class="d-flex justify-content-center md:justify-content-start align-items-center">
-              <p class="me-4 mb-0" id="old-price">{{ currency_format.format(producto.price) }}</p>
-              <p id="descuento" class="mb-0">-{{ producto.discount }}%</p>
+              <p class="me-4 mb-0" id="old-price">{{ currency_format.format(producto().price) }}</p>
+              <p id="descuento" class="mb-0">-{{ producto().discount }}%</p>
             </div>
-            <h3>{{ currency_format.format(producto.price - producto.price * producto.discount/100) }}</h3>
+            <h3>{{ currency_format.format(producto().price - producto().price * producto().discount/100) }}</h3>
           } @else {
-            <h5>{{ currency_format.format(producto.price) }}</h5>
+            <h5>{{ currency_format.format(producto().price) }}</h5>
           }
         </div>
         <div class="d-flex justify-content-center md:justify-content-start text-center md:text-start">
@@ -62,8 +62,8 @@
           </form>
         </div>
         <div id="buttons-container">
-          @if(producto.stock > 0) {
-            <button class="cta-button" (click)="addToCart()"><i class="bi bi-cart-plus"></i> Agregar al Carrito</button>
+          @if(producto().stock > 0) {
+            <button class="cta-button" (click)="addToCart(producto().id)"><i class="bi bi-cart-plus"></i> Agregar al Carrito</button>
           } @else {
             <button class="disabled-button"><i class="bi bi-cart-plus"></i> Agregar al Carrito</button>
           }

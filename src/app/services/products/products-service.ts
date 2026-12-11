@@ -44,6 +44,10 @@ export class ProductsService {
     return this.httpClient.put<Producto>(`${this.productsUrl}/${product.id}`, product, this.httpOptions);
   }
 
+  updateProductOnSale(id: string, sale: boolean, discount: number): Observable<any> {
+    return this.httpClient.patch<Producto>(`${this.productsUrl}/${id}`, {sale, discount}, this.httpOptions);
+  }
+
   updateStock(id: string, stock: number): Observable<Producto> {
     return this.httpClient.patch<Producto>(`${this.productsUrl}/${id}`, {stock}, this.httpOptions);
   }
@@ -51,5 +55,4 @@ export class ProductsService {
   deleteProduct(id: string): Observable<unknown> {
     return this.httpClient.delete(`${this.productsUrl}/${id}`, this.httpOptions);
   }
-
 }

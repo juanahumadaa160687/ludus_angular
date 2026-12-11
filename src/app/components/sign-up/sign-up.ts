@@ -110,58 +110,77 @@ export class SignUp {
 
     if (this.signUpForm.valid) {
 
-      const newUser: Usuarios = {
-        id: id,
-        first_name: this.signUpForm.value.firstName,
-        last_name: this.signUpForm.value.lastName,
-        birthday: this.signUpForm.value.birthday,
-        email: this.signUpForm.value.email,
-        address: this.signUpForm.value.address,
-        username: this.signUpForm.value.username,
-        password: this.signUpForm.value.password,
-        image: user_avatar,
-        role: 'cliente',
-        created_at: new Date().toString(),
-        updated_at: new Date().toString()
-      }
+      this.usersService.getUsers().subscribe({
+        next: result => {
+          let emailExist = result.find((r: any) => r.email === this.signUpForm.value.email);
+          let usernameExist = result.find((r: any) => r.username === this.signUpForm.value.username);
 
-      this.usersService.createUser(newUser).subscribe({
-        next: () => {
-          Swal.fire({
-            title: "Usuario registrado correctamente",
-            text: `Bienvenido ${newUser.first_name} ${newUser.last_name}`,
-            icon: "success",
-            theme: 'dark',
-            confirmButtonText: 'Iniciar Sesión',
-            cancelButtonText: 'Cancelar',
-          }).then((result) => {
-            if (result.isConfirmed) {
-              window.location.href = '/sign-in';
-            }else{
-              window.location.href = '/home';
+          if(!emailExist && !usernameExist){
+            const newUser: Usuarios = {
+              id: id,
+              first_name: this.signUpForm.value.firstName,
+              last_name: this.signUpForm.value.lastName,
+              birthday: this.signUpForm.value.birthday,
+              address: this.signUpForm.value.address,
+              username: this.signUpForm.value.username,
+              email: this.signUpForm.value.email,
+              password: this.signUpForm.value.password,
+              image: user_avatar,
+              role: 'cliente',
+              is_logged: false,
+              created_at: new Date().toString(),
+              updated_at: new Date().toString(),
+              logged_at: ''
             }
-          })
-        },
-        error: (error) => {
-          console.log(error);
-          Swal.fire({
-            title: "Algo salió mal...",
-            text: "Error en el registro de usuario, por favor inténtalo más tarde.",
-            icon: "error",
-            theme: 'dark',
-            timer: 3000,
-          }).then(() => {
-            window.location.href = '/home';
-          })
+
+            this.usersService.createUser(newUser).subscribe({
+              next: () => {
+                Swal.fire({
+                  title: "Usuario registrado correctamente",
+                  text: `Bienvenido ${newUser.first_name} ${newUser.last_name}`,
+                  icon: "success",
+                  theme: 'dark',
+                  confirmButtonText: 'Iniciar Sesión',
+                  cancelButtonText: 'Cancelar',
+                }).then((result) => {
+                  if (result.isConfirmed) {
+                    window.location.href = '/sign-in';
+                  }else{
+                    window.location.href = '/home';
+                  }
+                })
+              },
+              error: (error) => {
+                console.log(error);
+                Swal.fire({
+                  title: "Algo salió mal...",
+                  text: "Error en el registro de usuario, por favor inténtalo más tarde.",
+                  icon: "error",
+                  theme: 'dark',
+                  timer: 3000,
+                }).then(() => {
+                  window.location.href = '/home';
+                })
+              }
+            })
+          }else if (emailExist) {
+            Swal.fire({
+              title: "Algo anda mal...",
+              text: "El email ingresado ya existe.",
+              icon: "error",
+              theme: 'dark',
+              timer: 3000,
+            })
+          } else if (usernameExist) {
+            Swal.fire({
+              title: "Algo anda mal...",
+              text: "El nombre de usuario ingresado ya existe.",
+              icon: "error",
+              theme: 'dark',
+              timer: 3000,
+            })
+          }
         }
-      })
-    }else {
-      Swal.fire({
-        title: "Algo anda mal...",
-        text: "Revisa tus datos e inténta nuevamente.",
-        icon: "error",
-        theme: 'dark',
-        timer: 3000,
       })
     }
   }

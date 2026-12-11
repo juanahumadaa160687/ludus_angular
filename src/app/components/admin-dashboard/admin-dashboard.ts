@@ -1,20 +1,27 @@
-import { Component } from '@angular/core';
-import {ActivatedRoute, Router, RouterLink, RouterOutlet} from '@angular/router';
-import {clearSessionStorage, getItem, getSessionStorage, saveItem} from '../../utils/storage';
+import {Component, OnInit, signal} from '@angular/core';
+import {RouterLink, RouterOutlet} from '@angular/router';
+import {getItem} from '../../utils/storage';
 import Chart from 'chart.js/auto';
 import {FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators} from '@angular/forms';
 import {NgClass} from '@angular/common';
 import {
-  futureDate, hasNoLowerCase, hasNoNumber, hasNoUpperCase,
-  minAge,
+  hasNoLowerCase,
+  hasNoNumber,
+  hasNoUpperCase,
   minLengthMaxLength,
-  noTrailingSpaces, passwordNotMatch,
+  noTrailingSpaces,
+  passwordNotMatch,
   validName,
   validUsername
 } from '../../utils/validators';
 import {Avatar, Style} from '@dicebear/core';
 import definition from '@dicebear/styles/pixelbot.json';
 import Swal from 'sweetalert2';
+import {Usuarios} from '../../models/Usuarios';
+import {UsersService} from '../../services/users/users-service';
+import {PaymentService} from '../../services/payment/payment-service';
+import {ProductsService} from '../../services/products/products-service';
+import {SalesService} from '../../services/sales/sales-service';
 
 @Component({
   imports: [
@@ -24,11 +31,12 @@ import Swal from 'sweetalert2';
     RouterLink,
     NgClass
   ],
+  providers: [UsersService, PaymentService, ProductsService, SalesService],
   selector: 'app-admin-dashboard',
   styleUrl: './admin-dashboard.css',
   templateUrl: './admin-dashboard.html',
 })
-export class AdminDashboard {
+export class AdminDashboard implements OnInit {
 
   /*
   * @description permite el cambio a formato moneda chilena
@@ -54,7 +62,10 @@ export class AdminDashboard {
 
   productForm!: FormGroup;
 
-  admin = getSessionStorage('usuario') || {};
+  user = signal<Usuarios>({} as Usuarios);
+  ventasMes = signal(0);
+  ventasAnnio = signal(0);
+  ventasPeriodo = signal<any[]>([]);
 
   lineChart: any = [];
 
@@ -62,7 +73,7 @@ export class AdminDashboard {
 
   productos = getItem('productos') || [];
 
-  constructor(private routerOutlet: RouterOutlet, private formBuilder: FormBuilder, private router: Router) {
+  constructor(private formBuilder: FormBuilder, private usersService: UsersService, private productsService: ProductsService, private paymentService: PaymentService, private salesService: SalesService) {
     this.adminSignUpForm = formBuilder.group({
       firstName: ['', {
         validators: [
@@ -114,47 +125,90 @@ export class AdminDashboard {
 
     this.productForm = this.formBuilder.group({
 
-      nombreProducto: [''],
-      marca:[''],
-      categoria: [''],
-      descripcion: [''],
-      precio: [''],
-      oferta: [''],
-      stock: [''],
-      descuento: [''],
-      imagen: ['']
+      nombreProducto: ['', [Validators.required]],
+      marca: ['', [Validators.required]],
+      categoria: ['', [Validators.required]],
+      descripcion: ['', [Validators.required]],
+      precio: ['', [Validators.required]],
+      oferta: ['', [Validators.required]],
+      stock: ['', [Validators.required]],
+      descuento: ['', [Validators.required]],
+      imagen: ['', [Validators.required]],
 
     })
   }
 
   ngOnInit() {
 
+    this.usersService.getLoggedUser().subscribe({
+      next: user => {
+        this.user.set(user[0])
+      }
+    })
+
+    let data: number[] = []
+
+    let d = 0
+    for (let i = 0; i < 12; i++) {
+      this.salesService.getSalesPerMonth(i).subscribe({
+        next: value => {
+          d = value.filter((v: any) => v.month === i && v.year == new Date().getFullYear()).reduce((a, b) => a + b.total, 0) || 0;
+          data.push(d)
+        }
+      })
+    }
+    this.ventasPeriodo.set(data)
+
+    this.salesService.getSalesPerMonth(new Date().getMonth()).subscribe({
+      next: data => {
+        let total = 0;
+        data.forEach(t => {
+          total += t.total;
+        })
+        this.ventasMes.set(total)
+      }
+    })
+
+    this.salesService.getSales().subscribe({
+      next: data => {
+        let total = 0;
+        data.forEach(t => {
+          total += t.total
+        })
+        this.ventasAnnio.set(total);
+      },
+      complete: () => {
+        this.lineChart = new Chart('total-ventas', {
+          type: 'line',
+          data: {
+            labels: ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'],
+            datasets: [{
+              label: 'Monto ($)',
+              data: this.ventasPeriodo(),
+              borderWidth: 1,
+              backgroundColor: 'rgba(255,138,28,0.2)',
+              pointBorderColor: 'rgba(255,138,28, 1)',
+              tension: 0,
+              fill: true,
+              borderColor: 'rgba(255,138,28,1)',
+            }]
+          },
+          options: {
+            scales: {
+              y: {
+                beginAtZero: true,
+              }
+            }
+          }
+        })
+      }
+    })
+
     /*
     * @description creación de un gráfico de línea
     */
-    this.lineChart = new Chart('total-ventas', {
-      type: 'line',
-      data: {
-        labels: ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio'],
-        datasets: [{
-          label: 'Ventas',
-          data: [100, 200, 300, 600, 300, 400],
-          borderWidth: 1,
-          backgroundColor: 'rgba(255,138,28,0.2',
-          pointBorderColor: 'rgba(255,138,28, 1)',
-          tension: 0,
-          fill: true,
-          borderColor: 'rgba(255,138,28,1)',
-        }]
-      },
-      options: {
-        scales: {
-          y: {
-            beginAtZero: true,
-          }
-        }
-      }
-    });
+
+
 
     /*
     * @description creación de un gráfico de barra
@@ -162,7 +216,7 @@ export class AdminDashboard {
     this.barChart = new Chart('ventas-categoria', {
       type: 'bar',
       data:{
-        labels: ['Enero', 'Febrero', 'Marzo'],
+        labels: ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'],
         datasets: [
           {
             label: 'Juegos de Mesa',
@@ -209,8 +263,6 @@ export class AdminDashboard {
   */
   onSubmit(){
 
-    let usuarios = getItem('usuarios') || [];
-
     let style = new Style(definition);
     let avatar = new Avatar(style, {
       "tags": [
@@ -220,31 +272,58 @@ export class AdminDashboard {
     });
     let user_avatar = avatar.toDataUri()
 
-    let guid = crypto.randomUUID()
+    let id = crypto.randomUUID()
 
     let newAdmin = {
-      guid: guid,
+      id: id,
       first_name: this.adminSignUpForm.value.firstName,
       last_name: this.adminSignUpForm.value.lastName,
+      birthday: '',
+      address: '',
       email: this.adminSignUpForm.value.email,
       username: this.adminSignUpForm.value.username,
       password: this.adminSignUpForm.value.password,
       role: 'administrador',
-      fecha_registro: new Date(),
-      avatar_img: user_avatar,
+      image: user_avatar,
+      is_logged: false,
+      created_at: new Date().toString(),
+      updated_at: '',
+      logged_at: ''
     }
 
     if (this.adminSignUpForm.valid) {
-      usuarios.push(newAdmin)
 
-      saveItem('usuarios', usuarios)
-
-      Swal.fire({
-        icon: 'success',
-        title: 'Éxito',
-        text: 'Administrador registrado exitosamente',
-        timer: 3000,
-        theme: 'dark'
+      this.usersService.createUser(newAdmin).subscribe({
+        next: () => {
+          Swal.fire({
+            icon: 'success',
+            title: 'Éxito',
+            text: 'Administrador registrado exitosamente',
+            theme: 'dark',
+            confirmButtonText: 'Iniciar Sesión',
+            confirmButtonColor: 'primary',
+            cancelButtonText: 'Continuar',
+            cancelButtonColor: 'secondary',
+          }).then(result => {
+            if (result.isConfirmed) {
+              this.usersService.updateUserStatus(this.user().id, false, new Date().toString()).subscribe({
+                next: () => {
+                  window.location.href='/sign-in'
+                }
+              })
+            }
+          })
+        },
+        error: error => {
+          console.log(error)
+          Swal.fire({
+            icon: 'error',
+            title: 'Algo anda mal...',
+            text: "No se pudo registrar al nuevo administrador. Intenta nuevamente",
+            theme: 'dark',
+            timer: 3000,
+          })
+        }
       })
     }
   }
@@ -254,37 +333,33 @@ export class AdminDashboard {
   */
   onProductSubmit() {
 
-    let guid = crypto.randomUUID()
-
-    let sale: boolean;
-
-    sale = this.productForm.value.oferta === 'true';
+    let id = crypto.randomUUID()
 
     let newProducto = {
-      guid: guid,
+      id: id,
       name: this.productForm.value.nombreProducto,
       category: this.productForm.value.categoria,
       description: this.productForm.value.descripcion,
       brand: this.productForm.value.marca,
       stock: this.productForm.value.stock,
       price: this.productForm.value.precio,
-      sale: sale,
+      sale: false,
       discount: this.productForm.value.descuento,
       image: this.productForm.value.imagen,
     }
 
-    let productos = getItem('productos') || [];
-
-    productos.push(newProducto)
-
-    saveItem('productos', productos)
-
-    Swal.fire({
-      icon: 'success',
-      title: 'Éxito',
-      text: 'Producto registrado exitosamente',
-      timer: 3000,
-      theme: 'dark'
+    this.productsService.createProduct(newProducto).subscribe({
+      next: () => {
+        Swal.fire({
+          icon: 'success',
+          title: 'Éxito',
+          text: 'Producto registrado exitosamente',
+          timer: 3000,
+          theme: 'dark'
+        }).then(() => {
+          window.location.reload()
+        })
+      }
     })
   }
 
@@ -307,14 +382,53 @@ export class AdminDashboard {
   */
   deleteAdmin(){
 
-    let usuarios = getItem('usuarios')
+    Swal.fire({
+      title: '¿Estás seguro?',
+      text: 'Esta acción no se puede revertir',
+      icon: "warning",
+      theme: "dark",
+      confirmButtonColor: "danger",
+      confirmButtonText: 'Si, Eliminar',
+      cancelButtonText: 'Cancelar',
+      cancelButtonColor: 'secondary',
+    }).then(result => {
+      if (result.isConfirmed) {
+        this.usersService.deleteUser(this.user().id).subscribe({
+          next: () => {
+            window.location.href='/home'
+          }
+        })
+      }
+    })
+  }
 
-    let index = usuarios.findIndex((u: any) => u.guid === this.admin.guid)
+  deleteProduct(){
 
-    usuarios.splice(index, 1)
+  }
 
-    clearSessionStorage()
-
-    window.location.href = '/home';
+  createLineChart(data: any){
+    return new Chart('total_ventas', {
+      type: 'line',
+      data: {
+        labels: ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'],
+        datasets: [{
+          label: 'Monto ($)',
+          data: data,
+          borderWidth: 1,
+          backgroundColor: 'rgba(255,138,28,0.2',
+          pointBorderColor: 'rgba(255,138,28, 1)',
+          tension: 0,
+          fill: true,
+          borderColor: 'rgba(255,138,28,1)',
+        }]
+      },
+      options: {
+        scales: {
+          y: {
+            beginAtZero: true,
+          }
+        }
+      }
+    })
   }
 }

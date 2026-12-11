@@ -26,12 +26,32 @@ export class UsersService {
     return this.httpClient.get<Usuarios>(`${this.usersUrl}/${id}`, this.httpOptions);
   }
 
+  getUserByEmail(email: string): Observable<Usuarios[]> {
+    return this.httpClient.get<Usuarios[]>(`${this.usersUrl}?email=${email}`, this.httpOptions);
+  }
+
+  getUserByUsername(username: string): Observable<Usuarios[]> {
+    return this.httpClient.get<Usuarios[]>(`${this.usersUrl}?username=${username}`, this.httpOptions);
+  }
+
+  getLoggedUser(): Observable<Usuarios[]> {
+    return this.httpClient.get<Usuarios[]>(`${this.usersUrl}?is_logged=true`, this.httpOptions);
+  }
+
   createUser(user: Usuarios): Observable<any> {
     return this.httpClient.post(this.usersUrl, user, this.httpOptions);
   }
 
-  editUser(user: any): Observable<any> {
-    return this.httpClient.put(`${this.usersUrl}/${user.id}`, user, this.httpOptions);
+  editUser(id: string, nombre: string, apellido: string, birthday: string, direccion: string, email: string, username: string, updated_at: string): Observable<any> {
+    return this.httpClient.patch(`${this.usersUrl}/${id}`, {nombre, apellido, birthday, direccion, email, username, updated_at}, this.httpOptions);
+  }
+
+  updateUserStatus(id: string, is_logged: boolean, logged_at: string): Observable<any> {
+    return this.httpClient.patch(`${this.usersUrl}/${id}`, {is_logged, logged_at}, this.httpOptions);
+  }
+
+  resetPassword(id: string, password: string, updated_at: string): Observable<any> {
+    return this.httpClient.patch(`${this.usersUrl}/${id}`, {password, updated_at}, this.httpOptions);
   }
 
   deleteUser(id: string): Observable<any> {

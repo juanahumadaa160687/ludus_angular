@@ -4,15 +4,15 @@
       <div>
         <div class="card" style="width: 25rem;">
           <div class="card-body">
-            <img src="{{admin.avatar_img}}" class="card-img rounded-circle" alt="">
-            <h5 class="mt-4 mb-0 card-title text-center">{{admin.first_name + ' ' + admin.last_name}}</h5>
-            <p class="card-text text-center">{{admin.role}}</p>
+            <img src="{{user().image}}" class="card-img rounded-circle" alt="">
+            <h5 class="mt-4 mb-0 card-title text-center">{{user().first_name + ' ' + user().last_name}}</h5>
+            <p class="card-text text-center">{{user().role}}</p>
           </div>
         </div>
       </div>
       <div id="admin-buttons">
         <div>
-          <button class="btn-solid theme-primary w-100" routerLink="reset-password/{{admin.guid}}">Cambiar Contraseña</button>
+          <button class="btn-solid theme-primary w-100" routerLink="reset-password/{{user().id}}">Cambiar Contraseña</button>
         </div>
         <div>
           <button class="btn-solid theme-danger w-100" (click)="deleteAdmin()">Eliminar Cuenta</button>
@@ -31,11 +31,11 @@
         </div>
         <div class="info">
           <p>Ventas del Mes</p>
-          <h3 class="text-end">${{formatter.format(1000000)}}</h3>
+          <h3 class="text-end">${{formatter.format(ventasMes())}}</h3>
         </div>
         <div class="info">
           <p>Ventas del Año</p>
-          <h3 class="text-end">${{formatter.format(10000000)}}</h3>
+          <h3 class="text-end">${{formatter.format(ventasAnnio())}}</h3>
         </div>
       </div>
       <div id="graficos">
