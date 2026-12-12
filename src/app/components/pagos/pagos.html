@@ -1,0 +1,125 @@
+<router-outlet>
+  <div class="container-fluid">
+    <div id="main">
+      <div id="info">
+        <div class="mb-8">
+          <h4>Datos de contacto</h4>
+          <ul class="list-group">
+            <li class="list-group-item">Nombre: {{usuario().first_name}} {{usuario().last_name}}</li>
+            <li class="list-group-item">Email: {{usuario().email}}</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Datos de envío</h4>
+          <form [formGroup]="direccionForm">
+            @if(usuario().address){
+              <div class="mb-5">
+                <label for="direccion" class="form-label">Dirección de Envío</label>
+                <input type="text" formControlName="direccion" id="direccion" class="form-control" readonly>
+              </div>
+            }@else{
+              <div class="mb-5">
+                <label for="direccion" class="form-label">Dirección de Envío</label>
+                <input type="text" formControlName="direccion" id="direccion" class="form-control">
+              </div>
+            }
+            <div class="mb-5">
+              <label for="region" class="form-label">Region</label>
+              <select name="region" id="region" formControlName="region" class="form-control" >
+                <option value="0">Selecciona tu región</option>
+                @for(r of regiones(); track $index) {
+                  <option value="{{r.id}}">{{r.region}}</option>
+                }
+              </select>
+            </div>
+            <div class="mb-5">
+              <label for="comuna" class="form-label">Comuna</label>
+              <select name="comunas" id="comunas" formControlName="comuna" class="form-control">
+                <option value="" selected>Selecciona tu comuna</option>
+                @for(c of comunas().comunas; track $index) {
+                  <option value="{{c}}">{{c}}</option>
+                }
+              </select>
+            </div>
+          </form>
+        </div>
+      </div>
+      <div id="envio">
+        <form [formGroup]="envioForm">
+          <div class="form-field mb-9">
+            <input type="radio" id="bluexpress" class="radio" formControlName="valor" [value]=12500 />
+            <div class="form-field-content">
+              <label for="bluexpress" class="fw-medium"><i class="bi bi-truck"></i> Bluexpress</label>
+              <small class="form-text">$12.500. Entrega en 2 a 4 días hábiles.</small>
+            </div>
+          </div>
+          <div class="form-field mb-9">
+            <input type="radio" id="chilexpress" class="radio" formControlName="valor" [value]=10500 />
+            <div class="form-field-content">
+              <label for="chilexpress" class="fw-medium"><i class="bi bi-truck"></i> Chilexpress</label>
+              <small class="form-text">$10.500. Entrega en 1 a 3 días hábiles</small>
+            </div>
+          </div>
+          <div class="form-field mb-9">
+            <input type="radio" id="starken" class="radio" formControlName="valor" [value]=8000 />
+            <div class="form-field-content">
+              <label for="starken" class="fw-medium"><i class="bi bi-truck"></i> Starken</label>
+              <small class="form-text">$8.000. Entrega en 3 a 7 días hábiles.</small>
+            </div>
+          </div>
+          <div class="form-field mb-9">
+            <input type="radio" id="tienda" class="radio" formControlName="valor" [value]=0 />
+            <div class="form-field-content">
+              <label for="tienda" class="fw-medium"><i class="bi bi-shop-window"></i> Retiro en tienda</label>
+              <small class="form-text">Gratis</small>
+            </div>
+          </div>
+        </form>
+      </div>
+      <div id="metodo-pago">
+        <div id="buttons" class="d-flex justify-content-center align-items-center">
+          <form [formGroup]="formaPagoForm" class="row g-3">
+            <div class="col mb-7">
+              <button class="btn btn-solid" (click)="medio_pago.set('debito-credito')"><i class="fa fa-credit-card"></i> Débito/Crédito</button>
+            </div>
+            <div class="col mb-7">
+              <button class="btn btn-solid" (click)="medio_pago.set('apple-pay')"><i class="bi bi-apple"></i> Apple Pay</button>
+            </div>
+            <div class="col mb-7">
+              <button class="btn btn-solid" (click)="medio_pago.set('google-pay')"><i class="bi bi-google"></i> Google Pay</button>
+            </div>
+            <div class="col mb-7">
+              <button class="btn btn-solid" (click)="medio_pago.set('paypal')"><i class="bi bi-paypal"></i> PayPal</button>
+            </div>
+          </form>
+        </div>
+        <div class="mt-6">
+          <ul class="list-group list-group-flush">
+            <li class="list-group-item">
+              <div class="item">
+                <div><h5 class="text-start">Subtotal:</h5></div>
+                <div><h5 class="text-end">{{currency_format.format(subtotal())}}</h5></div>
+              </div>
+            </li>
+            <li class="list-group-item">
+              <div class="item">
+                <div><h5 class="text-start">Envío:</h5></div>
+                <div><h5 class="text-end">{{currency_format.format(valorEnvio())}}</h5></div>
+              </div>
+            </li>
+            <li class="list-group-item">
+              <div class="item">
+                <div><h4 class="text-start">Total:</h4></div>
+                <div><h4 class="text-end">{{currency_format.format(valorEnvio() + subtotal())}}</h4></div>
+              </div>
+            </li>
+          </ul>
+        </div>
+        <div class="d-flex flex-column lg:flex-row-reverse justify-content-center align-items-center gap-3 mt-6">
+          <button class="cta-button" type="button" (click)="createPayment()">Pagar</button>
+          <button class="primary-button">Volver</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</router-outlet>

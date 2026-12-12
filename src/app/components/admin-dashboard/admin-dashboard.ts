@@ -65,13 +65,19 @@ export class AdminDashboard implements OnInit {
   user = signal<Usuarios>({} as Usuarios);
   ventasMes = signal(0);
   ventasAnnio = signal(0);
-  ventasPeriodo = signal<any[]>([]);
+  ventasPeriodo = signal<any[]>([])
+  juegosMesaMes = signal(0);
+  juegosCartasMes = signal(0);
+  juegosRolMes = signal(0);
+  accesoriosMes = signal(0);
+  clientesTotales = signal(0);
+  clientesNuevos = signal(0)
 
   lineChart: any = [];
 
   barChart: any = [];
 
-  productos = getItem('productos') || [];
+  pieChart: any = [];
 
   constructor(private formBuilder: FormBuilder, private usersService: UsersService, private productsService: ProductsService, private paymentService: PaymentService, private salesService: SalesService) {
     this.adminSignUpForm = formBuilder.group({
@@ -147,35 +153,24 @@ export class AdminDashboard implements OnInit {
     })
 
     let data: number[] = []
-
     let d = 0
     for (let i = 0; i < 12; i++) {
-      this.salesService.getSalesPerMonth(i).subscribe({
+      this.salesService.getSalesPerMonthYear(i, new Date().getFullYear()).subscribe({
         next: value => {
-          d = value.filter((v: any) => v.month === i && v.year == new Date().getFullYear()).reduce((a, b) => a + b.total, 0) || 0;
+          d = value.reduce((a, b) => a + b.total, 0) || 0;
           data.push(d)
         }
       })
     }
     this.ventasPeriodo.set(data)
 
-    this.salesService.getSalesPerMonth(new Date().getMonth()).subscribe({
+    this.salesService.getSalesPerMonthYear(new Date().getMonth(), new Date().getFullYear()).subscribe({
       next: data => {
         let total = 0;
         data.forEach(t => {
           total += t.total;
         })
         this.ventasMes.set(total)
-      }
-    })
-
-    this.salesService.getSales().subscribe({
-      next: data => {
-        let total = 0;
-        data.forEach(t => {
-          total += t.total
-        })
-        this.ventasAnnio.set(total);
       },
       complete: () => {
         this.lineChart = new Chart('total-ventas', {
@@ -188,7 +183,7 @@ export class AdminDashboard implements OnInit {
               borderWidth: 1,
               backgroundColor: 'rgba(255,138,28,0.2)',
               pointBorderColor: 'rgba(255,138,28, 1)',
-              tension: 0,
+              tension: 0.3,
               fill: true,
               borderColor: 'rgba(255,138,28,1)',
             }]
@@ -204,58 +199,91 @@ export class AdminDashboard implements OnInit {
       }
     })
 
-    /*
-    * @description creación de un gráfico de línea
-    */
-
-
-
-    /*
-    * @description creación de un gráfico de barra
-    */
-    this.barChart = new Chart('ventas-categoria', {
-      type: 'bar',
-      data:{
-        labels: ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'],
-        datasets: [
-          {
-            label: 'Juegos de Mesa',
-            data: [100, 200, 500],
-            backgroundColor: 'rgba(255,188,94,0.2)',
-            borderColor: 'rgba(255,188,94,1)',
-            borderWidth: 1
-          },
-          {
-            label: 'Juegos de Cartas',
-            data: [200, 400, 100],
-            backgroundColor: 'rgba(125,255,149,0.2)',
-            borderColor: 'rgba(125,255,149,1)',
-            borderWidth: 1
-          },
-          {
-            label: 'Juegos de Rol',
-            data: [250, 100, 400],
-            backgroundColor: 'rgba(255,128,128,0.2)',
-            borderColor: 'rgba(255,128,128,1)',
-            borderWidth: 1
-          },
-          {
-            label: 'Accesorios',
-            data: [400, 500, 200],
-            backgroundColor: 'rgba(135,209,255,0.2)',
-            borderColor: 'rgba(135,209,255,1)',
-            borderWidth: 1
-          }
-        ]
-      },
-      options: {
-        scales: {
-          y: {
-            beginAtZero: true,
-          }
-        }
+    this.salesService.getSales().subscribe({
+      next: data => {
+        let total = 0;
+        data.forEach(t => {
+          total += t.total
+        })
+        this.ventasAnnio.set(total);
       }
     })
+
+    let total_a = 0;
+    let total_b = 0;
+    let total_c = 0;
+    let total_e = 0;
+    for(let i = 0; i < 12; i++){
+      this.salesService.getSalesPerMonthYear(i, new Date().getFullYear()).subscribe({
+        next: value => {
+         value.forEach(val => {
+            val.items.forEach(val => {
+              if(val.category === 'juegos-mesa'){
+                total_a += val.price * val.quantity
+              }else if (val.category === 'juegos-cartas'){
+                total_b += val.price * val.quantity
+
+              }else if (val.category === 'juegos-rol'){
+                total_c += val.price * val.quantity
+
+              }else if (val.category === 'accesorios'){
+                total_e += val.price * val.quantity
+              }
+              this.juegosMesaMes.set(total_a)
+              this.juegosCartasMes.set(total_b)
+              this.juegosRolMes.set(total_c)
+              this.accesoriosMes.set(total_e)
+           })
+         })
+        },
+      })
+    }
+
+    this.salesService.getSales().subscribe({
+      complete: () => {
+        this.pieChart = new Chart('ventas-categoria', {
+          type: 'pie',
+          data: {
+            labels: ['Juegos de Mesa', 'Juegos de Cartas', 'Juegos de Rol', 'Accesorios'],
+            datasets: [
+              {
+                label: 'Cantidad Vendida',
+                data: [this.juegosMesaMes(), this.juegosCartasMes(), this.juegosRolMes(), this.accesoriosMes()],
+                backgroundColor: ['rgba(255,188,94,0.2)', 'rgba(125,255,149,0.2)', 'rgba(255,128,128,0.2)', 'rgba(135,209,255,0.2)'],
+                borderColor: ['rgba(255,188,94,1)', 'rgba(125,255,149,1)', 'rgba(255,128,128,1)', 'rgba(135,209,255,1)'],
+                borderWidth: 1,
+                hoverOffset: 4,
+              },
+            ],
+          },
+          options: {
+            plugins: {
+              legend: {
+                position: 'bottom',
+              }
+            }
+          }
+        })
+      }
+    })
+
+    this.usersService.getUsers().subscribe({
+      next: data => {
+        let clientes = data.filter(c => c.role === 'cliente');
+        this.clientesTotales.set(clientes.length)
+
+        let nuevos = data.filter(c => c.role === 'cliente' && new Date(c.created_at).getFullYear() === new Date().getFullYear())
+        this.clientesNuevos.set(nuevos.length)
+      }
+    })
+
+    this.usersService.getUsers().subscribe({
+      next: data => {
+
+
+      }
+    })
+
   }
 
   /*
@@ -286,9 +314,9 @@ export class AdminDashboard implements OnInit {
       role: 'administrador',
       image: user_avatar,
       is_logged: false,
-      created_at: new Date().toString(),
-      updated_at: '',
-      logged_at: ''
+      created_at: new Date(),
+      updated_at: new Date(),
+      logged_at: new Date(),
     }
 
     if (this.adminSignUpForm.valid) {
@@ -306,7 +334,7 @@ export class AdminDashboard implements OnInit {
             cancelButtonColor: 'secondary',
           }).then(result => {
             if (result.isConfirmed) {
-              this.usersService.updateUserStatus(this.user().id, false, new Date().toString()).subscribe({
+              this.usersService.updateUserStatus(this.user().id, false, new Date()).subscribe({
                 next: () => {
                   window.location.href='/sign-in'
                 }
@@ -431,4 +459,5 @@ export class AdminDashboard implements OnInit {
       }
     })
   }
+
 }

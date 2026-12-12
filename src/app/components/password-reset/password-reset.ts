@@ -76,7 +76,7 @@ export class PasswordReset {
 
     if (this.passwordResetForm.valid) {
 
-      this.usersService.resetPassword(this.user, this.passwordResetForm.controls['password'].value, new Date().toString()).subscribe({
+      this.usersService.resetPassword(this.user, this.passwordResetForm.controls['password'].value, new Date()).subscribe({
         next: () => {
           Swal.fire({
             icon: 'success',
@@ -88,7 +88,7 @@ export class PasswordReset {
           }).then((result) => {
             if (result.isConfirmed) {
               if(this.logged_user()[0]){
-                this.usersService.updateUserStatus(this.logged_user()[0].id, false, new Date().toString()).subscribe({
+                this.usersService.updateUserStatus(this.logged_user()[0].id, false, new Date()).subscribe({
                   next: () => {
                     window.location.href = '/sign-in';
                   }

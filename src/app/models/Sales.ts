@@ -5,5 +5,11 @@ export interface Sales {
   month: number;
   year: number;
   total: number;
-  productos: Producto[];
+  items: [
+    {
+      category: string;
+      price: number;
+      quantity: number;
+    }
+  ]
 }

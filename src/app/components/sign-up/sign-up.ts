@@ -128,9 +128,9 @@ export class SignUp {
               image: user_avatar,
               role: 'cliente',
               is_logged: false,
-              created_at: new Date().toString(),
-              updated_at: new Date().toString(),
-              logged_at: ''
+              created_at: new Date(),
+              updated_at: new Date(),
+              logged_at: new Date()
             }
 
             this.usersService.createUser(newUser).subscribe({

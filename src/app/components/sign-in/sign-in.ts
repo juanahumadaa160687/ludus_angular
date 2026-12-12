@@ -47,7 +47,7 @@ export class SignIn implements OnInit {
           this.usuario.set(res)
 
           if (this.usuario()[0].username === username && this.usuario()[0].password === password) {
-            this.usersService.updateUserStatus(this.usuario()[0].id, true, new Date().toString()).subscribe({
+            this.usersService.updateUserStatus(this.usuario()[0].id, true, new Date()).subscribe({
               next: () => {
 
                 if(this.usuario()[0].role === 'administrador'){

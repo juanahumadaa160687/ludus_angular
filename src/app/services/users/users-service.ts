@@ -42,15 +42,15 @@ export class UsersService {
     return this.httpClient.post(this.usersUrl, user, this.httpOptions);
   }
 
-  editUser(id: string, nombre: string, apellido: string, birthday: string, direccion: string, email: string, username: string, updated_at: string): Observable<any> {
+  editUser(id: string, nombre: string, apellido: string, birthday: string, direccion: string, email: string, username: string, updated_at: Date): Observable<any> {
     return this.httpClient.patch(`${this.usersUrl}/${id}`, {nombre, apellido, birthday, direccion, email, username, updated_at}, this.httpOptions);
   }
 
-  updateUserStatus(id: string, is_logged: boolean, logged_at: string): Observable<any> {
+  updateUserStatus(id: string, is_logged: boolean, logged_at: Date): Observable<any> {
     return this.httpClient.patch(`${this.usersUrl}/${id}`, {is_logged, logged_at}, this.httpOptions);
   }
 
-  resetPassword(id: string, password: string, updated_at: string): Observable<any> {
+  resetPassword(id: string, password: string, updated_at: Date): Observable<any> {
     return this.httpClient.patch(`${this.usersUrl}/${id}`, {password, updated_at}, this.httpOptions);
   }
 

@@ -10,7 +10,7 @@ export interface Usuarios {
   role: string;
   image: string;
   is_logged: boolean;
-  created_at: string;
-  updated_at: string;
-  logged_at: string;
+  created_at: Date;
+  updated_at: Date;
+  logged_at: Date;
 }

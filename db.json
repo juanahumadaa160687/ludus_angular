@@ -126,7 +126,7 @@
       "category": "juegos-cartas",
       "description": "¡Mabosstiff ex es un Pokémon tipo Agua que puede ser un gran aliado en tu baraja! Evoluciona de Mabosstiff y usa su habilidad y ataque para dominar el campo de batalla. Este conjunto también incluye 5 paquetes de refuerzo Pokémon TCG y una tarjeta lenticular de gran tamaño con el propio Pokémon.",
       "brand": "The Pokémon Company",
-      "stock": -1,
+      "stock": 0,
       "price": 20990,
       "sale": false,
       "discount": 0,
@@ -398,9 +398,9 @@
       "role": "cliente",
       "image": "https://api.dicebear.com/10.x/pixelbot/svg?tags=animation&seed=e44e2ed9",
       "is_logged": false,
-      "created_at": "Mon Dec 07 2026 21:00:49 GMT-0300 (hora de verano de Chile)",
-      "updated_at": "Mon Dec 07 2026 21:00:49 GMT-0300 (hora de verano de Chile)",
-      "logged_at": "Wed Dec 09 2026 01:22:08 GMT-0300 (hora de verano de Chile)"
+      "created_at": "2026-11-10T12:44:37.357Z",
+      "updated_at": "2026-11-10T12:44:37.357Z",
+      "logged_at": "2026-11-10T12:44:37.357Z"
     },
     {
       "id": "732e2705-3688-4375-8613-2f9cd325479d",
@@ -414,9 +414,9 @@
       "role": "cliente",
       "image": "https://api.dicebear.com/10.x/pixelbot/svg?tags=animation&seed=732e2705",
       "is_logged": false,
-      "created_at": "Mon Dec 07 2026 21:00:49 GMT-0300 (hora de verano de Chile)",
-      "updated_at": "Mon Dec 07 2026 21:00:49 GMT-0300 (hora de verano de Chile)",
-      "logged_at": "Mon Dec 07 2026 21:00:49 GMT-0300 (hora de verano de Chile)"
+      "created_at": "2026-11-10T12:44:37.357Z",
+      "updated_at": "2026-11-10T12:44:37.357Z",
+      "logged_at": "2026-11-10T12:44:37.357Z"
     },
     {
       "id": "de6a8a5e-b9cc-43a9-be45-6068b88c1508",
@@ -430,9 +430,9 @@
       "role": "cliente",
       "image": "https://api.dicebear.com/10.x/pixelbot/svg?tags=animation&seed=de6a8a5e",
       "is_logged": false,
-      "created_at": "Mon Dec 07 2026 21:00:49 GMT-0300 (hora de verano de Chile)",
-      "updated_at": "Mon Dec 07 2026 21:00:49 GMT-0300 (hora de verano de Chile)",
-      "logged_at": "Mon Dec 07 2026 21:00:49 GMT-0300 (hora de verano de Chile)"
+      "created_at": "2026-11-10T12:44:37.357Z",
+      "updated_at": "2026-11-10T12:44:37.357Z",
+      "logged_at": "2026-11-10T12:44:37.357Z"
     },
     {
       "id": "3dc4a75a-9fad-4047-bcf9-397f28dd61f7",
@@ -446,9 +446,9 @@
       "role": "administrador",
       "image": "https://api.dicebear.com/10.x/pixelbot/svg?tags=animation&seed=3dc4a75a",
       "is_logged": true,
-      "created_at": "Mon Dec 07 2026 21:00:49 GMT-0300 (hora de verano de Chile)",
-      "updated_at": "Mon Dec 07 2026 21:00:49 GMT-0300 (hora de verano de Chile)",
-      "logged_at": "Thu Dec 10 2026 10:27:53 GMT-0300 (hora de verano de Chile)"
+      "created_at": "2026-11-10T12:44:37.357Z",
+      "updated_at": "2026-11-10T12:44:37.357Z",
+      "logged_at": "2026-11-10T12:44:37.357Z"
     },
     {
       "id": "658b0f85-16e2-47b3-84dd-9bc960a13b12",
@@ -462,9 +462,9 @@
       "role": "administrador",
       "image": "https://api.dicebear.com/10.x/pixelbot/svg?tags=animation&seed=658b0f85",
       "is_logged": false,
-      "created_at": "Mon Dec 07 2026 21:00:49 GMT-0300 (hora de verano de Chile)",
-      "updated_at": "Mon Dec 07 2026 21:00:49 GMT-0300 (hora de verano de Chile)",
-      "logged_at": "Mon Dec 07 2026 21:00:49 GMT-0300 (hora de verano de Chile)"
+      "created_at": "2026-11-10T12:44:37.357Z",
+      "updated_at": "2026-11-10T12:44:37.357Z",
+      "logged_at": "2026-11-10T12:44:37.357Z"
     }
   ],
   "cart": {
@@ -546,8 +546,8 @@
         "quantity": 1
       }
     ],
-    "created_at": "Mon Dec 07 2026 21:00:49 GMT-0300 (hora de verano de Chile)",
-    "updated_at": "Tue Dec 08 2026 21:59:40 GMT-0300 (hora de verano de Chile)"
+    "created_at": "2026-11-10T12:44:37.357Z",
+    "updated_at": "2026-11-10T12:44:37.357Z"
   },
   "cities": [
     {
@@ -1056,36 +1056,23 @@
       "created_at": "2026-11-10T12:44:37.357Z"
     }
   ],
+
   "sales": [
     {
       "id": "1",
       "month": 6,
       "year": 2026,
-      "total": 25980,
-      "producto": [
+      "total": 40970,
+      "items": [
         {
-          "id": "d40350ea-c1fe-4dca-93fb-802951273edd",
-          "name": "GG Galaxy Series - Aurora - RPG Dice Set",
           "category": "accesorios",
-          "description": "Conjunto de 7 dados acrílicos de primera calidadGalaxy Series: colores atrayentes y efectos resplandecientes gracias a sus partículas de purpurina El paquete contiene D4, D6, D8, D10x2 (10 y 00), D12 y D20 Todos los dados tienen bordes redondeados Son perfectos para una gran variedad de juegos de rol y otros juegos parecidos",
-          "brand": "",
-          "stock": 7,
           "price": 14990,
-          "sale": true,
-          "discount": 10,
-          "image": "dados_aurora.webp"
+          "quantity": 2
         },
         {
-          "id": "0f3ee268-f8d9-46a0-bffd-0f2b24ec9ffd",
-          "name": "Cultos Innombrables: Inous - Códigos Pnakóticos",
           "category": "juegos-rol",
-          "description": "iNous es una aventura sobre nuevas tecnologías y dimensiones alternativas para Cultos Innombrables. Forma parte de la primera temporada de Códigos Pnakóticos, pero puede jugarse de forma totalmente independiente con cualquier culto dispuesto a descubrir nuevos secretos arcanos.",
-          "brand": "Nosolorol",
-          "stock": 13,
           "price": 10990,
-          "sale": true,
-          "discount": 10,
-          "image": "inous_cultos.webp"
+          "quantity": 1
         }
       ]
     },
@@ -1093,117 +1080,244 @@
       "id": "2",
       "month": 11,
       "year": 2026,
-      "total": 2750003,
-      "producto": [
-
+      "total": 80980,
+      "items": [
+        {
+          "category": "juegos-cartas",
+          "price": 45990,
+          "quantity": 1
+        },
+        {
+          "category": "accesorios",
+          "price": 34990,
+          "quantity": 2
+        }
       ]
     },
     {
       "id": "3",
       "month": 10,
       "year": 2026,
-      "total": 2750003,
-      "producto": [
-
+      "total": 100960,
+      "items": [
+        {
+          "category": "juegos-mesa",
+          "price": 32990,
+          "quantity": 2
+        },
+        {
+          "category": "juegos-cartas",
+          "price": 24990,
+          "quantity": 1
+        },
+        {
+          "category": "juegos-rol",
+          "price": 9990,
+          "quantity": 1
+        }
       ]
     },
     {
       "id": "4",
       "month": 7,
       "year": 2026,
-      "total": 2750003,
-      "producto": [
-
+      "total": 128970,
+      "items": [
+        {
+          "category": "juegos-mesa",
+          "price": 81990,
+          "quantity": 1
+        },
+        {
+          "category": "juegos-rol",
+          "price": 9990,
+          "quantity": 1
+        },
+        {
+          "category": "juegos-mesa",
+          "price": 36990,
+          "quantity": 1
+        },
+        {
+          "category": "juegos-cartas",
+          "price": 34990,
+          "quantity": 1
+        }
       ]
     },
     {
       "id": "5",
       "month": 11,
       "year": 2026,
-      "total": 2750003,
-      "producto": [
-
+      "total": 127950,
+      "items": [
+        {
+          "category": "juegos-rol",
+          "price": 10990,
+          "quantity": 1
+        },
+        {
+          "category": "juegos-mesa",
+          "price": 32990,
+          "quantity": 1
+        },
+        {
+          "category": "accesorios",
+          "price": 14990,
+          "quantity": 1
+        },
+        {
+          "category": "juegos-rol",
+          "price": 43990,
+          "quantity": 1
+        },
+        {
+          "category": "juegos-cartas",
+          "price": 24990,
+          "quantity": 1
+        }
       ]
     },
     {
       "id": "6",
-      "month": 11,
+      "month": 0,
       "year": 2026,
-      "total": 2750003,
-      "producto": [
-
+      "total": 40980,
+      "items": [
+        {
+          "category": "accesorios",
+          "price": 23990,
+          "quantity": 1
+        },
+        {
+          "category": "accesorios",
+          "price": 16990,
+          "quantity": 1
+        }
       ]
     },
     {
       "id": "7",
-      "month": 11,
+      "month": 1,
       "year": 2026,
-      "total": 2750003,
+      "total": 44990,
       "producto": [
-
+        {
+          "category": "juegos-rol",
+          "price": 44990,
+          "quantity": 1
+        }
       ]
     },
     {
       "id": "8",
-      "month": 11,
+      "month": 4,
       "year": 2026,
-      "total": 2750003,
-      "producto": [
-
+      "total": 118980,
+      "items": [
+        {
+          "category": "juegos-mesa",
+          "price": 36990,
+          "quantity": 1
+        },
+        {
+          "category": "juegos-mesa",
+          "price": 81990,
+          "quantity": 1
+        }
       ]
     },
     {
       "id": "9",
-      "month": 11,
+      "month": 3,
       "year": 2026,
-      "total": 2750003,
+      "total": 9990,
       "producto": [
-
+        {
+          "category": "juegos-rol",
+          "price": 9990,
+          "quantity": 1
+        }
       ]
     },
     {
       "id": "10",
-      "month": 11,
+      "month": 3,
       "year": 2026,
-      "total": 2750003,
-      "producto": [
-
+      "total": 136970,
+      "items": [
+        {
+          "category": "juegos-mesa",
+          "price": 81990,
+          "quantity": 1
+        },
+        {
+          "category": "juegos-cartas",
+          "price": 24990,
+          "quantity": 1
+        },
+        {
+          "category": "juegos-mesa",
+          "price": 29990,
+          "quantity": 1
+        }
       ]
     },
     {
       "id": "11",
-      "month": 11,
+      "month": 5,
       "year": 2026,
-      "total": 2750003,
-      "producto": [
-
+      "total": 111980,
+      "items": [
+        {
+          "category": "juegos-mesa",
+          "price": 29990,
+          "quantity": 1
+        },
+        {
+          "category": "juegos-mesa",
+          "price": 81990,
+          "quantity": 1
+        }
       ]
     },
     {
       "id": "12",
-      "month": 11,
+      "month": 6,
       "year": 2026,
-      "total": 2750003,
-      "producto": [
-
+      "total": 36990,
+      "items": [
+        {
+          "category": "juegos-mesa",
+          "price": 36990,
+          "quantity": 1
+        }
       ]
     },
     {
       "id": "13",
-      "month": 11,
+      "month": 7,
       "year": 2026,
-      "total": 2750003,
-      "producto": [
-
+      "total": 29990,
+      "items": [
+        {
+          "category": "juegos-mesa",
+          "price": 29990,
+          "quantity": 1
+        }
       ]
     },
     {
       "id": "14",
-      "month": 11,
+      "month": 8,
       "year": 2026,
-      "total": 2750003,
-      "producto": [
-
+      "total": 32990,
+      "items": [
+        {
+          "category": "juegos-mesa",
+          "price": 32990,
+          "quantity": 1
+        }
       ]
     }
   ]

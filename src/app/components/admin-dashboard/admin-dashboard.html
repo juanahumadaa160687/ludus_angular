@@ -23,11 +23,11 @@
       <div id="data">
         <div class="info">
           <p>Usuarios Registrados</p>
-          <h3 class="text-end">{{formatter.format(5000)}}</h3>
+          <h3 class="text-end">{{formatter.format(clientesTotales())}}</h3>
         </div>
         <div class="info">
           <p>Usuarios Nuevos</p>
-          <h3 class="text-end">{{formatter.format(1000)}}</h3>
+          <h3 class="text-end">{{formatter.format(clientesNuevos())}}</h3>
         </div>
         <div class="info">
           <p>Ventas del Mes</p>
@@ -43,7 +43,7 @@
           <canvas id="total-ventas">{{lineChart}}</canvas>
         </div>
         <div class="graph">
-          <canvas id="ventas-categoria">{{barChart}}</canvas>
+          <canvas id="ventas-categoria">{{pieChart}}</canvas>
         </div>
       </div>
       <div id="formularios">

@@ -48,16 +48,25 @@
 
 #graficos{
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, auto);
   justify-items: center;
   align-items: center;
   gap: 2rem;
 
   .graph{
-    width: 600px;
     background-color: var(--color-surface-a10);
     padding: 30px;
     border-radius: 30px;
+
+    #ventas-categoria{
+      width: auto;
+      height: 350px;
+    }
+
+    #total-ventas{
+      width: 700px;
+      height: 300px;
+    }
   }
 }
 

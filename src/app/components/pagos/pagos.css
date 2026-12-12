@@ -1,0 +1,65 @@
+#main{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+
+  padding: 5rem 0;
+}
+
+#envio{
+  display: grid;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem;
+
+  small{
+    color: var(--color-primary-a10);
+    font-size: 1rem;
+  }
+  label{
+    font-size: 1.5rem;
+  }
+}
+
+#info{
+  display: grid;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem;
+}
+
+li{
+  color: var(--color-primary-a10);
+  background-color: transparent;
+  padding: 1rem;
+}
+
+#metodo-pago{
+  display: grid;
+  grid-template-rows: auto auto auto;
+  justify-content: center;
+  align-items: center;
+  padding: 1.5rem;
+
+  .item{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    justify-content: center;
+    align-items: center;
+  }
+}
+
+#buttons{
+  button{
+    background-color: var(--color-surface-a10);
+    width: 250px;
+    height: 56px;
+  }
+
+}
+
+label{
+  color: var(--color-primary-a10);
+}

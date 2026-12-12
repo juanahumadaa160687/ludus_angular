@@ -58,7 +58,7 @@ export class UserProfile implements OnInit {
       const username = this.editUserForm.controls['username'].value || this.usuario()[0].username;
       const birthday = this.editUserForm.controls['birthday'].value || this.usuario()[0].birthday;
       const direccion = this.editUserForm.controls['address'].value || this.usuario()[0].address;
-      const updated_at = new Date().toString();
+      const updated_at = new Date();
 
       this.usersService.editUser(this.usuario()[0].id, nombre, apellido, email, username, birthday, direccion, updated_at).subscribe({
         next: ()=> {
