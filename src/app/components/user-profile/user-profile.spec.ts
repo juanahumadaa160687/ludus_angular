@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { UserProfile } from './user-profile';
-import {ActivatedRoute, provideRouter, RouterOutlet} from '@angular/router';
+import {ActivatedRoute, RouterOutlet} from '@angular/router';
+import {UsersService} from '../../services/users/users-service';
 
 describe('UserProfile', () => {
   let component: UserProfile;
@@ -12,6 +13,7 @@ describe('UserProfile', () => {
       providers: [
         {provide: RouterOutlet, useValue: {} },
         {provide: ActivatedRoute, useValue: {} },
+        {provide: UsersService, useValue: {}}
       ]
     }).compileComponents();
 
@@ -21,6 +23,7 @@ describe('UserProfile', () => {
   });
 
   it('should create', () => {
+
     expect(component).toBeTruthy();
   });
 });

@@ -1201,7 +1201,7 @@
       "month": 1,
       "year": 2026,
       "total": 44990,
-      "producto": [
+      "items": [
         {
           "category": "juegos-rol",
           "price": 44990,
@@ -1232,7 +1232,7 @@
       "month": 3,
       "year": 2026,
       "total": 9990,
-      "producto": [
+      "items": [
         {
           "category": "juegos-rol",
           "price": 9990,
@@ -1315,6 +1315,32 @@
       "items": [
         {
           "category": "juegos-mesa",
+          "price": 32990,
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "15",
+      "month": 2,
+      "year": 2026,
+      "total": 29990,
+      "items": [
+        {
+          "category": "juegos-cartas",
+          "price": 29990,
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "16",
+      "month": 9,
+      "year": 2026,
+      "total": 32990,
+      "items": [
+        {
+          "category": "accesorios",
           "price": 32990,
           "quantity": 1
         }

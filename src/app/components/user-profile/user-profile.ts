@@ -27,16 +27,18 @@ export class UserProfile implements OnInit {
   /*
   * @description formulario que recoge la información editable del usuario
   */
-  editUserForm = new FormGroup({
-    firstName: new FormControl(this.usuario()[0].first_name, [validName, noTrailingSpaces]),
-    lastName: new FormControl(this.usuario()[0].last_name, [validName, noTrailingSpaces]),
-    email: new FormControl(this.usuario()[0].email, [Validators.email]),
-    username: new FormControl(this.usuario()[0].username, [validUsername]),
-    birthday: new FormControl(this.usuario()[0].birthday, [futureDate, minAge]),
-    address: new FormControl(this.usuario()[0].address),
-  })
+  editUserForm!: FormGroup;
 
-  constructor(private usersService: UsersService) {}
+  constructor(private usersService: UsersService, private formBuilder: FormBuilder) {
+    this.editUserForm = this.formBuilder.group({
+      firstName: [this.usuario()[0].first_name, Validators.required, validName, noTrailingSpaces],
+      lastName: [this.usuario()[0].last_name, Validators.required, validName, noTrailingSpaces],
+      birthday: [this.usuario()[0].birthday, Validators.required, minAge, futureDate],
+      address: [this.usuario()[0].address],
+      username: [this.usuario()[0].username, Validators.required, validUsername],
+      email: [this.usuario()[0].email, Validators.required, Validators.email],
+    })
+  }
 
   ngOnInit() {
     this.usersService.getLoggedUser().subscribe({

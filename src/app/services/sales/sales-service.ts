@@ -24,6 +24,10 @@ export class SalesService {
     return this.http.get<Sales[]>(`${this.salesUrl}?month=${month}&year=${year}`, this.httpOptions);
   }
 
+  getSalesByYear(year: number): Observable<Sales[]> {
+    return this.http.get<Sales[]>(`${this.salesUrl}?year=${year}`, this.httpOptions);
+  }
+
   createSale(sale: Sales): Observable<any> {
     return this.http.post<Sales>(`${this.salesUrl}`, {sale}, this.httpOptions);
   }

@@ -22,6 +22,7 @@ import {UsersService} from '../../services/users/users-service';
 import {PaymentService} from '../../services/payment/payment-service';
 import {ProductsService} from '../../services/products/products-service';
 import {SalesService} from '../../services/sales/sales-service';
+import {Sales} from '../../models/Sales';
 
 @Component({
   imports: [
@@ -71,12 +72,9 @@ export class AdminDashboard implements OnInit {
   juegosRolMes = signal(0);
   accesoriosMes = signal(0);
   clientesTotales = signal(0);
-  clientesNuevos = signal(0)
+  clientesNuevos = signal(0);
 
   lineChart: any = [];
-
-  barChart: any = [];
-
   pieChart: any = [];
 
   constructor(private formBuilder: FormBuilder, private usersService: UsersService, private productsService: ProductsService, private paymentService: PaymentService, private salesService: SalesService) {
@@ -209,45 +207,44 @@ export class AdminDashboard implements OnInit {
       }
     })
 
-    let total_a = 0;
-    let total_b = 0;
-    let total_c = 0;
-    let total_e = 0;
-    for(let i = 0; i < 12; i++){
-      this.salesService.getSalesPerMonthYear(i, new Date().getFullYear()).subscribe({
-        next: value => {
-         value.forEach(val => {
-            val.items.forEach(val => {
-              if(val.category === 'juegos-mesa'){
-                total_a += val.price * val.quantity
-              }else if (val.category === 'juegos-cartas'){
-                total_b += val.price * val.quantity
+    this.salesService.getSalesByYear(new Date().getFullYear()).subscribe({
+      next: value => {
+        let q: any[] = [];
 
-              }else if (val.category === 'juegos-rol'){
-                total_c += val.price * val.quantity
+        let total_a = 0;
+        let total_b = 0;
+        let total_c = 0;
+        let total_e = 0;
 
-              }else if (val.category === 'accesorios'){
-                total_e += val.price * val.quantity
-              }
-              this.juegosMesaMes.set(total_a)
-              this.juegosCartasMes.set(total_b)
-              this.juegosRolMes.set(total_c)
-              this.accesoriosMes.set(total_e)
-           })
-         })
-        },
-      })
-    }
+        value.map(q => q.items.filter(f => f.category === 'juegos-mesa').forEach(r => {
+          total_a += r.price * r.quantity;
+          this.juegosMesaMes.set(total_a);
+        }))
+        value.map(q => q.items.filter(f => f.category === 'juegos-cartas').forEach(r => {
+          total_b += r.price * r.quantity;
+          this.juegosCartasMes.set(total_b);
+        }))
+        value.map(q => q.items.filter(f => f.category === 'juegos-rol').forEach(r => {
+          total_c += r.price * r.quantity;
+          this.juegosRolMes.set(total_c);
+        }))
+        value.map(q => q.items.filter(f => f.category === 'accesorios').forEach(r => {
+          total_e += r.price * r.quantity;
+          this.accesoriosMes.set(total_e);
+        }))
+      }
+    })
 
     this.salesService.getSales().subscribe({
       complete: () => {
+
         this.pieChart = new Chart('ventas-categoria', {
           type: 'pie',
           data: {
             labels: ['Juegos de Mesa', 'Juegos de Cartas', 'Juegos de Rol', 'Accesorios'],
             datasets: [
               {
-                label: 'Cantidad Vendida',
+                label: 'Ventas Anuales',
                 data: [this.juegosMesaMes(), this.juegosCartasMes(), this.juegosRolMes(), this.accesoriosMes()],
                 backgroundColor: ['rgba(255,188,94,0.2)', 'rgba(125,255,149,0.2)', 'rgba(255,128,128,0.2)', 'rgba(135,209,255,0.2)'],
                 borderColor: ['rgba(255,188,94,1)', 'rgba(125,255,149,1)', 'rgba(255,128,128,1)', 'rgba(135,209,255,1)'],
@@ -274,13 +271,6 @@ export class AdminDashboard implements OnInit {
 
         let nuevos = data.filter(c => c.role === 'cliente' && new Date(c.created_at).getFullYear() === new Date().getFullYear())
         this.clientesNuevos.set(nuevos.length)
-      }
-    })
-
-    this.usersService.getUsers().subscribe({
-      next: data => {
-
-
       }
     })
 
@@ -432,32 +422,6 @@ export class AdminDashboard implements OnInit {
 
   deleteProduct(){
 
-  }
-
-  createLineChart(data: any){
-    return new Chart('total_ventas', {
-      type: 'line',
-      data: {
-        labels: ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'],
-        datasets: [{
-          label: 'Monto ($)',
-          data: data,
-          borderWidth: 1,
-          backgroundColor: 'rgba(255,138,28,0.2',
-          pointBorderColor: 'rgba(255,138,28, 1)',
-          tension: 0,
-          fill: true,
-          borderColor: 'rgba(255,138,28,1)',
-        }]
-      },
-      options: {
-        scales: {
-          y: {
-            beginAtZero: true,
-          }
-        }
-      }
-    })
   }
 
 }

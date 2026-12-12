@@ -22,19 +22,6 @@ describe('JuegosMesa', () => {
 
   it('should create', () => {
 
-    component.boardGamesProducts = {
-      guid: "177b52ee-cdd2-4541-9878-819f4a6f2e9a",
-      name: "Producto Prueba",
-      category: "Categoria Prueba",
-      description: "Descripción de prueba",
-      brand: "Marca de prueba",
-      stock: 0,
-      price: 20990,
-      sale: false,
-      discount: 0,
-      image: "prueba.webp"
-    }
-
     expect(component).toBeTruthy();
   });
 });
