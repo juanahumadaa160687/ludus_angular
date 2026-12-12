@@ -34,5 +34,6 @@ table{
   th, td{
     background-color: var(--color-surface-a0);
     color: var(--color-primary-a10);
+    padding: 15px;
   }
 }

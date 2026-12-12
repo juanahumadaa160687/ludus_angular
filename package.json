@@ -23,12 +23,14 @@
     "chart.js": "^4.6.2",
     "rxjs": "~7.8.0",
     "sweetalert2": "^11.26.26",
+    "tabulator-tables": "^6.7.1",
     "tslib": "^2.3.0"
   },
   "devDependencies": {
     "@angular/build": "^22.2.6",
     "@angular/cli": "^22.2.6",
     "@angular/compiler-cli": "^22.2.0",
+    "@types/tabulator-tables": "^6.3.6",
     "jsdom": "^30.0.0",
     "json-server": "0.17.4",
     "prettier": "^3.8.1",

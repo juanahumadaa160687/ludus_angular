@@ -9,11 +9,11 @@ import {
   ReactiveFormsModule,
   Validators
 } from '@angular/forms';
-import {getSessionStorage} from '../../utils/storage';
-import Swal from 'sweetalert2';
 import {ShoppingCart} from '../../models/ShoppingCart';
 import {ShoppingCartService} from '../../services/shopping-cart/shopping-cart-service';
 import {Producto} from '../../models/Productos';
+import {Usuarios} from '../../models/Usuarios';
+import {UsersService} from '../../services/users/users-service';
 
 @Component({
   imports: [
@@ -22,7 +22,7 @@ import {Producto} from '../../models/Productos';
     RouterLink,
     ReactiveFormsModule
   ],
-  providers: [ShoppingCartService],
+  providers: [ShoppingCartService, UsersService],
   selector: 'app-cart',
   styleUrl: './cart.css',
   templateUrl: './cart.html',
@@ -45,24 +45,32 @@ export class Cart {
   readonly cart_items = signal([{producto: {} as Producto, quantity: 1}]);
   readonly subtotal = signal(0);
   readonly cantidad = signal(0);
+  readonly usuario = signal<Usuarios>({} as Usuarios);
 
   cantidadForm!: FormGroup;
 
-  usuario = getSessionStorage('usuario') || {};
-
   value: any[] = []
 
-  constructor(private shoppingCartService: ShoppingCartService, private formBuilder: FormBuilder) {
-  }
+  constructor(private usersService: UsersService, private shoppingCartService: ShoppingCartService) {}
 
   ngOnInit() {
     this.loadItems();
     this.calcularSubtotal();
+
+    this.usersService.getLoggedUser().subscribe({
+      next: user => {
+        if (user[0].role !== 'cliente' || !user[0]) {
+          window.location.href = '/login';
+        }else {
+          this.usuario.set(user[0]);
+        }
+      }
+    })
   }
 
   loadItems(){
     this.loading.set(true); this.error.set('');
-    this.shoppingCartService.getCart(this.usuario.id).subscribe({
+    this.shoppingCartService.getCart(this.usuario().id).subscribe({
       next: data => {
         this.cart.set(data);
         let items: any[] = [];
@@ -83,7 +91,7 @@ export class Cart {
   }
 
   calcularSubtotal(){
-    this.shoppingCartService.getCart(this.usuario.id).subscribe({
+    this.shoppingCartService.getCart(this.usuario().id).subscribe({
       next: items => {
         let sub = 0;
         items.items.forEach((valor) => {
@@ -99,7 +107,7 @@ export class Cart {
 * @param identificador del producto a eliminar
 */
   deleteItem(id: string) {
-    this.shoppingCartService.getCart(this.usuario.id).subscribe({
+    this.shoppingCartService.getCart(this.usuario().id).subscribe({
       next: data => {
         const index = data.items.findIndex(((producto: any) => producto.id === id))
         data.items.splice(index, 1);
@@ -112,7 +120,7 @@ export class Cart {
   }
 
   onChange(id: string){
-    this.shoppingCartService.getCart(this.usuario.id).subscribe({
+    this.shoppingCartService.getCart(this.usuario().id).subscribe({
       next: data => {
         let index = data.items.findIndex((producto: any) => producto.producto.id === id);
 

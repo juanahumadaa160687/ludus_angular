@@ -22,7 +22,7 @@ import {UsersService} from '../../services/users/users-service';
 import {PaymentService} from '../../services/payment/payment-service';
 import {ProductsService} from '../../services/products/products-service';
 import {SalesService} from '../../services/sales/sales-service';
-import {Sales} from '../../models/Sales';
+import {TabulatorFull as Tabulator} from 'tabulator-tables';
 
 @Component({
   imports: [
@@ -146,7 +146,11 @@ export class AdminDashboard implements OnInit {
 
     this.usersService.getLoggedUser().subscribe({
       next: user => {
-        this.user.set(user[0])
+        if(user[0].role !== 'administrador' || !user[0]){
+          window.location.href = '/sign-in';
+        }else {
+          this.user.set(user[0])
+        }
       }
     })
 
@@ -271,6 +275,78 @@ export class AdminDashboard implements OnInit {
 
         let nuevos = data.filter(c => c.role === 'cliente' && new Date(c.created_at).getFullYear() === new Date().getFullYear())
         this.clientesNuevos.set(nuevos.length)
+      }
+    })
+
+    this.productsService.getProducts().subscribe({
+      next: data => {
+
+        let datos: any[] = [];
+
+        data.forEach(d => {
+
+          if (d.category === 'juegos-cartas') {
+            datos.push({
+              id: d.id,
+              name: d.name,
+              category: 'Juegos de Cartas',
+              brand: d.brand,
+              stock: d.stock,
+              discount: d.discount,
+              price: this.currency_format.format(d.price),
+            });
+          }else if (d.category === 'accesorios') {
+            datos.push({
+              id: d.id,
+              name: d.name,
+              category: 'Accesorios',
+              brand: d.brand,
+              stock: d.stock,
+              discount: d.discount,
+              price: this.currency_format.format(d.price),
+              sales: d.sale
+            });
+          }else if (d.category === 'juegos-rol') {
+            datos.push({
+              id: d.id,
+              name: d.name,
+              category: 'Juegos de Rol',
+              brand: d.brand,
+              stock: d.stock,
+              discount: d.discount,
+              price: this.currency_format.format(d.price),
+            });
+          }else if (d.category === 'juegos-mesa') {
+            datos.push({
+              id: d.id,
+              name: d.name,
+              category: 'Juegos de Mesa',
+              brand: d.brand,
+              stock: d.stock,
+              discount: d.discount,
+              price: this.currency_format.format(d.price),
+            });
+          }
+        })
+
+        let table = new Tabulator("#productos-table", {
+          data: datos,
+          autoColumns: false,
+          layout: "fitColumns",
+          responsiveLayout: "collapse",
+          addRowPos: "bottom",
+          pagination: true,
+          paginationSize: 15,
+          columns: [
+            {title: 'ID', field: 'id', hozAlign: 'center'},
+            {title: 'Nombre', field: 'name', hozAlign: 'center'},
+            {title: 'Categoría', field: 'category', hozAlign:'center'},
+            {title: 'Marca', field: 'brand', hozAlign: 'center'},
+            {title: 'Stock', field: 'stock', hozAlign: 'center'},
+            {title: 'Descuento', field: 'discount', hozAlign: 'center'},
+            {title: 'Precio', field: 'price', hozAlign:'center'},
+          ]
+        });
       }
     })
 

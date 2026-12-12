@@ -26,6 +26,10 @@ export class PaymentService {
     return this.httpClient.get<Pagos[]>(`${this.paymentsUrl}?usuario=${id}`, this.httpOptions);
   }
 
+  updateUserPaymentState(id: string, estado:string): Observable<any> {
+    return this.httpClient.patch(`${this.paymentsUrl}/${id}`, {estado}, this.httpOptions);
+  }
+
   getPayment(id: string): Observable<Pagos> {
     return this.httpClient.get<Pagos>(`${this.paymentsUrl}/${id}`, this.httpOptions);
   }

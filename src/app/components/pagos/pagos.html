@@ -15,7 +15,7 @@
             @if(usuario().address){
               <div class="mb-5">
                 <label for="direccion" class="form-label">Dirección de Envío</label>
-                <input type="text" formControlName="direccion" id="direccion" class="form-control" readonly>
+                <input type="text" formControlName="direccion" id="direccion" class="form-control" value="{{usuario().address}}" readonly>
               </div>
             }@else{
               <div class="mb-5">

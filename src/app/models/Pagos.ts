@@ -12,5 +12,6 @@ export interface Pagos {
     empresa: string;
     valor: number;
   };
+  estado: string;
   created_at: Date;
 }

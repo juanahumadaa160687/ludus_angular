@@ -73,8 +73,12 @@ export class Pagos implements OnInit {
 
     this.usersService.getLoggedUser().subscribe({
       next: data => {
-        this.usuario.set(data[0])
-        this.direccionForm.controls['direccion'].setValue(data[0].address || '')
+        if (data[0].role !== 'cliente' || !data[0]){
+          window.location.href='/login'
+        }else {
+          this.usuario.set(data[0])
+          this.direccionForm.controls['direccion'].setValue(data[0].address)
+        }
       }
     })
 
@@ -111,7 +115,7 @@ export class Pagos implements OnInit {
   createPayment() {
 
     let id = crypto.randomUUID()
-    let total = this.valorEnvio() + this.subtotal()
+    let total = this.subtotal()
     let region = this.regiones()[this.regionEntrega()].region
     let empresa = '';
     let productos = this.shoppingCart().items
@@ -138,6 +142,7 @@ export class Pagos implements OnInit {
         empresa: empresa,
         valor: this.valorEnvio(),
       },
+      estado: 'Pagado',
       created_at: new Date()
     }
     this.paymentService.createPayment(newPayment).subscribe({
@@ -153,10 +158,12 @@ export class Pagos implements OnInit {
               month: new Date().getMonth(),
               year: new Date().getFullYear(),
               total: total,
-              items: productos,
+              items: productos
             }
             this.salesService.createSale(newSale).subscribe({
-              next: () => {}
+              error: err => {
+                console.log(err)
+              }
             })
           }
         })
