@@ -1,16 +1,16 @@
 import {Component, OnInit, signal} from '@angular/core';
 import {NgOptimizedImage} from '@angular/common';
-import {clearSessionStorage, getSessionStorage} from '../../utils/storage';
-import {RouterLink} from '@angular/router';
+import {Router, RouterLink} from '@angular/router';
 import {UsersService} from '../../services/users/users-service';
 import {Usuarios} from '../../models/Usuarios';
+import {ShoppingCartService} from '../../services/shopping-cart/shopping-cart-service';
 
 @Component({
   imports: [
     NgOptimizedImage,
     RouterLink
   ],
-  providers: [UsersService],
+  providers: [UsersService, ShoppingCartService],
   selector: 'app-navbar',
   styleUrl: './navbar.css',
   templateUrl: './navbar.html',
@@ -19,12 +19,12 @@ export class Navbar implements OnInit {
 
   usuario = signal<Usuarios>({} as Usuarios);
 
-  constructor(private usersService: UsersService) {}
+  constructor(private usersService: UsersService, private router: Router, private shoppingCartService: ShoppingCartService) {}
 
   ngOnInit() {
     this.usersService.getLoggedUser().subscribe({
       next: success => {
-        this.usuario.set(success[0])
+          this.usuario.set(success[0] || [])
       }
     })
   }
@@ -33,9 +33,15 @@ export class Navbar implements OnInit {
   * @description función para cerrar sesión
   */
   signOut(){
-    this.usersService.updateUserStatus(this.usuario().id, false, this.usuario().logged_at).subscribe({
+    this.shoppingCartService.deleteCart(this.usuario().id).subscribe({
       next: () => {
-        window.location.href="/home";
+        this.usersService.updateUserStatus(this.usuario().id, false, this.usuario().logged_at).subscribe({
+          next: () => {
+            this.router.navigate(['/home']).then(() => {
+              window.location.reload();
+            });
+          }
+        })
       }
     })
   }

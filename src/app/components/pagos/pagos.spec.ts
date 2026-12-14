@@ -12,7 +12,7 @@ describe('Pagos', () => {
 
     fixture = TestBed.createComponent(Pagos);
     component = fixture.componentInstance;
-    await fixture.whenStable();
+    fixture.detectChanges();
   });
 
   it('should create', () => {

@@ -1,5 +1,5 @@
 import {Component, OnInit, signal} from '@angular/core';
-import {RouterLink, RouterOutlet} from "@angular/router";
+import {Router, RouterLink, RouterOutlet} from "@angular/router";
 import {FormBuilder, FormGroup, ReactiveFormsModule, Validators} from '@angular/forms';
 import Swal from 'sweetalert2';
 import {UsersService} from '../../services/users/users-service';
@@ -22,7 +22,7 @@ export class SignIn implements OnInit {
 
   usuario = signal<Usuarios[]>([]);
 
-  constructor(private formBuilder: FormBuilder, private usersService: UsersService) {
+  constructor(private formBuilder: FormBuilder, private usersService: UsersService, private router: Router) {
     this.signInForm = this.formBuilder.group({
       username: ['', Validators.required],
       password: ['', Validators.required]
@@ -30,7 +30,28 @@ export class SignIn implements OnInit {
   }
 
   ngOnInit() {
-
+    this.usersService.getLoggedUser().subscribe({
+      next: success => {
+        if (success[0]) {
+          Swal.fire({
+            toast: true,
+            icon: 'error',
+            title: 'Algo anda mal...',
+            text: 'Ya has iniciado sesión, serás redirigido al Home',
+            showConfirmButton: false,
+            position: "top-end",
+            timer: 4000,
+            background: '#f2f1ee',
+            color: '#4b4b4c',
+            timerProgressBar: true,
+          }).then(() =>{
+            this.router.navigate(['/home']).then(() => {
+              window.location.reload();
+            });
+          })
+        }
+      }
+    })
   }
 
   /*
@@ -53,13 +74,29 @@ export class SignIn implements OnInit {
                 if(this.usuario()[0].role === 'administrador'){
                   Swal.fire({
                     icon: 'success',
-                    title: 'Éxito',
+                    titleText: 'Éxito',
                     text: `Bienvenido ${this.usuario()[0].first_name} ${this.usuario()[0].last_name}`,
                     confirmButtonText: 'Aceptar',
-                    theme: 'dark'
+                    confirmButtonColor: '#ff8a1c',
+                    background: '#252527',
+                    color: '#f2f1ee',
+                    allowOutsideClick: false,
+                    allowEscapeKey: false,
+                    showClass: { popup: `
+                        animate__animated
+                        animate__fadeInUp
+                        animate__faster
+                      ` },
+                    hideClass: { popup: `
+                        animate__animated
+                        animate__fadeOutDown
+                        animate__faster
+                      ` }
                   }).then((result) => {
                     if (result.isConfirmed) {
-                      window.location.href = '/admin';
+                      this.router.navigate(['/admin']).then(() => {
+                        window.location.reload();
+                      });
                     }
                   })
                 }else if (this.usuario()[0].role === 'cliente'){
@@ -68,11 +105,27 @@ export class SignIn implements OnInit {
                     title: 'Éxito',
                     text: `Bienvenido ${this.usuario()[0].first_name} ${this.usuario()[0].last_name}`,
                     confirmButtonText: 'Aceptar',
-                    cancelButtonColor: 'primary',
-                    theme: 'dark'
+                    confirmButtonColor: '#ff8a1c',
+                    background: '#252527',
+                    color: '#f2f1ee',
+                    allowOutsideClick: false,
+                    allowEscapeKey: false,
+                    timerProgressBar: true,
+                    showClass: { popup: `
+                        animate__animated
+                        animate__fadeInUp
+                        animate__faster
+                      ` },
+                    hideClass: { popup: `
+                        animate__animated
+                        animate__fadeOutDown
+                        animate__faster
+                      ` }
                   }).then((result) => {
                     if (result.isConfirmed) {
-                      window.location.href = '/tienda';
+                      this.router.navigate(['/tienda']).then(() => {
+                        window.location.reload();
+                      });
                     }
                   })
                 }
@@ -80,20 +133,50 @@ export class SignIn implements OnInit {
             })
           }else {
             Swal.fire({
+              toast: true,
               icon: 'error',
-              title: 'Error de inicio de sesión',
               text: 'Usuario o contraseña incorrectos. Por favor, inténtalo de nuevo.',
-              confirmButtonText: 'Aceptar'
+              showConfirmButton: false,
+              position: "top-end",
+              timer: 4000,
+              background: '#f2f1ee',
+              color: '#4b4b4c',
+              timerProgressBar: true,
+              showClass: { popup: `
+                        animate__animated
+                        animate__fadeInUp
+                        animate__faster
+                      ` },
+              hideClass: { popup: `
+                        animate__animated
+                        animate__fadeOutDown
+                        animate__faster
+                      ` }
             });
           }
         }
       });
     } else {
       Swal.fire({
+        toast: true,
         icon: 'error',
-        title: 'Formulario inválido',
         text: 'Por favor, completa todos los campos requeridos.',
-        confirmButtonText: 'Aceptar'
+        showConfirmButton: false,
+        position: "top-end",
+        timer: 4000,
+        background: '#f2f1ee',
+        color: '#4b4b4c',
+        timerProgressBar: true,
+        showClass: { popup: `
+                        animate__animated
+                        animate__fadeInUp
+                        animate__faster
+                      ` },
+        hideClass: { popup: `
+                        animate__animated
+                        animate__fadeOutDown
+                        animate__faster
+                      ` }
       });
     }
   }

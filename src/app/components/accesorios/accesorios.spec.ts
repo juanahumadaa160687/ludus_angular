@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Accesorios } from './accesorios';
-import {ActivatedRoute, provideRouter, RouterOutlet} from '@angular/router';
+import {ActivatedRoute, Router, RouterOutlet} from '@angular/router';
 
 describe('Accesorios', () => {
   let component: Accesorios;
@@ -12,12 +12,13 @@ describe('Accesorios', () => {
       providers: [
         {provide: RouterOutlet, useValue: {} },
         {provide: ActivatedRoute, useValue: {} },
+        {provide: Router, useValue: {} },
       ]
     }).compileComponents();
 
     fixture = TestBed.createComponent(Accesorios);
     component = fixture.componentInstance;
-    await fixture.whenStable();
+    fixture.detectChanges();
   });
 
   it('should create', () => {

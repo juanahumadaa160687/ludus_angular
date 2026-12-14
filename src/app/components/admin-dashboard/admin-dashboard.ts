@@ -1,6 +1,5 @@
 import {Component, OnInit, signal} from '@angular/core';
-import {RouterLink, RouterOutlet} from '@angular/router';
-import {getItem} from '../../utils/storage';
+import {Router, RouterLink, RouterOutlet} from '@angular/router';
 import Chart from 'chart.js/auto';
 import {FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators} from '@angular/forms';
 import {NgClass} from '@angular/common';
@@ -77,7 +76,7 @@ export class AdminDashboard implements OnInit {
   lineChart: any = [];
   pieChart: any = [];
 
-  constructor(private formBuilder: FormBuilder, private usersService: UsersService, private productsService: ProductsService, private paymentService: PaymentService, private salesService: SalesService) {
+  constructor(private formBuilder: FormBuilder, private usersService: UsersService, private productsService: ProductsService, private salesService: SalesService, private router: Router) {
     this.adminSignUpForm = formBuilder.group({
       firstName: ['', {
         validators: [
@@ -147,7 +146,7 @@ export class AdminDashboard implements OnInit {
     this.usersService.getLoggedUser().subscribe({
       next: user => {
         if(user[0].role !== 'administrador' || !user[0]){
-          window.location.href = '/sign-in';
+          this.router.navigate(['sign-in']);
         }else {
           this.user.set(user[0])
         }
@@ -337,14 +336,15 @@ export class AdminDashboard implements OnInit {
           addRowPos: "bottom",
           pagination: true,
           paginationSize: 15,
+          groupBy: 'category',
           columns: [
             {title: 'ID', field: 'id', hozAlign: 'center'},
             {title: 'Nombre', field: 'name', hozAlign: 'center'},
-            {title: 'Categoría', field: 'category', hozAlign:'center'},
-            {title: 'Marca', field: 'brand', hozAlign: 'center'},
-            {title: 'Stock', field: 'stock', hozAlign: 'center'},
-            {title: 'Descuento', field: 'discount', hozAlign: 'center'},
-            {title: 'Precio', field: 'price', hozAlign:'center'},
+            {title: 'Categoría', field: 'category', hozAlign:'center', width: 150},
+            {title: 'Marca', field: 'brand', hozAlign: 'center', width: 150},
+            {title: 'Stock', field: 'stock', hozAlign: 'center', width: 100},
+            {title: 'Descuento', field: 'discount', hozAlign: 'center', width: 120},
+            {title: 'Precio', field: 'price', hozAlign:'center', width: 100},
           ]
         });
       }
@@ -391,31 +391,46 @@ export class AdminDashboard implements OnInit {
         next: () => {
           Swal.fire({
             icon: 'success',
-            title: 'Éxito',
             text: 'Administrador registrado exitosamente',
-            theme: 'dark',
-            confirmButtonText: 'Iniciar Sesión',
-            confirmButtonColor: 'primary',
-            cancelButtonText: 'Continuar',
-            cancelButtonColor: 'secondary',
-          }).then(result => {
-            if (result.isConfirmed) {
-              this.usersService.updateUserStatus(this.user().id, false, new Date()).subscribe({
-                next: () => {
-                  window.location.href='/sign-in'
-                }
-              })
-            }
+            toast: true,
+            position: "top-end",
+            timer: 4000,
+            background: '#f2f1ee',
+            color: '#4b4b4c',
+            timerProgressBar: true,
+            showClass: { popup: `
+                        animate__animated
+                        animate__fadeInUp
+                        animate__faster
+                      ` },
+            hideClass: { popup: `
+                        animate__animated
+                        animate__fadeOutDown
+                        animate__faster
+                      ` }
           })
         },
         error: error => {
           console.log(error)
           Swal.fire({
             icon: 'error',
-            title: 'Algo anda mal...',
             text: "No se pudo registrar al nuevo administrador. Intenta nuevamente",
-            theme: 'dark',
-            timer: 3000,
+            toast: true,
+            position: "top-end",
+            timer: 4000,
+            background: '#f2f1ee',
+            color: '#4b4b4c',
+            timerProgressBar: true,
+            showClass: { popup: `
+                        animate__animated
+                        animate__fadeInUp
+                        animate__faster
+                      ` },
+            hideClass: { popup: `
+                        animate__animated
+                        animate__fadeOutDown
+                        animate__faster
+                      ` }
           })
         }
       })
@@ -446,10 +461,23 @@ export class AdminDashboard implements OnInit {
       next: () => {
         Swal.fire({
           icon: 'success',
-          title: 'Éxito',
           text: 'Producto registrado exitosamente',
-          timer: 3000,
-          theme: 'dark'
+          toast: true,
+          position: "top-end",
+          timer: 4000,
+          background: '#f2f1ee',
+          color: '#4b4b4c',
+          timerProgressBar: true,
+          showClass: { popup: `
+                        animate__animated
+                        animate__fadeInUp
+                        animate__faster
+                      ` },
+          hideClass: { popup: `
+                        animate__animated
+                        animate__fadeOutDown
+                        animate__faster
+                      ` }
         }).then(() => {
           window.location.reload()
         })
@@ -480,24 +508,30 @@ export class AdminDashboard implements OnInit {
       title: '¿Estás seguro?',
       text: 'Esta acción no se puede revertir',
       icon: "warning",
-      theme: "dark",
-      confirmButtonColor: "danger",
+      background: '#252527',
+      color: '#f2f1ee',
+      cancelButtonColor: '#c10016',
+      confirmButtonColor: "#ff8a1c",
       confirmButtonText: 'Si, Eliminar',
       cancelButtonText: 'Cancelar',
-      cancelButtonColor: 'secondary',
+      showClass: { popup: `
+                        animate__animated
+                        animate__fadeInUp
+                        animate__faster
+                      ` },
+      hideClass: { popup: `
+                        animate__animated
+                        animate__fadeOutDown
+                        animate__faster
+                      ` }
     }).then(result => {
       if (result.isConfirmed) {
         this.usersService.deleteUser(this.user().id).subscribe({
           next: () => {
-            window.location.href='/home'
+            this.router.navigate(['/home'])
           }
         })
       }
     })
   }
-
-  deleteProduct(){
-
-  }
-
 }

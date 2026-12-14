@@ -17,7 +17,7 @@ describe('PasswordReset', () => {
 
     fixture = TestBed.createComponent(PasswordReset);
     component = fixture.componentInstance;
-    await fixture.whenStable();
+    fixture.detectChanges();
   });
 
   it('should create', () => {

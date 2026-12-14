@@ -400,7 +400,7 @@
       "is_logged": false,
       "created_at": "2026-11-10T12:44:37.357Z",
       "updated_at": "2026-11-10T12:44:37.357Z",
-      "logged_at": "2026-12-12T13:07:40.774Z"
+      "logged_at": "2026-12-14T19:40:35.418Z"
     },
     {
       "id": "732e2705-3688-4375-8613-2f9cd325479d",
@@ -432,7 +432,7 @@
       "is_logged": false,
       "created_at": "2026-11-10T12:44:37.357Z",
       "updated_at": "2026-11-10T12:44:37.357Z",
-      "logged_at": "2026-11-10T12:44:37.357Z"
+      "logged_at": "2026-12-14T18:05:00.359Z"
     },
     {
       "id": "3dc4a75a-9fad-4047-bcf9-397f28dd61f7",
@@ -448,7 +448,7 @@
       "is_logged": false,
       "created_at": "2026-11-10T12:44:37.357Z",
       "updated_at": "2026-11-10T12:44:37.357Z",
-      "logged_at": "2026-11-10T12:44:37.357Z"
+      "logged_at": "2026-12-13T19:38:57.911Z"
     },
     {
       "id": "658b0f85-16e2-47b3-84dd-9bc960a13b12",
@@ -467,88 +467,8 @@
       "logged_at": "2026-12-12T18:35:33.839Z"
     }
   ],
-  "cart": {
-    "id": "e44e2ed9-df4b-427a-9620-aa3caa2e1b0c",
-    "items": [
-      {
-        "producto": {
-          "id": "50e66cd3-fc4e-4df2-b96d-6ee99c7f605f",
-          "name": "Kult: Divinidad Perdida - La Virgen Negra",
-          "category": "juegos-rol",
-          "description": "La Virgen Negra es una campaña clásica para el juego de rol de terror KULT: Divinidad Perdida inédita fuera de Suecia y Francia. Cada uno de los seis episodios que la conforman llevan a los personajes jugadores a una aventura inquietante relacionada con el Ángel de la Muerte Chagidiel, la Arconte Binah y sus sirvientes.",
-          "brand": "Nosolorol",
-          "stock": 0,
-          "price": 59990,
-          "sale": false,
-          "discount": 0,
-          "image": "kulf_virgen.webp"
-        },
-        "quantity": 1
-      },
-      {
-        "producto": {
-          "id": "177b52ee-cdd2-4541-9878-819f4a6f2e9a",
-          "name": "Pokemon TCG: Mabosstiff Ex Showcase",
-          "category": "juegos-cartas",
-          "description": "¡Mabosstiff ex es un Pokémon tipo Agua que puede ser un gran aliado en tu baraja! Evoluciona de Mabosstiff y usa su habilidad y ataque para dominar el campo de batalla. Este conjunto también incluye 5 paquetes de refuerzo Pokémon TCG y una tarjeta lenticular de gran tamaño con el propio Pokémon.",
-          "brand": "The Pokémon Company",
-          "stock": 0,
-          "price": 20990,
-          "sale": false,
-          "discount": 0,
-          "image": "pokemon_mabosstiff.webp"
-        },
-        "quantity": 1
-      },
-      {
-        "producto": {
-          "id": "ce4f69bb-d4ce-4bec-bc12-3d3f033a4d8d",
-          "name": "El Señor de los Anillos: Aventura hacia el monte del destino",
-          "category": "juegos-mesa",
-          "description": "En El Señor de los Anillos: Aventura hacia el Monte del Destino, los jugadores siguen la historia del peligroso viaje de Frodo para destruir el Anillo Único en los fuegos del Monte del Destino. Está acompañado por su conocida Comunidad, encargada de protegerlo de los peligros que enfrentará en el camino.",
-          "brand": "Devir",
-          "stock": 15,
-          "price": 36990,
-          "sale": true,
-          "discount": 10,
-          "image": "lotr_aventura.webp"
-        },
-        "quantity": 1
-      },
-      {
-        "producto": {
-          "id": "5a51a589-76a7-42a7-903e-6e3699fd4cb4",
-          "name": "Guerra en el Pacífico",
-          "category": "juegos-mesa",
-          "description": "La Guerra del Pacífico es un juego de mesa ambientado en el conflicto armado ocurrido entre 1879 y 1883 en el que Perú y Bolivia se enfrentaron contra Chile, para 2, 3 o 4 jugadores, mayores de 10 años. Hay dos bandos por los que puedes jugar: la alianza de Perú y Bolivia o Chile.",
-          "brand": "Devir",
-          "stock": 5,
-          "price": 29990,
-          "sale": true,
-          "discount": 15,
-          "image": "guerra_pacifico.webp"
-        },
-        "quantity": 2
-      },
-      {
-        "producto": {
-          "id": "fae621c9-43a4-413b-a3f3-bf893965b2ef",
-          "name": "Ark Nova",
-          "category": "juegos-mesa",
-          "description": "En Ark Nova, planearás y diseñarás un zoológico moderno y científicamente administrado. Con el objetivo final de ser propietario del establecimiento zoológico más exitoso, construirás recintos, albergarás animales y apoyarás proyectos de conservación en todo el mundo.",
-          "brand": "Devir",
-          "stock": 12,
-          "price": 81990,
-          "sale": true,
-          "discount": 20,
-          "image": "ark_nova.webp"
-        },
-        "quantity": 1
-      }
-    ],
-    "created_at": "2026-11-10T12:44:37.357Z",
-    "updated_at": "2026-11-10T12:44:37.357Z"
-  },
+  "cart": [],
+
   "cities": [
     {
       "id": 0,

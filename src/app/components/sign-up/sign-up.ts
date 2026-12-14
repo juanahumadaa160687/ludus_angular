@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import {Component, OnInit} from '@angular/core';
 import {Router, RouterOutlet} from '@angular/router';
 import {FormBuilder, FormGroup, ReactiveFormsModule, Validators} from '@angular/forms';
 import { Style, Avatar } from '@dicebear/core';
@@ -12,7 +12,6 @@ import {
   passwordNotMatch, validName,
   validUsername
 } from '../../utils/validators';
-import {getItem, saveItem} from '../../utils/storage';
 import {UsersService} from '../../services/users/users-service';
 import {Usuarios} from '../../models/Usuarios';
 import Swal from 'sweetalert2';
@@ -28,11 +27,11 @@ import Swal from 'sweetalert2';
   styleUrl: './sign-up.css',
   templateUrl: './sign-up.html',
 })
-export class SignUp {
+export class SignUp implements OnInit {
 
   signUpForm!: FormGroup;
 
-  constructor(private formBuilder: FormBuilder, private usersService: UsersService) {
+  constructor(private formBuilder: FormBuilder, private usersService: UsersService, private router: Router) {
     this.signUpForm = this.formBuilder.group({
       firstName: ['', {
         validators: [
@@ -92,6 +91,39 @@ export class SignUp {
     })
   }
 
+  ngOnInit() {
+    this.usersService.getLoggedUser().subscribe({
+      next: success => {
+        if (success[0]) {
+          Swal.fire({
+            icon: 'error',
+            text: 'Ya has iniciado sesión, serás redirigido al Home.',
+            showConfirmButton: false,
+            position: "top-end",
+            timer: 4000,
+            background: '#f2f1ee',
+            color: '#4b4b4c',
+            timerProgressBar: true,
+            showClass: { popup: `
+                        animate__animated
+                        animate__fadeInUp
+                        animate__faster
+                      ` },
+            hideClass: { popup: `
+                        animate__animated
+                        animate__fadeOutDown
+                        animate__faster
+                      ` }
+          }).then(() => {
+            this.router.navigate(['/home']).then(() => {
+              window.location.reload();
+            });
+          })
+        }
+      }
+    })
+  }
+
   /*
   * @description función que permite registrar al usuario en la página, si la información es válida, lo enviará a iniciar sesión.
   */
@@ -139,45 +171,98 @@ export class SignUp {
                   title: "Usuario registrado correctamente",
                   text: `Bienvenido ${newUser.first_name} ${newUser.last_name}`,
                   icon: "success",
-                  theme: 'dark',
                   confirmButtonText: 'Iniciar Sesión',
-                  cancelButtonText: 'Cancelar',
+                  background: '#252527',
+                  color: '#f2f1ee',
+                  confirmButtonColor: "#ff8a1c",
+                  allowEscapeKey: false,
+                  allowOutsideClick: false,
+                  showClass: { popup: `
+                          animate__animated
+                          animate__fadeInUp
+                          animate__faster
+                        ` },
+                  hideClass: { popup: `
+                          animate__animated
+                          animate__fadeOutDown
+                          animate__faster
+                        ` },
                 }).then((result) => {
                   if (result.isConfirmed) {
-                    window.location.href = '/sign-in';
-                  }else{
-                    window.location.href = '/home';
+                    this.router.navigate(['/sign-in']).then(() => {
+                      window.location.reload();
+                    });
                   }
                 })
               },
               error: (error) => {
                 console.log(error);
                 Swal.fire({
-                  title: "Algo salió mal...",
+                  toast: true,
                   text: "Error en el registro de usuario, por favor inténtalo más tarde.",
                   icon: "error",
-                  theme: 'dark',
-                  timer: 3000,
-                }).then(() => {
-                  window.location.href = '/home';
+                  showConfirmButton: false,
+                  position: "top-end",
+                  timer: 4000,
+                  background: '#f2f1ee',
+                  color: '#4b4b4c',
+                  timerProgressBar: true,
+                  showClass: { popup: `
+                        animate__animated
+                        animate__fadeInUp
+                        animate__faster
+                      ` },
+                  hideClass: { popup: `
+                        animate__animated
+                        animate__fadeOutDown
+                        animate__faster
+                      ` }
                 })
               }
             })
           }else if (emailExist) {
             Swal.fire({
-              title: "Algo anda mal...",
+              toast: true,
               text: "El email ingresado ya existe.",
               icon: "error",
-              theme: 'dark',
-              timer: 3000,
+              showConfirmButton: false,
+              position: "top-end",
+              timer: 4000,
+              background: '#f2f1ee',
+              color: '#4b4b4c',
+              timerProgressBar: true,
+              showClass: { popup: `
+                        animate__animated
+                        animate__fadeInUp
+                        animate__faster
+                      ` },
+              hideClass: { popup: `
+                        animate__animated
+                        animate__fadeOutDown
+                        animate__faster
+                      ` }
             })
           } else if (usernameExist) {
             Swal.fire({
-              title: "Algo anda mal...",
+              toast: true,
               text: "El nombre de usuario ingresado ya existe.",
               icon: "error",
-              theme: 'dark',
-              timer: 3000,
+              showConfirmButton: false,
+              position: "top-end",
+              timer: 4000,
+              background: '#f2f1ee',
+              color: '#4b4b4c',
+              timerProgressBar: true,
+              showClass: { popup: `
+                        animate__animated
+                        animate__fadeInUp
+                        animate__faster
+                      ` },
+              hideClass: { popup: `
+                        animate__animated
+                        animate__fadeOutDown
+                        animate__faster
+                      ` }
             })
           }
         }

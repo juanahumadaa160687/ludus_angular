@@ -17,19 +17,19 @@ export class ShoppingCartService {
 
   constructor(private http: HttpClient) {}
 
-  getCart(id: string): Observable<ShoppingCart> {
-    return this.http.get<ShoppingCart>(`${this.shoppingCartUrl}`, this.httpOptions);
+  getCart(): Observable<ShoppingCart[]> {
+    return this.http.get<ShoppingCart[]>(`${this.shoppingCartUrl}`, this.httpOptions);
   }
 
-  createCart(cart: ShoppingCart): Observable<ShoppingCart> {
-    return this.http.post<ShoppingCart>(`${this.shoppingCartUrl}`, {cart}, this.httpOptions);
+  createCart(cart: ShoppingCart): Observable<any> {
+    return this.http.post(`${this.shoppingCartUrl}`, cart, this.httpOptions);
   }
 
-  updateCart(items: {producto: Producto, quantity: number}[], updated_at: string): Observable<ShoppingCart> {
-    return this.http.patch<ShoppingCart>(`${this.shoppingCartUrl}`, {items, updated_at}, this.httpOptions);
+  updateCart(id: string, items: {producto: Producto, quantity: number}[], updated_at: Date): Observable<any> {
+    return this.http.patch(`${this.shoppingCartUrl}/${id}`, {items, updated_at}, this.httpOptions);
   }
 
-  deleteCart(id: string): Observable<ShoppingCart> {
-    return this.http.delete<ShoppingCart>(`${this.shoppingCartUrl}`, this.httpOptions);
+  deleteCart(id: string): Observable<any> {
+    return this.http.delete(`${this.shoppingCartUrl}/${id}`, this.httpOptions);
   }
 }

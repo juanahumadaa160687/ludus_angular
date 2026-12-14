@@ -3,7 +3,7 @@ import {ShoppingCartService} from '../../services/shopping-cart/shopping-cart-se
 import {PaymentService} from '../../services/payment/payment-service';
 import {ShoppingCart} from '../../models/ShoppingCart';
 import {FormControl, FormGroup, ReactiveFormsModule} from '@angular/forms';
-import {RouterOutlet} from '@angular/router';
+import {Router, RouterOutlet} from '@angular/router';
 import {UsersService} from '../../services/users/users-service';
 import {CitiesService} from '../../services/cities/cities-service';
 import {Cities} from '../../models/Cities';
@@ -60,36 +60,45 @@ export class Pagos implements OnInit {
     medio_pago: new FormControl('')
   })
 
-  constructor(private productsService: ProductsService, private shoppingCartService: ShoppingCartService, private paymentService: PaymentService, private usersService: UsersService, private citiesService: CitiesService, private salesService: SalesService) {
+  constructor(private productsService: ProductsService, private shoppingCartService: ShoppingCartService, private paymentService: PaymentService, private usersService: UsersService, private citiesService: CitiesService, private salesService: SalesService, private router: Router) {
   }
 
   ngOnInit() {
 
     this.citiesService.getCities().subscribe({
       next: data => {
-        this.regiones.set(data)
+        this.regiones.set(data || [])
       }
     })
 
     this.usersService.getLoggedUser().subscribe({
       next: data => {
         if (data[0].role !== 'cliente' || !data[0]){
-          window.location.href='/login'
+          this.router.navigate(['/home']).then(() => {
+            window.location.reload();
+          });
         }else {
-          this.usuario.set(data[0])
+          this.usuario.set(data[0] ||[])
           this.direccionForm.controls['direccion'].setValue(data[0].address)
         }
       }
     })
 
-    this.shoppingCartService.getCart(this.usuario().id).subscribe({
-      next: data => {
-        let subtotal = 0
-        data.items.forEach((item) => {
-          subtotal += item.quantity * item.producto.price
-        })
-        this.subtotal.set(subtotal)
-        this.shoppingCart.set(data)
+    this.shoppingCartService.getCart().subscribe({
+      next: cart => {
+
+        let user_cart = cart.findIndex(d => d.id === this.usuario().id)
+
+        if(!cart[user_cart]){
+          this.subtotal.set(0)
+        }else{
+          let subtotal = 0
+          cart[user_cart].items.forEach((item) => {
+            subtotal += item.quantity * item.producto.price
+          })
+          this.subtotal.set(subtotal)
+          this.shoppingCart.set(cart[user_cart])
+        }
       }
     })
 
@@ -147,10 +156,13 @@ export class Pagos implements OnInit {
     }
     this.paymentService.createPayment(newPayment).subscribe({
       next: () => {
-        this.shoppingCartService.getCart(this.usuario().id).subscribe({
-          next: value => {
+        this.shoppingCartService.getCart().subscribe({
+          next: cart => {
             let productos: any;
-            value.items.forEach(v => {
+
+            let user_cart = cart.findIndex(d => d.id === this.usuario().id)
+
+            cart[user_cart].items.forEach(v => {
               productos.push({category: v.producto.category, price: v.producto.price, quantity: v.quantity})
             })
             let newSale = {
@@ -163,6 +175,27 @@ export class Pagos implements OnInit {
             this.salesService.createSale(newSale).subscribe({
               error: err => {
                 console.log(err)
+                Swal.fire({
+                  icon: 'error',
+                  text: 'No se ha podido completar el pago, intente nuevamente.',
+                  toast: true,
+                  showConfirmButton: false,
+                  position: "top-end",
+                  timer: 4000,
+                  background: '#f2f1ee',
+                  color: '#4b4b4c',
+                  timerProgressBar: true,
+                  showClass: { popup: `
+                        animate__animated
+                        animate__fadeInUp
+                        animate__faster
+                      ` },
+                  hideClass: { popup: `
+                        animate__animated
+                        animate__fadeOutDown
+                        animate__faster
+                      ` }
+                })
               }
             })
           }
@@ -173,26 +206,33 @@ export class Pagos implements OnInit {
           icon: "success",
           title: "Éxito",
           text: "Pago realizado correctamente, recibirá un correo de confirmación",
-          theme: 'dark',
-        }).then(() => {
-
-          productos.forEach(p => {
-            this.productsService.updateStock(p.producto.id, p.producto.stock -1).subscribe({
-              next: () => {
-                console.log(p.producto.stock)
-                this.productsService.getProduct(p.producto.id).subscribe({
-                  next: value => {
-                    console.log(value.stock)
-                  }
-                })
-              }
+          background: '#252527',
+          color: '#f2f1ee',
+          confirmButtonColor: "#ff8a1c",
+          confirmButtonText: 'Aceptar',
+          showClass: { popup: `
+                        animate__animated
+                        animate__fadeInUp
+                        animate__faster
+                      ` },
+          hideClass: { popup: `
+                        animate__animated
+                        animate__fadeOutDown
+                        animate__faster
+                      ` }
+        }).then((result) => {
+          if (result.isConfirmed) {
+            productos.forEach(p => {
+              this.productsService.updateStock(p.producto.id, p.producto.stock -1).subscribe({
+                next: () => {}
+              })
+              this.shoppingCartService.deleteCart(this.usuario().id).subscribe({
+                next: () => {
+                  this.router.navigate(['/home']);
+                }
+              })
             })
-            this.shoppingCartService.deleteCart(this.usuario().id).subscribe({
-              next: () => {
-                window.location.href='/home'
-              }
-            })
-          })
+          }
         })
       }
     })

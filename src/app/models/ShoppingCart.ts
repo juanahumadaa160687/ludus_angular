@@ -9,6 +9,6 @@ export interface ShoppingCart {
       quantity: number
     }
   ];
-  created_at: string;
-  updated_at: string;
+  created_at: Date;
+  updated_at: Date;
 }

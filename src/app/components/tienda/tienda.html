@@ -2,7 +2,7 @@
 
   <div class="container-fluid" id="main-container">
 
-    <div class="container-fluid d-flex justify-content-start align-items-center ">
+    <div class="container-fluid d-flex justify-content-start align-items-center pt-9">
       <nav aria-label="breadcrumb">
         <ol class="breadcrumb">
           <li class="breadcrumb-item">
@@ -12,8 +12,8 @@
       </nav>
     </div>
 
-    <div class="container-fluid d-none lg:d-flex justify-content-end align-items-center mt-5 mb-5">
-      <div class="btn-group btn-group-divider" role="group" aria-label="Solid example">
+    <div class="container-fluid d-none lg:d-flex lg:justify-content-end lg:align-items-center mt-5 mb-5">
+      <div class="btn-group btn-group-divider" role="group" aria-label="Ludus-banners">
         <button type="button" class="btn-solid" routerLink="/juegos-mesa">Juegos de Mesa</button>
         <button type="button" class="btn-solid" routerLink="/juegos-cartas">Juegos de Cartas</button>
         <button type="button" class="btn-solid" routerLink="/juegos-rol">Juegos de Rol</button>
@@ -49,7 +49,7 @@
       </div>
     </div>
 
-    <div class="container-fluid row g-5 lg:g-8 d-flex justify-content-center" id="products-container">
+    <div class="container-fluid row g-6 lg:g-8 d-flex justify-content-center" id="products-container">
 
       @if(!loading()){
         @for (producto of productos(); track producto.id){
@@ -61,8 +61,6 @@
                   <div>
                     @if(producto.stock === 0){
                       <p class="card-text text-end"><small>Agotado</small></p>
-                    } @else {
-                      <p class="card-text text-end"><small>&nbsp;</small></p>
                     }
                   </div>
                   <div>

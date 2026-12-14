@@ -16,7 +16,7 @@ describe('SignUp', () => {
 
     fixture = TestBed.createComponent(SignUp);
     component = fixture.componentInstance;
-    await fixture.whenStable();
+    fixture.detectChanges();
   });
 
   it('should create', () => {

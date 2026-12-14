@@ -1,18 +1,18 @@
 <router-outlet>
   <div class="row container-fluid d-flex justify-content-center align-items-center mt-7 mb-7">
     <div class="col-12 lg:col d-flex justify-content-center" id="user-profile">
-      <div class="card" style="width: 25rem;">
+      <div class="card">
         <div class="card-body">
           <img src="{{usuario().image}}" class="card-img rounded-circle" alt="">
-          <h5 class="mt-4 mb-0 card-title text-center">{{usuario().first_name + ' ' + usuario().last_name}}</h5>
+          <h5 class="mt-4 mb-4 card-title text-center">{{usuario().first_name + ' ' + usuario().last_name}}</h5>
         </div>
         <ul class="list-group list-group-flush">
           <li class="list-group-item">Email: {{usuario().email}}</li>
           <li class="list-group-item">Username: {{usuario().username}}</li>
           <li class="list-group-item">Fecha de Nacimiento: {{usuario().birthday}}</li>
           <li class="list-group-item">Dirección de Despacho: {{usuario().address}}</li>
-          <li class="list-group-item">Fecha de Creación: {{usuario().created_at}}</li>
-          <li class="list-group-item">Última Actualización: {{usuario().created_at}}</li>
+          <li class="list-group-item">Fecha de Creación: {{usuario().created_at | date: "dd-MM-yyyy"}}</li>
+          <li class="list-group-item">Última Actualización: {{usuario().created_at | date: "dd-MM-yyyy"}}</li>
         </ul>
         <div class="card-body">
           <button class="btn-solid theme-secondary w-100" id="btn-password" routerLink="/reset-password/{{usuario().id}}">Cambiar Contraseña</button>
@@ -23,14 +23,13 @@
       </div>
     </div>
 
-    <div class="col-12 gap-5 lg:col-8 d-flex flex-column">
-      <div class="col-12">
-        <h5>
-          Historial de pedidos
-        </h5>
+    <div class="col-12 gap-5 lg:col-8 d-flex flex-column justify-content-center align-items-center">
+      <div class="col-12 mb-6">
+        <h5>Historial de pedidos</h5>
       </div>
-      <div id="pedidos-table" class="mb-9"></div>
-
+      <div class="col-12 d-flex justify-content-center align-items-center mb-6" id="tabla-pedidos">
+        <div id="pedidos-table"></div>
+      </div>
       <div class="col-12">
         <h5>Editar perfil</h5>
       </div>
@@ -81,13 +80,12 @@
             <label for="address">Dirección de Despacho</label>
             <input type="text" placeholder="Ingresa una dirección de despacho" id="address" name="address" class="form-control" formControlName="address" />
           </div>
-          <div class="d-flex justify-content-end align-items-center my-4 lg:my-8 gap-2 lg:gap-5 pt-3 lg:pt-5">
+          <div class="d-flex flex-column-reverse lg:flex-row justify-content-center lg:justify-content-end align-items-center my-4 lg:my-8 gap-2 lg:gap-5 pt-3 lg:pt-5">
             <button class="primary-button" type="reset">Limpiar</button>
             <button class="cta-button" type="submit">Guardar</button>
           </div>
         </form>
       </div>
-
     </div>
   </div>
 </router-outlet>

@@ -1,5 +1,5 @@
 import {ChangeDetectorRef, Component, signal} from '@angular/core';
-import {RouterLink, RouterOutlet} from '@angular/router';
+import {Router, RouterLink, RouterOutlet} from '@angular/router';
 import {
   FormArray,
   FormBuilder,
@@ -14,6 +14,8 @@ import {ShoppingCartService} from '../../services/shopping-cart/shopping-cart-se
 import {Producto} from '../../models/Productos';
 import {Usuarios} from '../../models/Usuarios';
 import {UsersService} from '../../services/users/users-service';
+import {ProductsService} from '../../services/products/products-service';
+import Swal from 'sweetalert2';
 
 @Component({
   imports: [
@@ -22,7 +24,7 @@ import {UsersService} from '../../services/users/users-service';
     RouterLink,
     ReactiveFormsModule
   ],
-  providers: [ShoppingCartService, UsersService],
+  providers: [ShoppingCartService, UsersService, ProductsService],
   selector: 'app-cart',
   styleUrl: './cart.css',
   templateUrl: './cart.html',
@@ -51,36 +53,59 @@ export class Cart {
 
   value: any[] = []
 
-  constructor(private usersService: UsersService, private shoppingCartService: ShoppingCartService) {}
+  constructor(private usersService: UsersService, private shoppingCartService: ShoppingCartService, private router: Router) {}
 
   ngOnInit() {
-    this.loadItems();
-    this.calcularSubtotal();
-
     this.usersService.getLoggedUser().subscribe({
       next: user => {
-        if (user[0].role !== 'cliente' || !user[0]) {
-          window.location.href = '/login';
+        if (!user[0] || user[0].role !== 'cliente') {
+          Swal.fire({
+            icon: 'error',
+            text: 'Debes iniciar sesión para comprar',
+            showConfirmButton: false,
+            toast: true,
+            position: "top-end",
+            timer: 4000,
+            background: '#f2f1ee',
+            color: '#4b4b4c',
+            timerProgressBar: true,
+            allowOutsideClick: false,
+            allowEscapeKey: false
+          }).then(() => {
+            this.router.navigate(['/sign-in'])
+          })
         }else {
           this.usuario.set(user[0]);
+          console.log(this.usuario());
         }
       }
     })
+
+    this.loadItems();
+    this.calcularSubtotal();
   }
 
   loadItems(){
     this.loading.set(true); this.error.set('');
-    this.shoppingCartService.getCart(this.usuario().id).subscribe({
+    this.shoppingCartService.getCart().subscribe({
       next: data => {
-        this.cart.set(data);
+
+        let user_cart = data.findIndex(index => index.id === this.usuario().id)
+        this.cart.set(data[user_cart] || []);
+
         let items: any[] = [];
 
-        data.items.forEach((product, index) => {
-          items.push(product);
-          this.value.push({index: index, cantidad: product.quantity});
-        })
-        this.cart_items.set(items)
-        this.loading.set(false);
+        if (!data[user_cart]) {
+          this.loading.set(false);
+          this.cart_items.set(items)
+        }else {
+          data[user_cart].items.forEach((product, index) => {
+            items.push(product);
+            this.value.push({index: index, cantidad: product.quantity});
+          })
+          this.cart_items.set(items)
+          this.loading.set(false);
+        }
       },
       error: (error: any) => {
         console.log("Error al cargar los productos:", error);
@@ -91,13 +116,20 @@ export class Cart {
   }
 
   calcularSubtotal(){
-    this.shoppingCartService.getCart(this.usuario().id).subscribe({
+    this.shoppingCartService.getCart().subscribe({
       next: items => {
+
+        let cart_index = items.findIndex(item => item.id === this.usuario().id);
         let sub = 0;
-        items.items.forEach((valor) => {
-          sub += valor.producto.price * valor.quantity;
-        })
-        this.subtotal.set(sub)
+
+        if (!items[cart_index]){
+          this.subtotal.set(0)
+        }else{
+          items[cart_index].items.forEach((valor) => {
+            sub += valor.producto.price * valor.quantity;
+          })
+          this.subtotal.set(sub)
+        }
       }
     })
   }
@@ -107,28 +139,40 @@ export class Cart {
 * @param identificador del producto a eliminar
 */
   deleteItem(id: string) {
-    this.shoppingCartService.getCart(this.usuario().id).subscribe({
-      next: data => {
-        const index = data.items.findIndex(((producto: any) => producto.id === id))
-        data.items.splice(index, 1);
-        this.calcularSubtotal()
-      },
-      error: (error: any) => {
-        console.log('Error al eliminar el producto:', error);
+    this.shoppingCartService.getCart().subscribe({
+      next: cart => {
+        let producto = this.cart().items.findIndex(a => a.producto.id === id);
+        if (producto !== -1) {
+          this.cart().items[producto].quantity -= 1
+          if (this.cart().items[producto].quantity < 1) {
+            this.cart().items.splice(producto, 1)
+            this.shoppingCartService.updateCart(this.usuario().id, this.cart().items, new Date()).subscribe({
+              next: () => {
+                window.location.reload()
+              }
+            })
+          } else {
+            this.shoppingCartService.updateCart(this.usuario().id, this.cart().items, new Date()).subscribe({
+              next: () => {
+                window.location.reload()
+              }
+            })
+          }
+        }
       }
     })
   }
 
   onChange(id: string){
-    this.shoppingCartService.getCart(this.usuario().id).subscribe({
+    this.shoppingCartService.getCart().subscribe({
       next: data => {
-        let index = data.items.findIndex((producto: any) => producto.producto.id === id);
+        let index = this.cart().items.findIndex((producto: any) => producto.producto.id === id);
 
-        data.items[index].quantity = this.value[index].cantidad
+        this.cart().items[index].quantity = this.value[index].cantidad
 
-        this.value[index].cantidad = data.items[index].quantity
+        this.value[index].cantidad = this.cart().items[index].quantity
 
-        this.shoppingCartService.updateCart(data.items, new Date().toString()).subscribe({
+        this.shoppingCartService.updateCart(this.usuario().id, this.cart().items, new Date()).subscribe({
           next: () => {
             this.calcularSubtotal()
             this.loadItems()

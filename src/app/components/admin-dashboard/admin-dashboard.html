@@ -1,8 +1,8 @@
 <router-outlet>
   <div class="container-fluid" id="main-container">
-    <div id="sidebar" class="d-flex flex-column justify-content-start align-items-center">
+    <div id="sidebar" class="">
       <div>
-        <div class="card" style="width: 25rem;">
+        <div class="card">
           <div class="card-body">
             <img src="{{user().image}}" class="card-img rounded-circle" alt="">
             <h5 class="mt-4 mb-0 card-title text-center">{{user().first_name + ' ' + user().last_name}}</h5>
@@ -10,7 +10,7 @@
           </div>
         </div>
       </div>
-      <div id="admin-buttons">
+      <div class="d-flex flex-column justify-content-center align-items-center gap-3" id="admin-buttons">
         <div>
           <button class="btn-solid theme-primary w-100" routerLink="reset-password/{{user().id}}">Cambiar Contraseña</button>
         </div>
@@ -19,8 +19,8 @@
         </div>
       </div>
     </div>
-    <div id="dashboard">
-      <div id="data">
+    <div class="" id="dashboard">
+      <div class="" id="data">
         <div class="info">
           <p>Usuarios Registrados</p>
           <h3 class="text-end">{{formatter.format(clientesTotales())}}</h3>
@@ -38,19 +38,22 @@
           <h3 class="text-end">${{formatter.format(ventasAnnio())}}</h3>
         </div>
       </div>
-      <div id="graficos">
+      <div class="" id="graficos">
         <div class="graph">
-          <canvas id="total-ventas">{{lineChart}}</canvas>
+          <canvas id="total-ventas" width="700" height="450">{{lineChart}}</canvas>
         </div>
         <div class="graph">
-          <canvas id="ventas-categoria">{{pieChart}}</canvas>
+          <canvas id="ventas-categoria" width="450" height="450">{{pieChart}}</canvas>
         </div>
       </div>
 
-      <div id="productos-table"></div>
+      <div class="" id="table">
+        <div id="productos-table"></div>
+      </div>
 
-      <div id="formularios">
-        <div class="form">
+
+      <div class="col-12 d-flex flex-column justify-content-center align-items-center lg:flex-row" id="formularios">
+        <div class="form col-12">
           <h3>Nuevo Administrador</h3>
           <form action="" class="row g-5" [formGroup]="adminSignUpForm" (ngSubmit)="onSubmit()" data-bs-validate novalidate>
             <div>

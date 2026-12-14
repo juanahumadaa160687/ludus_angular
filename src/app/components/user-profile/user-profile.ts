@@ -1,7 +1,7 @@
 import {Component, OnInit, signal} from '@angular/core';
-import {RouterLink, RouterOutlet} from '@angular/router';
-import {FormBuilder, FormControl, FormGroup, ReactiveFormsModule, Validators} from '@angular/forms';
-import {NgClass} from '@angular/common';
+import {Router, RouterLink, RouterOutlet} from '@angular/router';
+import {FormControl, FormGroup, ReactiveFormsModule, Validators} from '@angular/forms';
+import {DatePipe, NgClass} from '@angular/common';
 import {futureDate, minAge, noTrailingSpaces, validName, validUsername} from '../../utils/validators';
 import {UsersService} from '../../services/users/users-service';
 import Swal from 'sweetalert2';
@@ -17,6 +17,7 @@ import {TabulatorFull as Tabulator} from 'tabulator-tables';
     ReactiveFormsModule,
     NgClass,
     RouterLink,
+    DatePipe,
   ],
   providers: [UsersService, PaymentService],
   selector: 'app-user-profile',
@@ -45,13 +46,19 @@ export class UserProfile implements OnInit {
     email: new FormControl(this.usuario().email,[ Validators.required, Validators.email])
   })
 
-  constructor(private usersService: UsersService, private paymentsService: PaymentService) {
+  constructor(private usersService: UsersService, private paymentsService: PaymentService, private router: Router) {
   }
 
   ngOnInit() {
     this.usersService.getLoggedUser().subscribe({
       next: user => {
         this.usuario.set(user[0])
+        this.editUserForm.controls["firstName"].setValue(user[0].first_name)
+        this.editUserForm.controls["lastName"].setValue(user[0].last_name)
+        this.editUserForm.controls["birthday"].setValue(user[0].birthday)
+        this.editUserForm.controls["address"].setValue(user[0].address)
+        this.editUserForm.controls["username"].setValue(user[0].username)
+        this.editUserForm.controls["email"].setValue(user[0].email)
       }
     })
 
@@ -60,22 +67,30 @@ export class UserProfile implements OnInit {
         this.pedidos.set(user)
         let data: any[] = [];
         user.forEach(u => {
-          data.push({id: u.id, fecha: new Date(u.created_at), valor: this.currency_format.format(u.valor), estado: u.estado})
+          data.push({id: u.id, fecha: `${new Date(u.created_at).getDay()}-${new Date(u.created_at).getMonth()}-${new Date(u.created_at).getFullYear()}`, valor: this.currency_format.format(u.valor), estado: u.estado})
         })
 
         let table = new Tabulator("#pedidos-table", {
-          data: data, //assign data to table
-          autoColumns: false, //create columns from data field names
-          layout: "fitColumns",
+          data: data,
           responsiveLayout: "collapse",
+          layout: "fitDataTable",
           addRowPos: "bottom",
           pagination: true,
           paginationSize: 10,
+          groupBy: "estado",
+          responsiveLayoutCollapseUseFormatters: true,
+          responsiveLayoutCollapseStartOpen: true,
+          initialSort:[
+            {column: "estado", dir: "desc"}
+          ],
+          columnDefaults:{
+            tooltip: true
+          },
           columns: [
-            {title: 'Número de Pedido', field: 'id', hozAlign: 'center', frozen: true},
-            {title: 'Fecha', field: 'fecha', hozAlign: 'center', frozen: true},
-            {title: 'Total', field: 'valor', hozAlign: 'center', frozen: true},
-            {title: 'Estado', field: 'estado', hozAlign:'center', sorter: "string", frozen: true},
+            {title: 'Número de Pedido', field: 'id', hozAlign: 'center', width: 350, responsive: 0},
+            {title: 'Fecha', field: 'fecha', hozAlign: 'center', width: 150},
+            {title: 'Total', field: 'valor', hozAlign: 'center', width: 150},
+            {title: 'Estado', field: 'estado', hozAlign:'center', sorter: "string", width: 150},
           ]
         });
       }
@@ -99,11 +114,23 @@ export class UserProfile implements OnInit {
       this.usersService.editUser(this.usuario().id, nombre, apellido, email, username, birthday, direccion, updated_at).subscribe({
         next: ()=> {
           Swal.fire({
-            title: "Éxito.",
+            toast: true,
             text: "El perfil de usuario ha sido actualizado",
             icon: "success",
-            theme: "dark",
+            background: '#252527',
+            color: '#f2f1ee',
             timer: 3000,
+            timerProgressBar: true,
+            showClass: { popup: `
+                          animate__animated
+                          animate__fadeInUp
+                          animate__faster
+                        ` },
+            hideClass: { popup: `
+                          animate__animated
+                          animate__fadeOutDown
+                          animate__faster
+                        ` },
           }).then(() => {
             window.location.reload();
           })
@@ -111,11 +138,25 @@ export class UserProfile implements OnInit {
         error: err => {
           console.log(err);
           Swal.fire({
-            title: "Algo salió mal...",
+            toast: true,
             text: "No se pudo actualizar la información de usuario, por favor inténtalo más tarde.",
             icon: "error",
-            theme: "dark",
-            timer: 3000,
+            showConfirmButton: false,
+            position: "top-end",
+            timer: 4000,
+            background: '#f2f1ee',
+            color: '#4b4b4c',
+            showClass: { popup: `
+                          animate__animated
+                          animate__fadeInUp
+                          animate__faster
+                        ` },
+            hideClass: { popup: `
+                          animate__animated
+                          animate__fadeOutDown
+                          animate__faster
+                        ` },
+            timerProgressBar: true,
           }).then(() => {
             window.location.reload();
           })
@@ -131,17 +172,30 @@ export class UserProfile implements OnInit {
     Swal.fire({
       title:"¿Estás seguro?",
       text: "Esta acción no se puede deshacer",
-      icon: "question",
-      theme: "dark",
-      confirmButtonColor: "danger",
+      icon: "warning",
       confirmButtonText: "Sí, eliminar",
-      cancelButtonColor: "primary",
       cancelButtonText: "Cancelar",
+      background: '#252527',
+      color: '#f2f1ee',
+      cancelButtonColor: '#c10016',
+      confirmButtonColor: "#ff8a1c",
+      showClass: { popup: `
+                          animate__animated
+                          animate__fadeInUp
+                          animate__faster
+                        ` },
+      hideClass: { popup: `
+                          animate__animated
+                          animate__fadeOutDown
+                          animate__faster
+                        ` },
     }).then((result) => {
       if (result.isConfirmed) {
         this.usersService.deleteUser(this.usuario().id).subscribe({
           next: () => {
-            window.location.href="/home";
+            this.router.navigate(['/home']).then(result => {
+              window.location.reload();
+            });
           }
         })
       }

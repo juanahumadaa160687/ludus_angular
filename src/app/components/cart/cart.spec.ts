@@ -17,7 +17,7 @@ describe('Cart', () => {
 
     fixture = TestBed.createComponent(Cart);
     component = fixture.componentInstance;
-    await fixture.whenStable();
+    fixture.detectChanges();
   });
 
   it('should create', () => {

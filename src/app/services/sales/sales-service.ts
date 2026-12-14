@@ -29,7 +29,7 @@ export class SalesService {
   }
 
   createSale(sale: Sales): Observable<any> {
-    return this.http.post<Sales>(`${this.salesUrl}`, {sale}, this.httpOptions);
+    return this.http.post(`${this.salesUrl}`, sale, this.httpOptions);
   }
 
 }

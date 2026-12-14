@@ -8,7 +8,6 @@ import {
   minLengthMaxLength,
   passwordNotMatch
 } from '../../utils/validators';
-import {getItem, saveItem} from '../../utils/storage';
 import Swal from 'sweetalert2';
 import {NgClass} from '@angular/common';
 import {UsersService} from '../../services/users/users-service';
@@ -33,7 +32,7 @@ export class PasswordReset {
 
   user: string;
 
-  constructor(private formBuilder: FormBuilder, activatedRoute: ActivatedRoute, private usersService: UsersService) {
+  constructor(private formBuilder: FormBuilder, activatedRoute: ActivatedRoute, private usersService: UsersService, private router: Router) {
     this.user = activatedRoute.snapshot.params['user'];
 
     this.passwordResetForm = this.formBuilder.group({
@@ -83,18 +82,35 @@ export class PasswordReset {
             title: 'Contraseña actualizada',
             text: 'Tu contraseña ha sido actualizada exitosamente.',
             confirmButtonText: 'Aceptar',
-            confirmButtonColor: 'primary',
-            theme: 'dark'
+            background: '#252527',
+            color: '#f2f1ee',
+            confirmButtonColor: "#ff8a1c",
+            allowOutsideClick: false,
+            allowEscapeKey: false,
+            showClass: { popup: `
+                        animate__animated
+                        animate__fadeInUp
+                        animate__faster
+                      ` },
+            hideClass: { popup: `
+                        animate__animated
+                        animate__fadeOutDown
+                        animate__faster
+                      ` }
           }).then((result) => {
             if (result.isConfirmed) {
               if(this.logged_user()[0]){
                 this.usersService.updateUserStatus(this.logged_user()[0].id, false, new Date()).subscribe({
                   next: () => {
-                    window.location.href = '/sign-in';
+                    this.router.navigate(['/sign-in']).then(() => {
+                      window.location.reload()
+                    });
                   }
                 })
               }else {
-                window.location.href = '/sign-in';
+                this.router.navigate(['/sign-in']).then(() => {
+                  window.location.reload()
+                });
               }
             }
           })
@@ -103,10 +119,24 @@ export class PasswordReset {
           console.log(err);
           Swal.fire({
             icon: 'error',
-            title: 'Error',
+            toast: true,
             text: 'No se pudo actualizar la contraseña. Por favor, intenta nuevamente.',
-            timer: 3000,
-            theme: 'dark'
+            showConfirmButton: false,
+            position: "top-end",
+            timer: 4000,
+            background: '#f2f1ee',
+            color: '#4b4b4c',
+            timerProgressBar: true,
+            showClass: { popup: `
+                        animate__animated
+                        animate__fadeInUp
+                        animate__faster
+                      ` },
+            hideClass: { popup: `
+                        animate__animated
+                        animate__fadeOutDown
+                        animate__faster
+                      ` }
           });
         }
       })

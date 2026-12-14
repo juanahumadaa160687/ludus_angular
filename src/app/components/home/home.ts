@@ -1,6 +1,5 @@
-import { Component, inject } from '@angular/core';
-import {Router, RouterLink, RouterOutlet} from '@angular/router';
-import {users, products} from './data.js'
+import { Component} from '@angular/core';
+import {RouterLink, RouterOutlet} from '@angular/router';
 
 @Component({
   imports: [
@@ -11,15 +10,4 @@ import {users, products} from './data.js'
   styleUrl: './home.css',
   templateUrl: './home.html',
 })
-export class Home {
-  private routerOutlet = inject(RouterOutlet);
-  private router = inject(Router)
-
-  ngOnInit() {
-    //Cargar datos de usuarios en el localStorage
-    localStorage.setItem('usuarios', JSON.stringify(users))
-    //Cargar datos de productos en el localStorage
-    localStorage.setItem('productos', JSON.stringify(products))
-  }
-
-}
+export class Home {}

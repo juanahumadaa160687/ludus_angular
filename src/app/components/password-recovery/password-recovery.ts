@@ -2,7 +2,6 @@ import {Component, signal} from '@angular/core';
 import {Router, RouterOutlet} from '@angular/router';
 import {FormBuilder, FormGroup, ReactiveFormsModule, Validators} from '@angular/forms';
 import Swal from 'sweetalert2';
-import {getItem} from '../../utils/storage';
 import {UsersService} from '../../services/users/users-service';
 import {Usuarios} from '../../models/Usuarios';
 
@@ -43,10 +42,23 @@ export class PasswordRecovery {
               title: 'Correo de recuperación enviado',
               text: `Se ha enviado un correo de recuperación a ${this.usuario()[0].email}`,
               icon: 'success',
-              theme: 'dark',
+              background: '#252527',
+              color: '#f2f1ee',
+              confirmButtonColor: "#ff8a1c",
               showConfirmButton: true,
               confirmButtonText: 'Continuar',
-              cancelButtonColor: 'primary'
+              allowEscapeKey: false,
+              allowOutsideClick: false,
+              showClass: { popup: `
+                        animate__animated
+                        animate__fadeInUp
+                        animate__faster
+                      ` },
+              hideClass: { popup: `
+                        animate__animated
+                        animate__fadeOutDown
+                        animate__faster
+                      ` }
             }).then((result) => {
               if (result.isConfirmed) {
                 this.router.navigate(['/reset-password/', this.usuario()[0].id]);
@@ -54,10 +66,25 @@ export class PasswordRecovery {
             });
           }else {
             Swal.fire({
-              title: 'Usuario no encontrado',
+              toast: true,
               text: 'No se encontró un usuario con ese correo electrónico. Revisa el correo e intenta nuevamente',
               icon: 'error',
-              theme: 'dark'
+              showConfirmButton: false,
+              position: "top-end",
+              timer: 4000,
+              background: '#f2f1ee',
+              color: '#4b4b4c',
+              timerProgressBar: true,
+              showClass: { popup: `
+                        animate__animated
+                        animate__fadeInUp
+                        animate__faster
+                      ` },
+              hideClass: { popup: `
+                        animate__animated
+                        animate__fadeOutDown
+                        animate__faster
+                      ` }
             }).then(() => {
               this.clearForm();
             });

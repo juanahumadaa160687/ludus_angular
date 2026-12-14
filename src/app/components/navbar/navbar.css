@@ -1,5 +1,6 @@
 #navbar{
-  background-color: var(--color-surface-a10);
+  background-color: transparent;
+
   padding: 0.7rem 1rem;
   display: flex;
   justify-content: space-between;
@@ -15,11 +16,10 @@
   }
 
   .drawer{
-    background-color: rgba(20, 20, 20, 0.7);
-    backdrop-filter: blur(5px);
+    background-color: transparent;
 
     .drawer-title{
-      color: var(--color-accent-a10);
+      color: var(--color-primary-a10);
     }
 
     .btn-close{
@@ -28,9 +28,9 @@
   }
 
   .menu{
-    background-color: var(--color-surface-a10);
-    color: var(--color-primary-a10);
-    border-radius: 0;
+    background-color: transparent;
+    z-index: 99999;
+
     width: 200px;
 
     .menu-item{
@@ -51,6 +51,7 @@
       background-color: transparent;
     }
   }
+
 
   ul{
     list-style: none;
@@ -73,7 +74,7 @@
     .cta-button{
       width: 100px;
       color: var(--cta-button-color);
-      background-color: var(--cta-button-background);
+      background-color: transparent;
       border: var(--cta-button-border);
 
       &:hover{

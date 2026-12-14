@@ -31,7 +31,7 @@
   /** Botones CTA */
   --cta-button-background: transparent;
   --cta-button-color: var(--color-accent-a10);
-  --cta-button-border: 2px solid var(--color-accent-a10);
+  --cta-button-border: 1px solid var(--color-accent-a10);
 
   /** Botones CTA hover */
   --cta-button-hover-background: var(--color-accent-a10);
@@ -116,9 +116,8 @@ a{
   padding: 0.8rem 2.5rem;
   font-size: 1rem;
   transition: background-color 0.3s;
-  border-radius: 10px;
   width: 250px;
-
+  border-radius: 10px;
   &:hover{
     background-color: var(--cta-button-hover-background);
     color: var(--cta-button-hover-color);
@@ -127,6 +126,7 @@ a{
 
 .disabled-button{
   background-color: var(--button-disabled-background);
+
   color: var(--button-disabled-color);
   border: var(--button-disabled-border);
   padding: 0.8rem 2.5rem;
@@ -138,7 +138,7 @@ a{
 }
 
 .primary-button{
-  background-color: transparent;
+  background-color: var(--primary-button-background);
   color: var(--color-primary-a10);
   border: var(--primary-button-border);
   padding: 0.8rem 2.5rem;
@@ -152,3 +152,4 @@ a{
     color: var(--primary-button-hover-color);
   }
 }
+

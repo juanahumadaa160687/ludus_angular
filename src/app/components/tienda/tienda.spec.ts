@@ -10,14 +10,13 @@ describe('Tienda', () => {
     await TestBed.configureTestingModule({
       imports: [Tienda],
       providers: [
-        {provide: RouterOutlet, useValue: {} },
         {provide: ActivatedRoute, useValue: {} },
       ]
     }).compileComponents();
 
     fixture = TestBed.createComponent(Tienda);
     component = fixture.componentInstance;
-    await fixture.whenStable();
+    fixture.detectChanges();
   });
 
   it('should create', () => {

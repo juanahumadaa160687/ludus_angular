@@ -17,7 +17,7 @@ describe('JuegosMesa', () => {
 
     fixture = TestBed.createComponent(JuegosMesa);
     component = fixture.componentInstance;
-    await fixture.whenStable();
+    fixture.detectChanges();
   });
 
   it('should create', () => {

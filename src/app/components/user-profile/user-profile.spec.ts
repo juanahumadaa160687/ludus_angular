@@ -3,48 +3,51 @@ import { UserProfile } from './user-profile';
 import {ActivatedRoute, RouterOutlet} from '@angular/router';
 import {UsersService} from '../../services/users/users-service';
 import {Usuarios} from '../../models/Usuarios';
+import {signal} from '@angular/core';
 
 
 describe('UserProfile', () => {
   let component: UserProfile;
   let fixture: ComponentFixture<UserProfile>;
 
+  const mockUsuario: Usuarios = {
+    "id": "e44e2ed9-df4b-427a-9620-aa3caa2e1b0c",
+    "first_name": "Clayborne",
+    "last_name": "Kinghorne",
+    "birthday": "22/09/1999",
+    "address": "2988 Melvin Way",
+    "username": "ckinghorne0",
+    "email": "ckinghorne0@wired.com",
+    "password": "iH8+W@~7wD",
+    "role": "cliente",
+    "image": "https://api.dicebear.com/10.x/pixelbot/svg?tags=animation&seed=e44e2ed9",
+    "is_logged": true,
+    "created_at": new Date("2026-11-10T12:44:37.357Z"),
+    "updated_at": new Date("2026-11-10T12:44:37.357Z"),
+    "logged_at": new Date("2026-11-10T12:44:37.357Z")
+  }
+
+  const userServiceMock = {
+    currentUser$: signal(mockUsuario),
+    getLoggedUser: () => mockUsuario
+  }
+
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [UserProfile],
       providers: [
-        {provide: RouterOutlet, useValue: {} },
-        {provide: ActivatedRoute, useValue: {} }
+        {provide: RouterOutlet, useValue: {}},
+        {provide: ActivatedRoute, useValue: {}},
+        {provide: UsersService, useValue: userServiceMock},
       ]
     }).compileComponents();
 
     fixture = TestBed.createComponent(UserProfile);
     component = fixture.componentInstance;
-    await fixture.whenStable();
+    fixture.detectChanges();
   });
 
   it('should create', () => {
-
-    let user: Usuarios[] = [{
-      id: "de6a8a5e-b9cc-43a9-be45-6068b88c1508",
-      first_name: "Norri",
-      last_name: "Clac",
-      birthday: "31/03/1969",
-      address: "69746 Vahlen Road",
-      username: "nclac2",
-      email: "nclac2@t-online.de",
-      password: "mJ3{ZPGs,=",
-      role: "cliente",
-      image: "https://api.dicebear.com/10.x/pixelbot/svg?tags=animation&seed=de6a8a5e",
-      is_logged: true,
-      created_at: new Date("2026-11-10T12:44:37.357Z"),
-      updated_at: new Date("2026-11-10T12:44:37.357Z"),
-      logged_at: new Date("2026-11-10T12:44:37.357Z")
-    }]
-
-    component.usuario.set(user[0])
-
-    console.log('data:', component.usuario().first_name)
 
     expect(component).toBeTruthy();
   });
