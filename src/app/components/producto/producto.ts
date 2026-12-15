@@ -49,7 +49,7 @@ export class Producto {
   id = ''
 
   constructor(private router: Router, private activatedRoute: ActivatedRoute, private productsService: ProductsService, private shoppingCartService: ShoppingCartService, private usersService: UsersService) {
-    this.id = this.activatedRoute.snapshot.params['id'];
+    this.id = this.activatedRoute.snapshot.params['id'] || '';
   }
 
   ngOnInit() {

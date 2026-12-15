@@ -65,7 +65,7 @@ export class Cart {
             showConfirmButton: false,
             toast: true,
             position: "top-end",
-            timer: 4000,
+            timer: 1000,
             background: '#f2f1ee',
             color: '#4b4b4c',
             timerProgressBar: true,
@@ -142,28 +142,24 @@ export class Cart {
   * @param identificador del producto a eliminar
   */
   deleteItem(id: string) {
-    this.shoppingCartService.getCart().subscribe({
-      next: cart => {
-        let producto = this.cart().items.findIndex(a => a.producto.id === id);
-        if (producto !== -1) {
-          this.cart().items[producto].quantity -= 1
-          if (this.cart().items[producto].quantity < 1) {
-            this.cart().items.splice(producto, 1)
-            this.shoppingCartService.updateCart(this.usuario().id, this.cart().items, new Date()).subscribe({
-              next: () => {
-                window.location.reload()
-              }
-            })
-          } else {
-            this.shoppingCartService.updateCart(this.usuario().id, this.cart().items, new Date()).subscribe({
-              next: () => {
-                window.location.reload()
-              }
-            })
+    let producto = this.cart().items.findIndex(a => a.producto.id === id);
+    if (producto !== -1) {
+      this.cart().items[producto].quantity -= 1
+      if (this.cart().items[producto].quantity < 1) {
+        this.cart().items.splice(producto, 1)
+        this.shoppingCartService.updateCart(this.usuario().id, this.cart().items, new Date()).subscribe({
+          next: () => {
+            window.location.reload()
           }
-        }
+        })
+      } else {
+        this.shoppingCartService.updateCart(this.usuario().id, this.cart().items, new Date()).subscribe({
+          next: () => {
+            window.location.reload()
+          }
+        })
       }
-    })
+    }
   }
 
   /*

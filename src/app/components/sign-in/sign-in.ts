@@ -20,7 +20,7 @@ export class SignIn implements OnInit {
 
   signInForm!: FormGroup;
 
-  usuario = signal<Usuarios[]>([]);
+  usuario = signal<Usuarios>({} as Usuarios);
 
   constructor(private formBuilder: FormBuilder, private usersService: UsersService, private router: Router) {
     this.signInForm = this.formBuilder.group({
@@ -65,17 +65,17 @@ export class SignIn implements OnInit {
 
       this.usersService.getUserByUsername(username).subscribe({
         next: res => {
-          this.usuario.set(res)
+          this.usuario.set(res[0] || [])
 
-          if (this.usuario()[0].username === username && this.usuario()[0].password === password) {
-            this.usersService.updateUserStatus(this.usuario()[0].id, true, new Date()).subscribe({
+          if (this.usuario().username === username && this.usuario().password === password) {
+            this.usersService.updateUserStatus(this.usuario().id, true, new Date()).subscribe({
               next: () => {
 
-                if(this.usuario()[0].role === 'administrador'){
+                if(this.usuario().role === 'administrador'){
                   Swal.fire({
                     icon: 'success',
                     titleText: 'Éxito',
-                    text: `Bienvenido ${this.usuario()[0].first_name} ${this.usuario()[0].last_name}`,
+                    text: `Bienvenido ${this.usuario().first_name} ${this.usuario().last_name}`,
                     confirmButtonText: 'Aceptar',
                     confirmButtonColor: '#ff8a1c',
                     background: '#252527',
@@ -99,11 +99,11 @@ export class SignIn implements OnInit {
                       });
                     }
                   })
-                }else if (this.usuario()[0].role === 'cliente'){
+                }else if (this.usuario().role === 'cliente'){
                   Swal.fire({
                     icon: 'success',
                     title: 'Éxito',
-                    text: `Bienvenido ${this.usuario()[0].first_name} ${this.usuario()[0].last_name}`,
+                    text: `Bienvenido ${this.usuario().first_name} ${this.usuario().last_name}`,
                     confirmButtonText: 'Aceptar',
                     confirmButtonColor: '#ff8a1c',
                     background: '#252527',

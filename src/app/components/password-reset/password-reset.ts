@@ -34,7 +34,7 @@ export class PasswordReset {
   user: string;
 
   constructor(private formBuilder: FormBuilder, activatedRoute: ActivatedRoute, private usersService: UsersService, private router: Router) {
-    this.user = activatedRoute.snapshot.params['user'];
+    this.user = activatedRoute.snapshot.params['user'] || '';
 
     this.passwordResetForm = this.formBuilder.group({
       password: [

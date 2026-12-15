@@ -11,7 +11,7 @@ describe('PasswordRecovery', () => {
       imports: [PasswordRecovery],
       providers: [
         {provide: RouterOutlet, useValue: {} },
-        {provide: ActivatedRoute, useValue: {} },
+        {provide: ActivatedRoute, useValue: { snapshot: { params: { user: '177b52ee-cdd2-4541-9878-819f4a6f2e9a' } } } },
       ]
     }).compileComponents();
 

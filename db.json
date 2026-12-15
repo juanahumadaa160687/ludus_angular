@@ -400,7 +400,7 @@
       "is_logged": false,
       "created_at": "2026-11-10T12:44:37.357Z",
       "updated_at": "2026-11-10T12:44:37.357Z",
-      "logged_at": "2026-12-14T23:56:57.405Z"
+      "logged_at": "2026-12-15T00:29:13.017Z"
     },
     {
       "id": "732e2705-3688-4375-8613-2f9cd325479d",
@@ -432,7 +432,7 @@
       "is_logged": false,
       "created_at": "2026-11-10T12:44:37.357Z",
       "updated_at": "2026-11-10T12:44:37.357Z",
-      "logged_at": "2026-12-14T18:05:00.359Z"
+      "logged_at": "2026-12-15T01:13:05.796Z"
     },
     {
       "id": "3dc4a75a-9fad-4047-bcf9-397f28dd61f7",
@@ -448,7 +448,7 @@
       "is_logged": false,
       "created_at": "2026-11-10T12:44:37.357Z",
       "updated_at": "2026-11-10T12:44:37.357Z",
-      "logged_at": "2026-12-14T23:59:29.070Z"
+      "logged_at": "2026-12-15T00:12:45.742Z"
     },
     {
       "id": "658b0f85-16e2-47b3-84dd-9bc960a13b12",
@@ -464,10 +464,17 @@
       "is_logged": false,
       "created_at": "2026-11-10T12:44:37.357Z",
       "updated_at": "2026-11-10T12:44:37.357Z",
-      "logged_at": "2026-12-12T18:35:33.839Z"
+      "logged_at": "2026-12-15T01:11:15.547Z"
     }
   ],
-  "cart": [],
+  "cart": [
+    {
+      "id": "e44e2ed9-df4b-427a-9620-aa3caa2e1b0c",
+      "items": [],
+      "created_at": "2026-12-15T00:29:23.178Z",
+      "updated_at": "2026-12-15T00:29:58.992Z"
+    }
+  ],
   "cities": [
     {
       "id": 0,
@@ -977,6 +984,36 @@
       },
       "estado": "Completado",
       "created_at": "2026-11-10T12:44:37.357Z"
+    },
+    {
+      "id": "c70e5b42-1bb2-474b-a8cd-de126b3a7405",
+      "valor": 285940,
+      "metodo_pago": "debito-credito",
+      "user_id": "e44e2ed9-df4b-427a-9620-aa3caa2e1b0c",
+      "envio": {
+        "direccion": "2988 Melvin Way",
+        "comuna": "Iquique",
+        "region": "Tarapacá",
+        "empresa": "Chilexpress",
+        "valor": 10500
+      },
+      "estado": "Pagado",
+      "created_at": "2026-12-15T00:24:40.848Z"
+    },
+    {
+      "id": "099eba44-511d-4295-b632-6121c1d82266",
+      "valor": 105950,
+      "metodo_pago": "debito-credito",
+      "user_id": "de6a8a5e-b9cc-43a9-be45-6068b88c1508",
+      "envio": {
+        "direccion": "69746 Vahlen Road",
+        "comuna": "Iquique",
+        "region": "Tarapacá",
+        "empresa": "Bluexpress",
+        "valor": 12500
+      },
+      "estado": "Pagado",
+      "created_at": "2026-12-15T01:15:15.595Z"
     }
   ],
   "sales": [
