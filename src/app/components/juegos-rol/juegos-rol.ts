@@ -41,9 +41,7 @@ export class JuegosRol implements OnInit {
   readonly shoppingCart = signal<ShoppingCart>({} as ShoppingCart);
   readonly user = signal<Usuarios>({} as Usuarios);
 
-  /*
-  * @description formulario que recoge la cantidad de producto seleccionada
-  */
+
   cantidadForm = new FormGroup({
     cantidad: new FormControl(1)
   })
@@ -82,9 +80,9 @@ export class JuegosRol implements OnInit {
   }
 
   /*
-  * @description función que permite agregar un producto al carro de compras
+  * @description función que permite agregar un producto al carro de compras a través del servicio de carrito de compras, donde crear o actualiza el carrito de compras según corresponda.
   * @param recibe como parámetro una variable de tipo string que es el identificador del producto
-  * @returns no regresa un valor
+  *
   */
   addToCart(id: string){
     if(this.user()) {

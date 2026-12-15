@@ -121,6 +121,10 @@ export class Pagos implements OnInit {
       }
     })
   }
+
+  /*
+   *@description Función que permite crear un nuevo pago.
+   */
   createPayment() {
 
     let id = crypto.randomUUID()
@@ -223,7 +227,7 @@ export class Pagos implements OnInit {
         }).then((result) => {
           if (result.isConfirmed) {
             productos.forEach(p => {
-              this.productsService.updateStock(p.producto.id, p.producto.stock -1).subscribe({
+              this.productsService.updateStock(p.producto.id, p.producto.stock - p.quantity).subscribe({
                 next: () => {}
               })
               this.shoppingCartService.deleteCart(this.usuario().id).subscribe({

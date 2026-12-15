@@ -98,7 +98,7 @@ export class UserProfile implements OnInit {
   }
 
   /*
-  * @description función que recibe los datos modificados y si estos son validos, actualiza la página
+  * @description función que recibe los datos modificados y si estos son válidos, actualiza la página
   */
   onSubmit() {
     if (this.editUserForm.valid) {

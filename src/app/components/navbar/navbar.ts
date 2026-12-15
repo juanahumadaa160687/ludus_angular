@@ -33,15 +33,11 @@ export class Navbar implements OnInit {
   * @description función para cerrar sesión
   */
   signOut(){
-    this.shoppingCartService.deleteCart(this.usuario().id).subscribe({
+    this.usersService.updateUserStatus(this.usuario().id, false, this.usuario().logged_at).subscribe({
       next: () => {
-        this.usersService.updateUserStatus(this.usuario().id, false, this.usuario().logged_at).subscribe({
-          next: () => {
-            this.router.navigate(['/home']).then(() => {
-              window.location.reload();
-            });
-          }
-        })
+        this.router.navigate(['/home']).then(() => {
+          window.location.reload();
+        });
       }
     })
   }

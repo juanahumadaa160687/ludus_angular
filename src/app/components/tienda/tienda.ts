@@ -35,9 +35,6 @@ export class Tienda implements OnInit {
     currency: 'CLP'
   })
 
-  /*
-  * @description formulario que recoge la cantidad de producto seleccionada
-  */
   cantidadForm = new FormGroup({
     cantidad: new FormControl(1)
   })
@@ -52,11 +49,6 @@ export class Tienda implements OnInit {
 
   constructor(private productsService: ProductsService, private shoppingCartService: ShoppingCartService, private router: Router, private usersService: UsersService) {}
 
-  /*
-  * @description función que permite agregar un producto al carro de compras
-  * @param recibe como parámetro una variable de tipo string que es el identificador del producto
-  * @returns no regresa un valor
-  */
   ngOnInit(): void {
     this.usersService.getLoggedUser().subscribe({
       next: user => {
@@ -88,6 +80,10 @@ export class Tienda implements OnInit {
     });
   }
 
+  /*
+  * @description función que permite agregar un producto al carro de compras a través del servicio de carrito de compras, donde crear o actualiza el carrito de compras según corresponda.
+  * @param recibe como parámetro una variable de tipo string que es el identificador del producto
+  */
   addToCart(producto_id: string) {
 
     if(this.user()) {

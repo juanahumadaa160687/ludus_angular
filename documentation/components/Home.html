@@ -128,10 +128,6 @@
                 role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
         </li>
         <li class="nav-item">
-            <a href="#api" class="nav-link"
-                role="tab" id="api-tab" data-bs-toggle="tab" data-link="api">API</a>
-        </li>
-        <li class="nav-item">
             <a href="#source" class="nav-link"
                 role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
         </li>
@@ -247,183 +243,11 @@
         </section>
 </div>
 
-    <div class="tab-pane fade " id="api">    <section data-compodoc="block-index">
-    <h3 id="index">Index</h3>
-        <table class="table table-sm table-bordered index-table">
-            <tbody>
-                <tr>
-                    <td class="col-md-3">
-                        <h6><b>Properties</b></h6>
-                    </td>
-                    <td class="col-md-9">
-                        <ul class="index-list">
-                            <li>
-                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
-                                    <span class="modifier">Private</span>
-                                <a href="#router" >router</a>
-                            </li>
-                            <li>
-                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
-                                    <span class="modifier">Private</span>
-                                <a href="#routerOutlet" >routerOutlet</a>
-                            </li>
-                        </ul>
-                    </td>
-                </tr>
-            </tbody>
-        </table>
-
-        <table class="table table-sm table-bordered index-table">
-            <tbody>
-                <tr>
-                    <td class="col-md-3">
-                        <h6><b>Methods</b></h6>
-                    </td>
-                    <td class="col-md-9">
-                        <ul class="index-list">
-                            <li>
-                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
-                                <a href="#ngOnInit" >ngOnInit</a>
-                            </li>
-                        </ul>
-                    </td>
-                </tr>
-            </tbody>
-        </table>
-
-
-
-
-
-</section>
-
-
-
-
-
-
-    <section data-compodoc="block-methods">
-    
-    <h3 id="methods">
-        Methods
-    </h3>
-    <table class="table table-sm table-bordered">
-        <tbody>
-            <tr>
-                <td class="col-md-4">
-                    <a name="ngOnInit"></a>
-                    <span class="name">
-                        <span ><b>ngOnInit</b></span>
-                        <a href="#ngOnInit"><span class="icon ion-ios-link"></span></a>
-                    </span>
-                </td>
-            </tr>
-            <tr>
-                <td class="col-md-4">
-<code>ngOnInit()</code>
-                </td>
-            </tr>
-
-
-                    <tr>
-                        <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="18"
-                                    class="link-to-prism">src/app/components/home/home.ts:18</a></div>
-                        </td>
-                    </tr>
-
-
-            <tr>
-                <td class="col-md-4">
-
-                        <div class="io-description">
-                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
-
-                        </div>
-                </td>
-            </tr>
-        </tbody>
-    </table>
-</section>
-
-    <section data-compodoc="block-properties">
-    
-    <h3 id="inputs">
-        Properties
-    </h3>
-    <table class="table table-sm table-bordered">
-        <tbody>
-            <tr>
-                <td class="col-md-4">
-                    <a name="router"></a>
-                    <span class="name">
-                            <span class="modifier">Private</span>
-                        <span ><b>router</b></span>
-                        <a href="#router"><span class="icon ion-ios-link"></span></a>
-                    </span>
-                </td>
-            </tr>
-                <tr>
-                    <td class="col-md-4">
-                        <i>Type : </i>    <code>unknown</code>
-
-                    </td>
-                </tr>
-                <tr>
-                    <td class="col-md-4">
-                        <i>Default value : </i><code>inject(Router)</code>
-                    </td>
-                </tr>
-                    <tr>
-                        <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="16" class="link-to-prism">src/app/components/home/home.ts:16</a></div>
-                        </td>
-                    </tr>
-
-
-        </tbody>
-    </table>
-    <table class="table table-sm table-bordered">
-        <tbody>
-            <tr>
-                <td class="col-md-4">
-                    <a name="routerOutlet"></a>
-                    <span class="name">
-                            <span class="modifier">Private</span>
-                        <span ><b>routerOutlet</b></span>
-                        <a href="#routerOutlet"><span class="icon ion-ios-link"></span></a>
-                    </span>
-                </td>
-            </tr>
-                <tr>
-                    <td class="col-md-4">
-                        <i>Type : </i>    <code>unknown</code>
-
-                    </td>
-                </tr>
-                <tr>
-                    <td class="col-md-4">
-                        <i>Default value : </i><code>inject(RouterOutlet)</code>
-                    </td>
-                </tr>
-                    <tr>
-                        <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="15" class="link-to-prism">src/app/components/home/home.ts:15</a></div>
-                        </td>
-                    </tr>
-
-
-        </tbody>
-    </table>
-</section>
-
-</div>
 
 
     <div class="tab-pane fade  tab-source-code" id="source">
-        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component, inject } from &#x27;@angular/core&#x27;;
-import {Router, RouterLink, RouterOutlet} from &#x27;@angular/router&#x27;;
-import {users, products, shoppingCart} from &#x27;./data.js&#x27;
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component} from &#x27;@angular/core&#x27;;
+import {RouterLink, RouterOutlet} from &#x27;@angular/router&#x27;;
 
 @Component({
   imports: [
@@ -434,20 +258,7 @@ import {users, products, shoppingCart} from &#x27;./data.js&#x27;
   styleUrl: &#x27;./home.css&#x27;,
   templateUrl: &#x27;./home.html&#x27;,
 })
-export class Home {
-  private routerOutlet &#x3D; inject(RouterOutlet);
-  private router &#x3D; inject(Router)
-
-  ngOnInit() {
-    //Cargar datos de usuarios en el localStorage
-    localStorage.setItem(&#x27;usuarios&#x27;, JSON.stringify(users))
-    //Cargar datos de productos en el localStorage
-    localStorage.setItem(&#x27;productos&#x27;, JSON.stringify(products))
-    //Cargar datos de carro de compras
-    sessionStorage.setItem(&#x27;cart&#x27;, JSON.stringify(shoppingCart))
-  }
-
-}
+export class Home {}
 </code></pre>
     </div>
 
@@ -500,8 +311,21 @@ export class Home {
   #hero {
     min-height: 100dvh;
 
-    .cta-button{
+    #hero-content{
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    #hero-buttons{
+      display: flex;
+      justify-content: center;
+      align-items: center;
       width: 100%;
+
+      .cta-button{
+        width: 100%;
+      }
     }
   }
 }
@@ -512,16 +336,22 @@ export class Home {
     justify-items: center;
     min-height: 100dvh;
 
-    #hero-buttons{
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      width: 100%;
-      .cta-button{
-        width: 40%;
+    #hero-content{
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+
+      #hero-buttons{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+
+        .cta-button{
+          width: 40%;
+        }
       }
     }
-
   }
 }
 
@@ -550,13 +380,20 @@ export class Home {
     justify-items: center;
     min-height: 100dvh;
 
-    #hero-buttons{
-      display: flex;
-      justify-content: start;
-      align-items: center;
-      width: 100%;
-      .cta-button{
-        width: 20%;
+    #hero-content {
+      position: absolute;
+      top: 75%;
+      left: 35%;
+      transform: translate(-50%, -50%);
+
+      #hero-buttons{
+        display: flex;
+        justify-content: start;
+        align-items: center;
+        width: 100%;
+        .cta-button{
+          width: 20%;
+        }
       }
     }
   }
@@ -568,13 +405,20 @@ export class Home {
     justify-items: center;
     min-height: 100dvh;
 
-    #hero-buttons{
-      display: flex;
-      justify-content: start;
-      align-items: center;
-      width: 100%;
-      .cta-button{
-        width: 10%;
+    #hero-content {
+      position: absolute;
+      top: 75%;
+      left: 35%;
+      transform: translate(-50%, -50%);
+
+      #hero-buttons{
+        display: flex;
+        justify-content: start;
+        align-items: center;
+        width: 100%;
+        .cta-button{
+          width: 20%;
+        }
       }
     }
   }
@@ -608,7 +452,7 @@ export class Home {
 <script src="../js/libs/deep-iterator.js"></script>
 <script>
         var COMPONENT_TEMPLATE = '<div><router-outlet>  <main>    <div id="hero">      <div id="hero-content">        <h1 class="text-center lg:text-start">Bienvenido a Ludus Arcanus</h1>        <h5 class="text-center lg:text-start">          En Ludus Arcanus, nos apasiona el mundo de los juegos de mesa, cartas y rol. ¡Explora nuestra tienda y descubre el universo de diversión que tenemos para ti!        </h5>        <div id="hero-buttons">          <a class="cta-button btn-solid" routerLink="/tienda">Ver Tienda</a>        </div>      </div>    </div>  </main></router-outlet></div>'
-    var COMPONENTS = [{'name': 'Accesorios', 'selector': 'app-accesorios'},{'name': 'AdminDashboard', 'selector': 'app-admin-dashboard'},{'name': 'App', 'selector': 'app-root'},{'name': 'Cart', 'selector': 'app-cart'},{'name': 'Envios', 'selector': 'app-envios'},{'name': 'Footer', 'selector': 'app-footer'},{'name': 'Home', 'selector': 'app-home'},{'name': 'JuegosCartas', 'selector': 'app-juegos-cartas'},{'name': 'JuegosMesa', 'selector': 'app-juegos-mesa'},{'name': 'JuegosRol', 'selector': 'app-juegos-rol'},{'name': 'Navbar', 'selector': 'app-navbar'},{'name': 'NotFound', 'selector': 'app-not-found'},{'name': 'PasswordRecovery', 'selector': 'app-password-recovery'},{'name': 'PasswordReset', 'selector': 'app-password-reset'},{'name': 'Privacidad', 'selector': 'app-privacidad'},{'name': 'Producto', 'selector': 'app-producto'},{'name': 'SignIn', 'selector': 'app-sign-in'},{'name': 'SignUp', 'selector': 'app-sign-up'},{'name': 'Terminos', 'selector': 'app-terminos'},{'name': 'Tienda', 'selector': 'app-tienda'},{'name': 'UserProfile', 'selector': 'app-user-profile'}];
+    var COMPONENTS = [{'name': 'Accesorios', 'selector': 'app-accesorios'},{'name': 'AdminDashboard', 'selector': 'app-admin-dashboard'},{'name': 'App', 'selector': 'app-root'},{'name': 'Cart', 'selector': 'app-cart'},{'name': 'Envios', 'selector': 'app-envios'},{'name': 'Footer', 'selector': 'app-footer'},{'name': 'Home', 'selector': 'app-home'},{'name': 'JuegosCartas', 'selector': 'app-juegos-cartas'},{'name': 'JuegosMesa', 'selector': 'app-juegos-mesa'},{'name': 'JuegosRol', 'selector': 'app-juegos-rol'},{'name': 'Navbar', 'selector': 'app-navbar'},{'name': 'NotFound', 'selector': 'app-not-found'},{'name': 'Pagos', 'selector': 'app-pagos'},{'name': 'PasswordRecovery', 'selector': 'app-password-recovery'},{'name': 'PasswordReset', 'selector': 'app-password-reset'},{'name': 'Privacidad', 'selector': 'app-privacidad'},{'name': 'Producto', 'selector': 'app-producto'},{'name': 'SignIn', 'selector': 'app-sign-in'},{'name': 'SignUp', 'selector': 'app-sign-up'},{'name': 'TemplatePlaygroundComponent', 'selector': 'template-playground-root'},{'name': 'Terminos', 'selector': 'app-terminos'},{'name': 'Tienda', 'selector': 'app-tienda'},{'name': 'UserProfile', 'selector': 'app-user-profile'}];
     var DIRECTIVES = [];
     var ACTUAL_COMPONENT = {'name': 'Home'};
 </script>

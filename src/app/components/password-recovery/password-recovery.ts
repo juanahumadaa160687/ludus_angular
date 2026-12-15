@@ -28,7 +28,7 @@ export class PasswordRecovery {
   }
 
   /*
-  * @description función que recibe el email ingresado, si es valido, busca al usuario que corresponde con el email y pasa al cambio de password, enviando en la url el identificador del usuario
+  * @description función que recibe el email ingresado, si es válido, busca al usuario que corresponde con el email y pasa al cambio de password, enviando en la url el identificador del usuario
   */
   onSubmit(){
 

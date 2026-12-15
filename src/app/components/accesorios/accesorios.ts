@@ -33,9 +33,6 @@ export class Accesorios implements OnInit {
     currency: 'CLP'
   })
 
-  /*
-  * @description formulario que recoge la cantidad de producto seleccionada
-  */
   readonly cantidad = signal(1)
   readonly productos = signal<Producto[]>([]);
   readonly producto = signal<Producto>({} as Producto)
@@ -59,9 +56,6 @@ export class Accesorios implements OnInit {
       }
     })
 
-    /*
-    * @description suscripción a los cambios en el valor de la cantidad de producto
-    */
     this.cantidadForm.valueChanges.subscribe(change => {
       this.cantidad.set(change.cantidad || 1)
     })
@@ -69,7 +63,6 @@ export class Accesorios implements OnInit {
   }
 
   loadAccessories() {
-
     this.productsService.getProductsByCategory('accesorios').subscribe({
       next: (response) => {
         this.productos.set(response);
@@ -84,11 +77,9 @@ export class Accesorios implements OnInit {
   }
 
   /*
-  * @description función que permite agregar un producto al carro de compras
+  * @description función que permite agregar un producto al carro de compras a través del servicio de carrito de compras, donde crear o actualiza el carrito de compras según corresponda.
   * @param recibe como parámetro una variable de tipo string que es el identificador del producto
-  * @returns no regresa un valor
   */
-
   addAccessoryToCart(id: string){
     if(this.usuario()) {
       this.shoppingCartService.getCart().subscribe({

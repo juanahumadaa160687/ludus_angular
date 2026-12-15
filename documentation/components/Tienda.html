@@ -153,6 +153,12 @@
     <div class="tab-pane fade active in" id="info">
 
 
+    <p class="comment">
+        <h3>Implements</h3>
+    </p>
+    <p class="comment">
+                    <code><a href="https://angular.dev/api/core/OnInit" target="_blank" >OnInit</a></code>
+    </p>
 
 
 <section data-compodoc="block-metadata">
@@ -173,6 +179,14 @@
 
 
 
+            <tr>
+                <td class="col-md-3">providers</td>
+                <td class="col-md-9">
+                                <code><a href="../injectables/ProductsService.html" target="_self" >ProductsService</a></code>
+                                <code><a href="../injectables/ShoppingCartService.html" target="_self" >ShoppingCartService</a></code>
+                                <code><a href="../injectables/UsersService.html" target="_self" >UsersService</a></code>
+                </td>
+            </tr>
 
 
             <tr>
@@ -195,6 +209,8 @@
                         <div>        <code><a href="https://angular.dev/api/forms/FormsModule" target="_blank" >FormsModule</a></code>
 </div>
                         <div>        <code><a href="https://angular.dev/api/forms/ReactiveFormsModule" target="_blank" >ReactiveFormsModule</a></code>
+</div>
+                        <div>    <code>HttpClientModule</code>
 </div>
                 </td>
             </tr>
@@ -251,6 +267,21 @@
                                 <li>
                                             <code><a href="https://angular.dev/api/forms/ReactiveFormsModule" target="_blank" >ReactiveFormsModule</a></code>
                                 </li>
+                                <li>
+                                        <code>HttpClientModule</code>
+                                </li>
+                                <li>
+                                            <code><a href="../injectables/ProductsService.html" target="_self" >ProductsService</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="../injectables/ShoppingCartService.html" target="_self" >ShoppingCartService</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="../injectables/UsersService.html" target="_self" >UsersService</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="https://angular.dev/api/core/OnInit" target="_blank" >OnInit</a></code>
+                                </li>
                         </ul>
                 </div>
             </div>
@@ -269,6 +300,7 @@
                         <ul class="index-list">
                             <li>
                                 <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Readonly</span>
                                 <a href="#cantidad" >cantidad</a>
                             </li>
                             <li>
@@ -281,7 +313,33 @@
                             </li>
                             <li>
                                 <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
-                                <a href="#sale_products" >sale_products</a>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#error" >error</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#loading" >loading</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#producto" >producto</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#productos" >productos</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#shoppingCart" >shoppingCart</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#user" >user</a>
                             </li>
                         </ul>
                     </td>
@@ -300,6 +358,10 @@
                             <li>
                                 <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#addToCart" >addToCart</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#loadProducts" >loadProducts</a>
                             </li>
                             <li>
                                 <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
@@ -323,12 +385,12 @@
             <tbody>
                 <tr>
                     <td class="col-md-4">
-<code>constructor(router: <a href="https://angular.dev/api/router/RouterOutlet" target="_blank">RouterOutlet</a>)</code>
+<code>constructor(productsService: <a href="../injectables/ProductsService.html" target="_self">ProductsService</a>, shoppingCartService: <a href="../injectables/ShoppingCartService.html" target="_self">ShoppingCartService</a>, router: <a href="https://angular.dev/api/router/Router" target="_blank">Router</a>, usersService: <a href="../injectables/UsersService.html" target="_self">UsersService</a>)</code>
                     </td>
                 </tr>
                         <tr>
                             <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="39" class="link-to-prism">src/app/components/tienda/tienda.ts:39</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="48" class="link-to-prism">src/app/components/tienda/tienda.ts:48</a></div>
                             </td>
                         </tr>
 
@@ -346,10 +408,46 @@
                                         </thead>
                                         <tbody>
                                                 <tr>
+                                                        <td>productsService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/ProductsService.html" target="_self" >ProductsService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>shoppingCartService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/ShoppingCartService.html" target="_self" >ShoppingCartService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
                                                         <td>router</td>
                                                   
                                                         <td>
-                                                                        <code><a href="https://angular.dev/api/router/RouterOutlet" target="_blank" >RouterOutlet</a></code>
+                                                                        <code><a href="https://angular.dev/api/router/Router" target="_blank" >Router</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>usersService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/UsersService.html" target="_self" >UsersService</a></code>
                                                         </td>
                                                   
                                                     <td>
@@ -388,15 +486,15 @@
             </tr>
             <tr>
                 <td class="col-md-4">
-<code>addToCart(guid: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+<code>addToCart(producto_id: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
                 </td>
             </tr>
 
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="60"
-                                    class="link-to-prism">src/app/components/tienda/tienda.ts:60</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="87"
+                                    class="link-to-prism">src/app/components/tienda/tienda.ts:87</a></div>
                         </td>
                     </tr>
 
@@ -417,7 +515,7 @@
                                     </thead>
                                     <tbody>
                                         <tr>
-                                                <td>guid</td>
+                                                <td>producto_id</td>
                                             <td>
                                                             <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
                                             </td>
@@ -446,6 +544,43 @@
         <tbody>
             <tr>
                 <td class="col-md-4">
+                    <a name="loadProducts"></a>
+                    <span class="name">
+                        <span ><b>loadProducts</b></span>
+                        <a href="#loadProducts"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>loadProducts()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="68"
+                                    class="link-to-prism">src/app/components/tienda/tienda.ts:68</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
                     <a name="ngOnInit"></a>
                     <span class="name">
                         <span ><b>ngOnInit</b></span>
@@ -462,8 +597,8 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="51"
-                                    class="link-to-prism">src/app/components/tienda/tienda.ts:51</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="52"
+                                    class="link-to-prism">src/app/components/tienda/tienda.ts:52</a></div>
                         </td>
                     </tr>
 
@@ -492,6 +627,7 @@
                 <td class="col-md-4">
                     <a name="cantidad"></a>
                     <span class="name">
+                            <span class="modifier">Readonly</span>
                         <span ><b>cantidad</b></span>
                         <a href="#cantidad"><span class="icon ion-ios-link"></span></a>
                     </span>
@@ -499,18 +635,18 @@
             </tr>
                 <tr>
                     <td class="col-md-4">
-                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                        <i>Type : </i>    <code>unknown</code>
 
                     </td>
                 </tr>
                 <tr>
                     <td class="col-md-4">
-                        <i>Default value : </i><code>1</code>
+                        <i>Default value : </i><code>signal(1)</code>
                     </td>
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="39" class="link-to-prism">src/app/components/tienda/tienda.ts:39</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="47" class="link-to-prism">src/app/components/tienda/tienda.ts:47</a></div>
                         </td>
                     </tr>
 
@@ -543,7 +679,7 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="33" class="link-to-prism">src/app/components/tienda/tienda.ts:33</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="38" class="link-to-prism">src/app/components/tienda/tienda.ts:38</a></div>
                         </td>
                     </tr>
 
@@ -577,7 +713,7 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="25" class="link-to-prism">src/app/components/tienda/tienda.ts:25</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="33" class="link-to-prism">src/app/components/tienda/tienda.ts:33</a></div>
                         </td>
                     </tr>
 
@@ -588,22 +724,188 @@
         <tbody>
             <tr>
                 <td class="col-md-4">
-                    <a name="sale_products"></a>
+                    <a name="error"></a>
                     <span class="name">
-                        <span ><b>sale_products</b></span>
-                        <a href="#sale_products"><span class="icon ion-ios-link"></span></a>
+                            <span class="modifier">Readonly</span>
+                        <span ><b>error</b></span>
+                        <a href="#error"><span class="icon ion-ios-link"></span></a>
                     </span>
                 </td>
             </tr>
                 <tr>
                     <td class="col-md-4">
-                        <i>Type : </i>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                        <i>Type : </i>    <code>unknown</code>
 
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>signal(&#x27;&#x27;)</code>
                     </td>
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="37" class="link-to-prism">src/app/components/tienda/tienda.ts:37</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="45" class="link-to-prism">src/app/components/tienda/tienda.ts:45</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="loading"></a>
+                    <span class="name">
+                            <span class="modifier">Readonly</span>
+                        <span ><b>loading</b></span>
+                        <a href="#loading"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>signal(true)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="44" class="link-to-prism">src/app/components/tienda/tienda.ts:44</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="producto"></a>
+                    <span class="name">
+                            <span class="modifier">Readonly</span>
+                        <span ><b>producto</b></span>
+                        <a href="#producto"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>signal&lt;Producto&gt;({} as Producto)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="43" class="link-to-prism">src/app/components/tienda/tienda.ts:43</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="productos"></a>
+                    <span class="name">
+                            <span class="modifier">Readonly</span>
+                        <span ><b>productos</b></span>
+                        <a href="#productos"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>signal&lt;Producto[]&gt;([])</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="42" class="link-to-prism">src/app/components/tienda/tienda.ts:42</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="shoppingCart"></a>
+                    <span class="name">
+                            <span class="modifier">Readonly</span>
+                        <span ><b>shoppingCart</b></span>
+                        <a href="#shoppingCart"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>signal&lt;ShoppingCart&gt;({} as ShoppingCart)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="46" class="link-to-prism">src/app/components/tienda/tienda.ts:46</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="user"></a>
+                    <span class="name">
+                            <span class="modifier">Readonly</span>
+                        <span ><b>user</b></span>
+                        <a href="#user"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>signal&lt;Usuarios&gt;({} as Usuarios)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="48" class="link-to-prism">src/app/components/tienda/tienda.ts:48</a></div>
                         </td>
                     </tr>
 
@@ -616,11 +918,17 @@
 
 
     <div class="tab-pane fade  tab-source-code" id="source">
-        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import {Component} from &#x27;@angular/core&#x27;;
-import {RouterLink, RouterOutlet} from &#x27;@angular/router&#x27;;
-import {getItem, getSessionStorage, saveItem, saveSessionStorage} from &#x27;../../utils/storage&#x27;;
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import {Component, OnInit, signal} from &#x27;@angular/core&#x27;;
+import {Router, RouterLink, RouterOutlet} from &#x27;@angular/router&#x27;;
 import Swal from &#x27;sweetalert2&#x27;;
 import {FormControl, FormGroup, FormsModule, ReactiveFormsModule} from &#x27;@angular/forms&#x27;;
+import {ProductsService} from &#x27;../../services/products/products-service&#x27;;
+import {HttpClientModule} from &#x27;@angular/common/http&#x27;;
+import {Producto} from &#x27;../../models/Productos&#x27;;
+import {ShoppingCart} from &#x27;../../models/ShoppingCart&#x27;;
+import {ShoppingCartService} from &#x27;../../services/shopping-cart/shopping-cart-service&#x27;;
+import {Usuarios} from &#x27;../../models/Usuarios&#x27;;
+import {UsersService} from &#x27;../../services/users/users-service&#x27;;
 
 @Component({
   imports: [
@@ -628,12 +936,14 @@ import {FormControl, FormGroup, FormsModule, ReactiveFormsModule} from &#x27;@an
     RouterLink,
     FormsModule,
     ReactiveFormsModule,
+    HttpClientModule,
   ],
+  providers: [ProductsService, ShoppingCartService, UsersService],
   selector: &#x27;app-tienda&#x27;,
   styleUrl: &#x27;./tienda.css&#x27;,
   templateUrl: &#x27;./tienda.html&#x27;,
 })
-export class Tienda {
+export class Tienda implements OnInit {
 
   /*
   * @description permite el cambio a formato moneda chilena
@@ -645,82 +955,331 @@ export class Tienda {
     currency: &#x27;CLP&#x27;
   })
 
-  /*
-  * @description formulario que recoge la cantidad de producto seleccionada
-  */
   cantidadForm &#x3D; new FormGroup({
     cantidad: new FormControl(1)
   })
 
-  sale_products: any;
+  readonly productos &#x3D; signal&lt;Producto[]&gt;([]);
+  readonly producto &#x3D; signal&lt;Producto&gt;({} as Producto)
+  readonly loading &#x3D; signal(true);
+  readonly error &#x3D; signal(&#x27;&#x27;);
+  readonly shoppingCart &#x3D; signal&lt;ShoppingCart&gt;({} as ShoppingCart);
+  readonly cantidad &#x3D; signal(1)
+  readonly user &#x3D; signal&lt;Usuarios&gt;({} as Usuarios)
 
-  cantidad &#x3D; 1;
+  constructor(private productsService: ProductsService, private shoppingCartService: ShoppingCartService, private router: Router, private usersService: UsersService) {}
 
-  constructor(private router: RouterOutlet) {
-    let productos &#x3D; getItem(&#x27;productos&#x27;) || [];
-    this.sale_products &#x3D; productos.filter((producto: any) &#x3D;&gt; producto.sale &#x3D;&#x3D;&#x3D; true) || [];
-  }
+  ngOnInit(): void {
+    this.usersService.getLoggedUser().subscribe({
+      next: user &#x3D;&gt; {
+        this.user.set(user[0] || []);
+      }
+    })
 
-  /*
-  * @description función que permite agregar un producto al carro de compras
-  * @param recibe como parámetro una variable de tipo string que es el identificador del producto
-  * @returns no regresa un valor
-  */
-  ngOnInit() {
     /*
     * @description suscripción a los cambios en el valor de la cantidad de producto
     */
     this.cantidadForm.valueChanges.subscribe(change &#x3D;&gt; {
-      this.cantidad &#x3D; change.cantidad || 1
+      this.cantidad.set(change.cantidad || 1)
     })
+    this.loadProducts()
   }
 
-  addToCart(guid: string){
-
-    let user &#x3D; getSessionStorage(&#x27;usuario&#x27;)
-
-    if (user){
-
-      let productos &#x3D; getItem(&#x27;productos&#x27;) || [];
-
-      let producto &#x3D; productos.find((producto: any) &#x3D;&gt; producto.guid &#x3D;&#x3D;&#x3D; guid);
-
-      let shoppingCart &#x3D; getSessionStorage(&#x27;cart&#x27;) || [];
-
-      let item &#x3D; {
-        guid: producto.guid,
-        name: producto.name,
-        category: producto.category,
-        image: producto.image,
-        price: producto.price,
-        qty: this.cantidad,
+  loadProducts() {
+    this.loading.set(true); this.error.set(&#x27;&#x27;);
+    this.productsService.getOnSaleProducts().subscribe({
+      next: (response) &#x3D;&gt; {
+        this.productos.set(response);
+        this.loading.set(false);
+      },
+      error: (error) &#x3D;&gt; {
+        console.error(&#x27;Error al cargar los productos:&#x27;, error);
+        this.error.set(&#x27;Error al cargar los productos. Por favor, inténtalo de nuevo más tarde.&#x27;);
+        this.loading.set(false);
       }
+    });
+  }
 
-      shoppingCart.push(item);
+  /*
+  * @description función que permite agregar un producto al carro de compras a través del servicio de carrito de compras, donde crear o actualiza el carrito de compras según corresponda.
+  * @param recibe como parámetro una variable de tipo string que es el identificador del producto
+  */
+  addToCart(producto_id: string) {
 
-      saveSessionStorage(&#x27;cart&#x27;, shoppingCart)
+    if(this.user()) {
+      this.shoppingCartService.getCart().subscribe({
+        next: (cart) &#x3D;&gt; {
 
-      window.location.href&#x3D;&#x27;/cart&#x27;
-    }
-    else{
-      Swal.fire({
-        icon: &#x27;error&#x27;,
-        title: &#x27;Error&#x27;,
-        text: &#x27;Debes iniciar sesión para comprar&#x27;,
-        theme: &#x27;dark&#x27;,
-        showCancelButton: true,
-        cancelButtonColor: &#x27;#ff8080&#x27;,
-        cancelButtonText: &#x27;Cancelar&#x27;,
-        showConfirmButton: true,
-        confirmButtonColor: &#x27;#3085d6&#x27;,
-        confirmButtonText: &#x27;Iniciar Sesión&#x27;,
-      }).then((result) &#x3D;&gt; {
-        if (result.isConfirmed) {
-          window.location.href&#x3D;&#x27;/sign-in&#x27;
-        } else{
-          window.location.reload();
+          let user_cart &#x3D; cart.findIndex(c &#x3D;&gt; c.id &#x3D;&#x3D;&#x3D; this.user().id)
+
+          if (cart[user_cart]) {
+            // Si el carrito existe, actualizamos los items
+            const existingItemIndex &#x3D; cart[user_cart].items.findIndex(item &#x3D;&gt; item.producto.id &#x3D;&#x3D;&#x3D; producto_id);
+            if (existingItemIndex !&#x3D;&#x3D; -1) {
+              // Si el producto ya está en el carrito, actualizamos la cantidad
+              cart[user_cart].items[existingItemIndex].quantity +&#x3D; this.cantidad();
+              this.shoppingCartService.updateCart(this.user().id, cart[user_cart].items, new Date()).subscribe({
+                next: () &#x3D;&gt; {
+                  Swal.fire({
+                    title: &#x27;Éxito&#x27;,
+                    text: &#x27;Producto agregado al carrito&#x27;,
+                    icon: &#x27;success&#x27;,
+                    showConfirmButton: true,
+                    confirmButtonText: &#x27;Ir al Carrito&#x27;,
+                    showCancelButton: true,
+                    cancelButtonText: &#x27;Seguir Comprando&#x27;,
+                    background: &#x27;#252527&#x27;,
+                    color: &#x27;#f2f1ee&#x27;,
+                    cancelButtonColor: &#x27;#c10016&#x27;,
+                    confirmButtonColor: &quot;#ff8a1c&quot;,
+                    showClass: { popup: &#x60;
+                      animate__animated
+                      animate__fadeInUp
+                      animate__faster
+                    &#x60; },
+                    hideClass: { popup: &#x60;
+                      animate__animated
+                      animate__fadeOutDown
+                      animate__faster
+                    &#x60; }
+                  }).then((result) &#x3D;&gt; {
+                    if(result.isConfirmed) {
+                      this.router.navigate([&#x27;/cart&#x27;]).then(() &#x3D;&gt; {
+                        window.location.reload();
+                      });
+                    }else {
+                      return
+                    }
+                  });
+                }
+              })
+            } else {
+              // Si el producto no está en el carrito, se agrega
+              this.productsService.getProduct(producto_id).subscribe({
+                next: (item) &#x3D;&gt; {
+                  this.producto.set(item)
+                  cart[user_cart].items.push({producto: item, quantity: this.cantidad()})
+                  this.shoppingCartService.updateCart(this.user().id, cart[user_cart].items, new Date()).subscribe({
+                    next: () &#x3D;&gt; {
+                      Swal.fire({
+                        title: &#x27;Éxito&#x27;,
+                        text: &#x27;Producto agregado al carrito&#x27;,
+                        icon: &#x27;success&#x27;,
+                        showConfirmButton: true,
+                        confirmButtonText: &#x27;Ir al Carrito&#x27;,
+                        showCancelButton: true,
+                        cancelButtonText: &#x27;Seguir Comprando&#x27;,
+                        background: &#x27;#252527&#x27;,
+                        color: &#x27;#f2f1ee&#x27;,
+                        cancelButtonColor: &#x27;#c10016&#x27;,
+                        confirmButtonColor: &quot;#ff8a1c&quot;,
+                        showClass: { popup: &#x60;
+                          animate__animated
+                          animate__fadeInUp
+                          animate__faster
+                        &#x60; },
+                        hideClass: { popup: &#x60;
+                          animate__animated
+                          animate__fadeOutDown
+                          animate__faster
+                        &#x60; }
+                      }).then((result) &#x3D;&gt; {
+                        if(result.isConfirmed) {
+                          this.router.navigate([&#x27;/cart&#x27;]).then(() &#x3D;&gt; {
+                            window.location.reload();
+                          })
+                        }
+                      });
+                    },
+                    error: (error) &#x3D;&gt; {
+                      console.error(&#x27;Error al actualizar el carrito:&#x27;, error);
+                      Swal.fire({
+                        toast: true,
+                        text: &#x27;No se pudo agregar el producto. Por favor, inténtalo de nuevo más tarde.&#x27;,
+                        icon: &#x27;error&#x27;,
+                        showConfirmButton: false,
+                        position: &quot;top-end&quot;,
+                        timer: 4000,
+                        background: &#x27;#f2f1ee&#x27;,
+                        color: &#x27;#4b4b4c&#x27;,
+                        timerProgressBar: true,
+                        showClass: { popup: &#x60;
+                          animate__animated
+                          animate__fadeInUp
+                          animate__faster
+                        &#x60; },
+                        hideClass: { popup: &#x60;
+                          animate__animated
+                          animate__fadeOutDown
+                          animate__faster
+                        &#x60; }
+                      });
+                    }
+                  });
+                }
+              })
+            }
+          } else {
+            // Si el carrito no existe, se crea
+            this.productsService.getProduct(producto_id).subscribe({
+              next: (item) &#x3D;&gt; {
+                let shop_cart: ShoppingCart &#x3D; {
+                  id: this.user().id,
+                  items: [
+                    {
+                      producto: item,
+                      quantity: this.cantidad()
+                    }
+                  ],
+                  created_at: new Date(),
+                  updated_at: new Date(),
+                }
+                this.shoppingCartService.createCart(shop_cart).subscribe({
+                  next: () &#x3D;&gt; {
+                    Swal.fire({
+                      title: &#x27;Éxito&#x27;,
+                      text: &#x27;Producto agregado al carrito&#x27;,
+                      icon: &#x27;success&#x27;,
+                      confirmButtonText: &#x27;Ir al carrito&#x27;,
+                      cancelButtonText: &#x27;Seguir Comprando&#x27;,
+                      background: &#x27;#252527&#x27;,
+                      color: &#x27;#f2f1ee&#x27;,
+                      cancelButtonColor: &#x27;#c10016&#x27;,
+                      confirmButtonColor: &quot;#ff8a1c&quot;,
+                      showClass: { popup: &#x60;
+                        animate__animated
+                        animate__fadeInUp
+                        animate__faster
+                      &#x60; },
+                      hideClass: { popup: &#x60;
+                        animate__animated
+                        animate__fadeOutDown
+                        animate__faster
+                      &#x60; }
+                    }).then((result) &#x3D;&gt; {
+                      if(result.isConfirmed) {
+                        this.router.navigate([&#x27;/cart&#x27;]).then(() &#x3D;&gt; {
+                          window.location.reload();
+                        });
+                      }else {
+                        return
+                      }
+                    });
+                  },
+                  error: (error) &#x3D;&gt; {
+                    console.error(&#x27;Error al crear el carrito:&#x27;, error);
+                    Swal.fire({
+                      toast: true,
+                      text: &#x27;No se pudo el producto. Por favor, inténtalo de nuevo más tarde.&#x27;,
+                      icon: &#x27;error&#x27;,
+                      showConfirmButton: false,
+                      position: &quot;top-end&quot;,
+                      timer: 4000,
+                      background: &#x27;#f2f1ee&#x27;,
+                      color: &#x27;#4b4b4c&#x27;,
+                      timerProgressBar: true,
+                      showClass: { popup: &#x60;
+                        animate__animated
+                        animate__fadeInUp
+                        animate__faster
+                      &#x60; },
+                      hideClass: { popup: &#x60;
+                        animate__animated
+                        animate__fadeOutDown
+                        animate__faster
+                      &#x60; }
+                    });
+                  }
+                });
+              },
+              error: (error) &#x3D;&gt; {
+                console.log(&#x27;Error al obtener el producto:&#x27;, error)
+                Swal.fire({
+                  toast: true,
+                  text: &#x27;No se pudo agregar el producto. Por favor, inténtalo de nuevo más tarde.&#x27;,
+                  icon: &#x27;error&#x27;,
+                  showConfirmButton: false,
+                  position: &quot;top-end&quot;,
+                  timer: 4000,
+                  background: &#x27;#f2f1ee&#x27;,
+                  color: &#x27;#4b4b4c&#x27;,
+                  timerProgressBar: true,
+                  showClass: { popup: &#x60;
+                      animate__animated
+                      animate__fadeInUp
+                      animate__faster
+                    &#x60; },
+                  hideClass: { popup: &#x60;
+                      animate__animated
+                      animate__fadeOutDown
+                      animate__faster
+                    &#x60; }
+                });
+              }
+            })
+          }
+        },
+        error: (error) &#x3D;&gt; {
+          console.error(&#x27;Error al obtener el carrito:&#x27;, error);
+          Swal.fire({
+            toast: true,
+            text: &#x27;No se pudo agregar el producto. Por favor, inténtalo de nuevo más tarde.&#x27;,
+            icon: &#x27;error&#x27;,
+            showConfirmButton: false,
+            position: &quot;top-end&quot;,
+            timer: 4000,
+            background: &#x27;#f2f1ee&#x27;,
+            color: &#x27;#4b4b4c&#x27;,
+            timerProgressBar: true,
+            showClass: { popup: &#x60;
+                      animate__animated
+                      animate__fadeInUp
+                      animate__faster
+                    &#x60; },
+            hideClass: { popup: &#x60;
+                      animate__animated
+                      animate__fadeOutDown
+                      animate__faster
+                    &#x60; }
+          });
         }
-      })
+      });
+    }else {
+      Swal.fire({
+        title: &#x27;Error&#x27;,
+        text: &#x27;Debes iniciar sesión para agregar productos al carrito&#x27;,
+        icon: &#x27;error&#x27;,
+        background: &#x27;#252527&#x27;,
+        color: &#x27;#f2f1ee&#x27;,
+        cancelButtonColor: &#x27;#c10016&#x27;,
+        confirmButtonColor: &quot;#ff8a1c&quot;,
+        confirmButtonText: &#x27;Iniciar Sesión&#x27;,
+        showConfirmButton: true,
+        cancelButtonText: &#x27;Crear Cuenta&#x27;,
+        showCancelButton: true,
+        showClass: { popup: &#x60;
+                      animate__animated
+                      animate__fadeInUp
+                      animate__faster
+                    &#x60; },
+        hideClass: { popup: &#x60;
+                      animate__animated
+                      animate__fadeOutDown
+                      animate__faster
+                    &#x60; }
+      }).then(result &#x3D;&gt; {
+        if (result.isConfirmed) {
+          this.router.navigate([&#x27;/sign-in&#x27;]).then(() &#x3D;&gt; {
+            window.location.reload();
+          });
+        } else if (result.isConfirmed) {
+          this.router.navigate([&#x27;/sign-up&#x27;]).then(() &#x3D;&gt; {
+            window.location.reload();
+          });
+        }else {
+          return
+        }
+      });
     }
   }
 }
@@ -732,7 +1291,7 @@ export class Tienda {
 
   &lt;div class&#x3D;&quot;container-fluid&quot; id&#x3D;&quot;main-container&quot;&gt;
 
-    &lt;div class&#x3D;&quot;container-fluid d-flex justify-content-start align-items-center &quot;&gt;
+    &lt;div class&#x3D;&quot;container-fluid d-flex justify-content-start align-items-center pt-9&quot;&gt;
       &lt;nav aria-label&#x3D;&quot;breadcrumb&quot;&gt;
         &lt;ol class&#x3D;&quot;breadcrumb&quot;&gt;
           &lt;li class&#x3D;&quot;breadcrumb-item&quot;&gt;
@@ -742,8 +1301,8 @@ export class Tienda {
       &lt;/nav&gt;
     &lt;/div&gt;
 
-    &lt;div class&#x3D;&quot;container-fluid d-none lg:d-flex justify-content-end align-items-center mt-5 mb-5&quot;&gt;
-      &lt;div class&#x3D;&quot;btn-group btn-group-divider&quot; role&#x3D;&quot;group&quot; aria-label&#x3D;&quot;Solid example&quot;&gt;
+    &lt;div class&#x3D;&quot;container-fluid d-none lg:d-flex lg:justify-content-end lg:align-items-center mt-5 mb-5&quot;&gt;
+      &lt;div class&#x3D;&quot;btn-group btn-group-divider&quot; role&#x3D;&quot;group&quot; aria-label&#x3D;&quot;Ludus-banners&quot;&gt;
         &lt;button type&#x3D;&quot;button&quot; class&#x3D;&quot;btn-solid&quot; routerLink&#x3D;&quot;/juegos-mesa&quot;&gt;Juegos de Mesa&lt;/button&gt;
         &lt;button type&#x3D;&quot;button&quot; class&#x3D;&quot;btn-solid&quot; routerLink&#x3D;&quot;/juegos-cartas&quot;&gt;Juegos de Cartas&lt;/button&gt;
         &lt;button type&#x3D;&quot;button&quot; class&#x3D;&quot;btn-solid&quot; routerLink&#x3D;&quot;/juegos-rol&quot;&gt;Juegos de Rol&lt;/button&gt;
@@ -779,53 +1338,56 @@ export class Tienda {
       &lt;/div&gt;
     &lt;/div&gt;
 
-    &lt;div class&#x3D;&quot;container-fluid row g-5 lg:g-8 d-flex justify-content-center&quot; id&#x3D;&quot;products-container&quot;&gt;
-      @for (producto of sale_products; track producto.guid){
-        &lt;div class&#x3D;&quot;col d-flex justify-content-center&quot;&gt;
-          &lt;div class&#x3D;&quot;card&quot;&gt;
-            &lt;img src&#x3D;&quot;img/{{producto.category}}/{{producto.image}}&quot; alt&#x3D;&quot;{{producto.name}}&quot; class&#x3D;&quot;card-img-top&quot;&gt;
-            &lt;div class&#x3D;&quot;card-body&quot;&gt;
-              &lt;div class&#x3D;&quot;d-flex justify-ccontent-between w-100&quot;&gt;
-                &lt;div&gt;
-                  @if(producto.stock &#x3D;&#x3D;&#x3D; 0){
-                    &lt;p class&#x3D;&quot;card-text text-end&quot;&gt;&lt;small&gt;Agotado&lt;/small&gt;&lt;/p&gt;
-                  } @else {
-                    &lt;p class&#x3D;&quot;card-text text-end&quot;&gt;&lt;small&gt;&amp;nbsp;&lt;/small&gt;&lt;/p&gt;
-                  }
+    &lt;div class&#x3D;&quot;container-fluid row g-6 lg:g-8 d-flex justify-content-center&quot; id&#x3D;&quot;products-container&quot;&gt;
+
+      @if(!loading()){
+        @for (producto of productos(); track producto.id){
+          &lt;div class&#x3D;&quot;col d-flex justify-content-center&quot;&gt;
+            &lt;div class&#x3D;&quot;card&quot;&gt;
+              &lt;img src&#x3D;&quot;img/{{producto.category}}/{{producto.image}}&quot; alt&#x3D;&quot;{{producto.name}}&quot; class&#x3D;&quot;card-img-top&quot;&gt;
+              &lt;div class&#x3D;&quot;card-body&quot;&gt;
+                &lt;div class&#x3D;&quot;d-flex justify-ccontent-between w-100&quot;&gt;
+                  &lt;div&gt;
+                    @if(producto.stock &#x3D;&#x3D;&#x3D; 0){
+                      &lt;p class&#x3D;&quot;card-text text-end&quot;&gt;&lt;small&gt;Agotado&lt;/small&gt;&lt;/p&gt;
+                    }
+                  &lt;/div&gt;
+                  &lt;div&gt;
+                    @if(producto.discount &gt; 0){
+                      &lt;p class&#x3D;&quot;card-text text-end&quot;&gt;&lt;small&gt;{{ producto.discount }}% de descuento&lt;/small&gt;&lt;/p&gt;
+                    } @else {
+                      &lt;p class&#x3D;&quot;card-text text-end&quot;&gt;&lt;small&gt;&amp;nbsp;&lt;/small&gt;&lt;/p&gt;
+                    }
+                  &lt;/div&gt;
                 &lt;/div&gt;
                 &lt;div&gt;
-                  @if(producto.discount &gt; 0){
-                    &lt;p class&#x3D;&quot;card-text text-end&quot;&gt;&lt;small&gt;{{ producto.discount }}% de descuento&lt;/small&gt;&lt;/p&gt;
-                  } @else {
-                    &lt;p class&#x3D;&quot;card-text text-end&quot;&gt;&lt;small&gt;&amp;nbsp;&lt;/small&gt;&lt;/p&gt;
-                  }
+                  &lt;h5 class&#x3D;&quot;&quot;&gt;{{producto.name}}&lt;/h5&gt;
+                  &lt;p class&#x3D;&quot;card-text&quot; id&#x3D;&quot;description&quot;&gt;{{ producto.description }}&lt;/p&gt;
+                  &lt;p class&#x3D;&quot;card-title text-end&quot;&gt;&lt;a href&#x3D;&quot;/producto/{{ producto.id }}&quot;&gt;Ver más&lt;/a&gt;&lt;/p&gt;
                 &lt;/div&gt;
-              &lt;/div&gt;
-              &lt;div&gt;
-                &lt;h5 class&#x3D;&quot;&quot;&gt;{{producto.name}}&lt;/h5&gt;
-                &lt;p class&#x3D;&quot;card-text&quot; id&#x3D;&quot;description&quot;&gt;{{ producto.description }}&lt;/p&gt;
-                &lt;p class&#x3D;&quot;card-title text-end&quot;&gt;&lt;a href&#x3D;&quot;/producto/{{ producto.guid }}&quot;&gt;Ver más&lt;/a&gt;&lt;/p&gt;
-              &lt;/div&gt;
-              &lt;div&gt;
-                &lt;h5 class&#x3D;&quot;card-title price&quot;&gt;{{currency_format.format(producto.price - producto.price * producto.discount/100)}}&lt;/h5&gt;
-              &lt;/div&gt;
-              &lt;div class&#x3D;&quot;footer&quot;&gt;
                 &lt;div&gt;
-                  &lt;form action&#x3D;&quot;&quot; [formGroup]&#x3D;&quot;cantidadForm&quot;&gt;
-                    &lt;input type&#x3D;&quot;number&quot; id&#x3D;&quot;cantidad&quot; class&#x3D;&quot;form-control&quot; formControlName&#x3D;&quot;cantidad&quot;&gt;
-                  &lt;/form&gt;
+                  &lt;h5 class&#x3D;&quot;card-title price&quot;&gt;{{currency_format.format(producto.price - producto.price * producto.discount/100)}}&lt;/h5&gt;
                 &lt;/div&gt;
-                &lt;div class&#x3D;&quot;d-flex justify-content-end&quot;&gt;
-                  @if(producto.stock !&#x3D;&#x3D; 0){
-                    &lt;button class&#x3D;&quot;buy-button btn-solid&quot; (click)&#x3D;&quot;addToCart(producto.guid)&quot;&gt;&lt;i class&#x3D;&quot;bi bi-cart4&quot;&gt;&lt;/i&gt;&lt;/button&gt;
-                  }
+                &lt;div class&#x3D;&quot;footer&quot;&gt;
+                  &lt;div&gt;
+                    &lt;form action&#x3D;&quot;&quot; [formGroup]&#x3D;&quot;cantidadForm&quot;&gt;
+                      &lt;input type&#x3D;&quot;number&quot; id&#x3D;&quot;cantidad&quot; class&#x3D;&quot;form-control&quot; formControlName&#x3D;&quot;cantidad&quot;&gt;
+                    &lt;/form&gt;
+                  &lt;/div&gt;
+                  &lt;div class&#x3D;&quot;d-flex justify-content-end&quot;&gt;
+                    @if(producto.stock !&#x3D;&#x3D; 0){
+                      &lt;button class&#x3D;&quot;buy-button btn-solid&quot; (click)&#x3D;&quot;addToCart(producto.id)&quot;&gt;&lt;i class&#x3D;&quot;bi bi-cart4&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+                    }
+                  &lt;/div&gt;
                 &lt;/div&gt;
               &lt;/div&gt;
             &lt;/div&gt;
           &lt;/div&gt;
+        }
+      }@else{
+        &lt;div class&#x3D;&quot;spinner-border&quot; style&#x3D;&quot;width: 3rem; height: 3rem;&quot; role&#x3D;&quot;status&quot;&gt;
+          &lt;span class&#x3D;&quot;visually-hidden&quot;&gt;Loading…&lt;/span&gt;
         &lt;/div&gt;
-      } @empty {
-        &lt;h5&gt;No existen productos en oferta&lt;/h5&gt;
       }
 
     &lt;/div&gt;
@@ -849,17 +1411,17 @@ export class Tienda {
 }
 
 #title-container{
-  margin-top: 3rem !important;
-  margin-bottom: 6rem !important;
-  padding: 0 2rem;
+  margin-top: 3rem;
+  padding: 0 0.5rem;
+
 }
 
 #carousel-container{
   display: grid;
   justify-items: center;
   align-items: center;
-  padding: 1rem;
-  margin: 3.5rem 0;
+  padding: 0 0.5rem;
+  margin: 3rem 0;
 }
 
 .card{
@@ -877,6 +1439,7 @@ export class Tienda {
   &amp;:hover{
     -webkit-animation: shadow-drop-2-center 0.4s cubic-bezier(0.250, 0.460, 0.450, 0.940) both;
     animation: shadow-drop-2-center 0.4s cubic-bezier(0.250, 0.460, 0.450, 0.940) both;
+
     .card-body{
       opacity: 1;
     }
@@ -886,21 +1449,28 @@ export class Tienda {
     border-radius: 24px;
   }
   .card-body{
+    opacity: 0;
+    transition: opacity 0.5s;
     border-top: none;
     position: absolute;
     bottom: 0;
     left: 0;
     width: 100%;
     height: 100%;
-    background: linear-gradient(to top, rgba(0, 0, 0, 0.5));
-    backdrop-filter: blur(5px);
-    border-radius: 24px;
-    opacity: 0;
     display: grid;
     grid-template-rows: auto auto auto;
     justify-content: center;
     align-items: center;
-    transition: opacity 0.3s;
+    border-radius: 24px;
+
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(4px) url(#lg-filter) blur(2px) saturate(1.5) brightness(1.1);
+    -webkit-backdrop-filter: blur(8px) saturate(1.8) brightness(1.15) contrast(1.05);
+    box-shadow:
+      inset 0 0 0 1px rgba(255, 255, 255, 0.15),
+      inset 1px 1px 0 rgba(255, 255, 255, 0.5),
+      inset 0 0 12px rgba(255, 255, 255, 0.2),
+      0 8px 32px rgba(0, 0, 0, 0.2);
 
     .container-stock{
       display: flex;
@@ -930,21 +1500,6 @@ export class Tienda {
       align-items: end;
       border: none;
     }
-  }
-}
-
-@keyframes shadow-drop-2-center {
-  0% {
-    -webkit-transform: translateZ(0);
-    transform: translateZ(0);
-    -webkit-box-shadow: 0 0 0 0 rgba(45, 254, 233);
-    box-shadow: 0 0 0 0 rgba(45, 254, 233);
-  }
-  100% {
-    -webkit-transform: translateZ(60px);
-    transform: translateZ(60px);
-    -webkit-box-shadow: 0 0 30px 0 rgba(45, 254, 233, 0.75);
-    box-shadow: 0 0 30px 0 rgba(45, 254, 233, 0.75);
   }
 }
 
@@ -1051,8 +1606,8 @@ input{
 <script src="../js/libs/htmlparser.js"></script>
 <script src="../js/libs/deep-iterator.js"></script>
 <script>
-        var COMPONENT_TEMPLATE = '<div><router-outlet>  <div class="container-fluid" id="main-container">    <div class="container-fluid d-flex justify-content-start align-items-center ">      <nav aria-label="breadcrumb">        <ol class="breadcrumb">          <li class="breadcrumb-item">            <a class="breadcrumb-link" routerLink="/tienda">Tienda</a>          </li>        </ol>      </nav>    </div>    <div class="container-fluid d-none lg:d-flex justify-content-end align-items-center mt-5 mb-5">      <div class="btn-group btn-group-divider" role="group" aria-label="Solid example">        <button type="button" class="btn-solid" routerLink="/juegos-mesa">Juegos de Mesa</button>        <button type="button" class="btn-solid" routerLink="/juegos-cartas">Juegos de Cartas</button>        <button type="button" class="btn-solid" routerLink="/juegos-rol">Juegos de Rol</button>        <button type="button" class="btn-solid" routerLink="/accesorios">Accesorios</button>      </div>    </div>    <div class="container-fluid d-flex flex-column justify-content-center align-items-center md:align-items-start" id="title-container">      <h1 class="text-center md:text-start">Ludus Arcanus Store</h1>      <h5 class="text-center md:text-start">Bienvenido a nuestra tienda en línea, donde encontrarás una amplia variedad de juegos y accesorios para todos los gustos.</h5>    </div>    <div class="container-fluid d-flex justify-content-center align-items-center" id="carousel-container">      <div id="carouselExample" class="carousel carousel-overlay slide carousel-fade" data-bs-autoplay="true">        <div class="carousel-inner rounded-5">          <div class="carousel-item active">            <img src="img/banners/banner1.webp" class="d-block w-100" alt="banner1">          </div>          <div class="carousel-item">            <img src="img/banners/banner2.webp" class="d-block w-100" alt="banner2">          </div>          <div class="carousel-item">            <img src="img/banners/banner3.webp" class="d-block w-100" alt="banner3">          </div>        </div>        <div class="carousel-overlay-controls">          <div class="carousel-indicators">            <button type="button" data-bs-target="#carouselExample" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>            <button type="button" data-bs-target="#carouselExample" data-bs-slide-to="1" aria-label="Slide 2"></button>            <button type="button" data-bs-target="#carouselExample" data-bs-slide-to="2" aria-label="Slide 3"></button>          </div>        </div>      </div>    </div>    <div class="container-fluid row g-5 lg:g-8 d-flex justify-content-center" id="products-container">      @for (producto of sale_products; track producto.guid){        <div class="col d-flex justify-content-center">          <div class="card">            <img src="img/{{producto.category}}/{{producto.image}}" alt="{{producto.name}}" class="card-img-top">            <div class="card-body">              <div class="d-flex justify-ccontent-between w-100">                <div>                  @if(producto.stock === 0){                    <p class="card-text text-end"><small>Agotado</small></p>                  } @else {                    <p class="card-text text-end"><small>&nbsp;</small></p>                  }                </div>                <div>                  @if(producto.discount > 0){                    <p class="card-text text-end"><small>{{ producto.discount }}% de descuento</small></p>                  } @else {                    <p class="card-text text-end"><small>&nbsp;</small></p>                  }                </div>              </div>              <div>                <h5 class="">{{producto.name}}</h5>                <p class="card-text" id="description">{{ producto.description }}</p>                <p class="card-title text-end"><a href="/producto/{{ producto.guid }}">Ver más</a></p>              </div>              <div>                <h5 class="card-title price">{{currency_format.format(producto.price - producto.price * producto.discount/100)}}</h5>              </div>              <div class="footer">                <div>                  <form action="" [formGroup]="cantidadForm">                    <input type="number" id="cantidad" class="form-control" formControlName="cantidad">                  </form>                </div>                <div class="d-flex justify-content-end">                  @if(producto.stock !== 0){                    <button class="buy-button btn-solid" (click)="addToCart(producto.guid)"><i class="bi bi-cart4"></i></button>                  }                </div>              </div>            </div>          </div>        </div>      } @empty {        <h5>No existen productos en oferta</h5>      }    </div>  </div></router-outlet></div>'
-    var COMPONENTS = [{'name': 'Accesorios', 'selector': 'app-accesorios'},{'name': 'AdminDashboard', 'selector': 'app-admin-dashboard'},{'name': 'App', 'selector': 'app-root'},{'name': 'Cart', 'selector': 'app-cart'},{'name': 'Envios', 'selector': 'app-envios'},{'name': 'Footer', 'selector': 'app-footer'},{'name': 'Home', 'selector': 'app-home'},{'name': 'JuegosCartas', 'selector': 'app-juegos-cartas'},{'name': 'JuegosMesa', 'selector': 'app-juegos-mesa'},{'name': 'JuegosRol', 'selector': 'app-juegos-rol'},{'name': 'Navbar', 'selector': 'app-navbar'},{'name': 'NotFound', 'selector': 'app-not-found'},{'name': 'PasswordRecovery', 'selector': 'app-password-recovery'},{'name': 'PasswordReset', 'selector': 'app-password-reset'},{'name': 'Privacidad', 'selector': 'app-privacidad'},{'name': 'Producto', 'selector': 'app-producto'},{'name': 'SignIn', 'selector': 'app-sign-in'},{'name': 'SignUp', 'selector': 'app-sign-up'},{'name': 'Terminos', 'selector': 'app-terminos'},{'name': 'Tienda', 'selector': 'app-tienda'},{'name': 'UserProfile', 'selector': 'app-user-profile'}];
+        var COMPONENT_TEMPLATE = '<div><router-outlet>  <div class="container-fluid" id="main-container">    <div class="container-fluid d-flex justify-content-start align-items-center pt-9">      <nav aria-label="breadcrumb">        <ol class="breadcrumb">          <li class="breadcrumb-item">            <a class="breadcrumb-link" routerLink="/tienda">Tienda</a>          </li>        </ol>      </nav>    </div>    <div class="container-fluid d-none lg:d-flex lg:justify-content-end lg:align-items-center mt-5 mb-5">      <div class="btn-group btn-group-divider" role="group" aria-label="Ludus-banners">        <button type="button" class="btn-solid" routerLink="/juegos-mesa">Juegos de Mesa</button>        <button type="button" class="btn-solid" routerLink="/juegos-cartas">Juegos de Cartas</button>        <button type="button" class="btn-solid" routerLink="/juegos-rol">Juegos de Rol</button>        <button type="button" class="btn-solid" routerLink="/accesorios">Accesorios</button>      </div>    </div>    <div class="container-fluid d-flex flex-column justify-content-center align-items-center md:align-items-start" id="title-container">      <h1 class="text-center md:text-start">Ludus Arcanus Store</h1>      <h5 class="text-center md:text-start">Bienvenido a nuestra tienda en línea, donde encontrarás una amplia variedad de juegos y accesorios para todos los gustos.</h5>    </div>    <div class="container-fluid d-flex justify-content-center align-items-center" id="carousel-container">      <div id="carouselExample" class="carousel carousel-overlay slide carousel-fade" data-bs-autoplay="true">        <div class="carousel-inner rounded-5">          <div class="carousel-item active">            <img src="img/banners/banner1.webp" class="d-block w-100" alt="banner1">          </div>          <div class="carousel-item">            <img src="img/banners/banner2.webp" class="d-block w-100" alt="banner2">          </div>          <div class="carousel-item">            <img src="img/banners/banner3.webp" class="d-block w-100" alt="banner3">          </div>        </div>        <div class="carousel-overlay-controls">          <div class="carousel-indicators">            <button type="button" data-bs-target="#carouselExample" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>            <button type="button" data-bs-target="#carouselExample" data-bs-slide-to="1" aria-label="Slide 2"></button>            <button type="button" data-bs-target="#carouselExample" data-bs-slide-to="2" aria-label="Slide 3"></button>          </div>        </div>      </div>    </div>    <div class="container-fluid row g-6 lg:g-8 d-flex justify-content-center" id="products-container">      @if(!loading()){        @for (producto of productos(); track producto.id){          <div class="col d-flex justify-content-center">            <div class="card">              <img src="img/{{producto.category}}/{{producto.image}}" alt="{{producto.name}}" class="card-img-top">              <div class="card-body">                <div class="d-flex justify-ccontent-between w-100">                  <div>                    @if(producto.stock === 0){                      <p class="card-text text-end"><small>Agotado</small></p>                    }                  </div>                  <div>                    @if(producto.discount > 0){                      <p class="card-text text-end"><small>{{ producto.discount }}% de descuento</small></p>                    } @else {                      <p class="card-text text-end"><small>&nbsp;</small></p>                    }                  </div>                </div>                <div>                  <h5 class="">{{producto.name}}</h5>                  <p class="card-text" id="description">{{ producto.description }}</p>                  <p class="card-title text-end"><a href="/producto/{{ producto.id }}">Ver más</a></p>                </div>                <div>                  <h5 class="card-title price">{{currency_format.format(producto.price - producto.price * producto.discount/100)}}</h5>                </div>                <div class="footer">                  <div>                    <form action="" [formGroup]="cantidadForm">                      <input type="number" id="cantidad" class="form-control" formControlName="cantidad">                    </form>                  </div>                  <div class="d-flex justify-content-end">                    @if(producto.stock !== 0){                      <button class="buy-button btn-solid" (click)="addToCart(producto.id)"><i class="bi bi-cart4"></i></button>                    }                  </div>                </div>              </div>            </div>          </div>        }      }@else{        <div class="spinner-border" style="width: 3rem; height: 3rem;" role="status">          <span class="visually-hidden">Loading…</span>        </div>      }    </div>  </div></router-outlet></div>'
+    var COMPONENTS = [{'name': 'Accesorios', 'selector': 'app-accesorios'},{'name': 'AdminDashboard', 'selector': 'app-admin-dashboard'},{'name': 'App', 'selector': 'app-root'},{'name': 'Cart', 'selector': 'app-cart'},{'name': 'Envios', 'selector': 'app-envios'},{'name': 'Footer', 'selector': 'app-footer'},{'name': 'Home', 'selector': 'app-home'},{'name': 'JuegosCartas', 'selector': 'app-juegos-cartas'},{'name': 'JuegosMesa', 'selector': 'app-juegos-mesa'},{'name': 'JuegosRol', 'selector': 'app-juegos-rol'},{'name': 'Navbar', 'selector': 'app-navbar'},{'name': 'NotFound', 'selector': 'app-not-found'},{'name': 'Pagos', 'selector': 'app-pagos'},{'name': 'PasswordRecovery', 'selector': 'app-password-recovery'},{'name': 'PasswordReset', 'selector': 'app-password-reset'},{'name': 'Privacidad', 'selector': 'app-privacidad'},{'name': 'Producto', 'selector': 'app-producto'},{'name': 'SignIn', 'selector': 'app-sign-in'},{'name': 'SignUp', 'selector': 'app-sign-up'},{'name': 'TemplatePlaygroundComponent', 'selector': 'template-playground-root'},{'name': 'Terminos', 'selector': 'app-terminos'},{'name': 'Tienda', 'selector': 'app-tienda'},{'name': 'UserProfile', 'selector': 'app-user-profile'}];
     var DIRECTIVES = [];
     var ACTUAL_COMPONENT = {'name': 'Tienda'};
 </script>

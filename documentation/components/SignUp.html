@@ -153,6 +153,12 @@
     <div class="tab-pane fade active in" id="info">
 
 
+    <p class="comment">
+        <h3>Implements</h3>
+    </p>
+    <p class="comment">
+                    <code><a href="https://angular.dev/api/core/OnInit" target="_blank" >OnInit</a></code>
+    </p>
 
 
 <section data-compodoc="block-metadata">
@@ -173,6 +179,12 @@
 
 
 
+            <tr>
+                <td class="col-md-3">providers</td>
+                <td class="col-md-9">
+                                <code><a href="../injectables/UsersService.html" target="_self" >UsersService</a></code>
+                </td>
+            </tr>
 
 
             <tr>
@@ -246,6 +258,12 @@
                                 <li>
                                             <code><a href="https://angular.dev/api/common/NgClass" target="_blank" >NgClass</a></code>
                                 </li>
+                                <li>
+                                            <code><a href="../injectables/UsersService.html" target="_self" >UsersService</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="https://angular.dev/api/core/OnInit" target="_blank" >OnInit</a></code>
+                                </li>
                         </ul>
                 </div>
             </div>
@@ -286,6 +304,10 @@
                             </li>
                             <li>
                                 <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#ngOnInit" >ngOnInit</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#onSubmit" >onSubmit</a>
                             </li>
                         </ul>
@@ -306,12 +328,12 @@
             <tbody>
                 <tr>
                     <td class="col-md-4">
-<code>constructor(router_outlet: <a href="https://angular.dev/api/router/RouterOutlet" target="_blank">RouterOutlet</a>, router: <a href="https://angular.dev/api/router/Router" target="_blank">Router</a>, formBuilder: <a href="https://angular.dev/api/forms/FormBuilder" target="_blank">FormBuilder</a>)</code>
+<code>constructor(formBuilder: <a href="https://angular.dev/api/forms/FormBuilder" target="_blank">FormBuilder</a>, usersService: <a href="../injectables/UsersService.html" target="_self">UsersService</a>, router: <a href="https://angular.dev/api/router/Router" target="_blank">Router</a>)</code>
                     </td>
                 </tr>
                         <tr>
                             <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="29" class="link-to-prism">src/app/components/sign-up/sign-up.ts:29</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="32" class="link-to-prism">src/app/components/sign-up/sign-up.ts:32</a></div>
                             </td>
                         </tr>
 
@@ -329,10 +351,22 @@
                                         </thead>
                                         <tbody>
                                                 <tr>
-                                                        <td>router_outlet</td>
+                                                        <td>formBuilder</td>
                                                   
                                                         <td>
-                                                                        <code><a href="https://angular.dev/api/router/RouterOutlet" target="_blank" >RouterOutlet</a></code>
+                                                                        <code><a href="https://angular.dev/api/forms/FormBuilder" target="_blank" >FormBuilder</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>usersService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/UsersService.html" target="_self" >UsersService</a></code>
                                                         </td>
                                                   
                                                     <td>
@@ -345,18 +379,6 @@
                                                   
                                                         <td>
                                                                         <code><a href="https://angular.dev/api/router/Router" target="_blank" >Router</a></code>
-                                                        </td>
-                                                  
-                                                    <td>
-                                                            No
-                                                    </td>
-                                                    
-                                                </tr>
-                                                <tr>
-                                                        <td>formBuilder</td>
-                                                  
-                                                        <td>
-                                                                        <code><a href="https://angular.dev/api/forms/FormBuilder" target="_blank" >FormBuilder</a></code>
                                                         </td>
                                                   
                                                     <td>
@@ -402,8 +424,45 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="139"
-                                    class="link-to-prism">src/app/components/sign-up/sign-up.ts:139</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="276"
+                                    class="link-to-prism">src/app/components/sign-up/sign-up.ts:276</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ngOnInit"></a>
+                    <span class="name">
+                        <span ><b>ngOnInit</b></span>
+                        <a href="#ngOnInit"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>ngOnInit()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="94"
+                                    class="link-to-prism">src/app/components/sign-up/sign-up.ts:94</a></div>
                         </td>
                     </tr>
 
@@ -439,8 +498,8 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="94"
-                                    class="link-to-prism">src/app/components/sign-up/sign-up.ts:94</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="130"
+                                    class="link-to-prism">src/app/components/sign-up/sign-up.ts:130</a></div>
                         </td>
                     </tr>
 
@@ -482,7 +541,7 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="29" class="link-to-prism">src/app/components/sign-up/sign-up.ts:29</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="32" class="link-to-prism">src/app/components/sign-up/sign-up.ts:32</a></div>
                         </td>
                     </tr>
 
@@ -495,7 +554,7 @@
 
 
     <div class="tab-pane fade  tab-source-code" id="source">
-        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component } from &#x27;@angular/core&#x27;;
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import {Component, OnInit} from &#x27;@angular/core&#x27;;
 import {Router, RouterOutlet} from &#x27;@angular/router&#x27;;
 import {FormBuilder, FormGroup, ReactiveFormsModule, Validators} from &#x27;@angular/forms&#x27;;
 import { Style, Avatar } from &#x27;@dicebear/core&#x27;;
@@ -509,7 +568,9 @@ import {
   passwordNotMatch, validName,
   validUsername
 } from &#x27;../../utils/validators&#x27;;
-import {getItem, saveItem} from &#x27;../../utils/storage&#x27;;
+import {UsersService} from &#x27;../../services/users/users-service&#x27;;
+import {Usuarios} from &#x27;../../models/Usuarios&#x27;;
+import Swal from &#x27;sweetalert2&#x27;;
 
 @Component({
   imports: [
@@ -517,15 +578,16 @@ import {getItem, saveItem} from &#x27;../../utils/storage&#x27;;
     ReactiveFormsModule,
     NgClass
   ],
+  providers: [UsersService],
   selector: &#x27;app-sign-up&#x27;,
   styleUrl: &#x27;./sign-up.css&#x27;,
   templateUrl: &#x27;./sign-up.html&#x27;,
 })
-export class SignUp {
+export class SignUp implements OnInit {
 
   signUpForm!: FormGroup;
 
-  constructor(private router_outlet: RouterOutlet, private router: Router, private formBuilder: FormBuilder) {
+  constructor(private formBuilder: FormBuilder, private usersService: UsersService, private router: Router) {
     this.signUpForm &#x3D; this.formBuilder.group({
       firstName: [&#x27;&#x27;, {
         validators: [
@@ -585,12 +647,43 @@ export class SignUp {
     })
   }
 
+  ngOnInit() {
+    this.usersService.getLoggedUser().subscribe({
+      next: success &#x3D;&gt; {
+        if (success[0]) {
+          Swal.fire({
+            icon: &#x27;error&#x27;,
+            text: &#x27;Ya has iniciado sesión, serás redirigido al Home.&#x27;,
+            showConfirmButton: false,
+            position: &quot;top-end&quot;,
+            timer: 4000,
+            background: &#x27;#f2f1ee&#x27;,
+            color: &#x27;#4b4b4c&#x27;,
+            timerProgressBar: true,
+            showClass: { popup: &#x60;
+                        animate__animated
+                        animate__fadeInUp
+                        animate__faster
+                      &#x60; },
+            hideClass: { popup: &#x60;
+                        animate__animated
+                        animate__fadeOutDown
+                        animate__faster
+                      &#x60; }
+          }).then(() &#x3D;&gt; {
+            this.router.navigate([&#x27;/home&#x27;]).then(() &#x3D;&gt; {
+              window.location.reload();
+            });
+          })
+        }
+      }
+    })
+  }
+
   /*
   * @description función que permite registrar al usuario en la página, si la información es válida, lo enviará a iniciar sesión.
   */
   onSubmit() {
-
-    let usuarios &#x3D; getItem(&#x27;usuarios&#x27;)
 
     let style &#x3D; new Style(definition);
     let avatar &#x3D; new Avatar(style, {
@@ -601,32 +694,135 @@ export class SignUp {
     });
     let user_avatar &#x3D; avatar.toDataUri()
 
-    let guid &#x3D; crypto.randomUUID()
+    let id &#x3D; crypto.randomUUID()
 
     if (this.signUpForm.valid) {
 
-      const newUser &#x3D; {
-        guid: guid,
-        first_name: this.signUpForm.value.firstName,
-        last_name: this.signUpForm.value.lastName,
-        birthday: this.signUpForm.value.birthday,
-        email: this.signUpForm.value.email,
-        address: this.signUpForm.value.address,
-        username: this.signUpForm.value.username,
-        password: this.signUpForm.value.password,
-        avatar_img: user_avatar,
-        role: &#x27;cliente&#x27;,
-        fecha_registro: new Date()
-      }
+      this.usersService.getUsers().subscribe({
+        next: result &#x3D;&gt; {
+          let emailExist &#x3D; result.find((r: any) &#x3D;&gt; r.email &#x3D;&#x3D;&#x3D; this.signUpForm.value.email);
+          let usernameExist &#x3D; result.find((r: any) &#x3D;&gt; r.username &#x3D;&#x3D;&#x3D; this.signUpForm.value.username);
 
-      usuarios.push(newUser)
+          if(!emailExist &amp;&amp; !usernameExist){
+            const newUser: Usuarios &#x3D; {
+              id: id,
+              first_name: this.signUpForm.value.firstName,
+              last_name: this.signUpForm.value.lastName,
+              birthday: this.signUpForm.value.birthday,
+              address: this.signUpForm.value.address,
+              username: this.signUpForm.value.username,
+              email: this.signUpForm.value.email,
+              password: this.signUpForm.value.password,
+              image: user_avatar,
+              role: &#x27;cliente&#x27;,
+              is_logged: false,
+              created_at: new Date(),
+              updated_at: new Date(),
+              logged_at: new Date()
+            }
 
-      saveItem(&#x27;usuarios&#x27;, usuarios)
-
-      this.signUpForm.reset()
-
-      this.router.navigate([&#x27;/sign-in&#x27;])
-
+            this.usersService.createUser(newUser).subscribe({
+              next: () &#x3D;&gt; {
+                Swal.fire({
+                  title: &quot;Usuario registrado correctamente&quot;,
+                  text: &#x60;Bienvenido ${newUser.first_name} ${newUser.last_name}&#x60;,
+                  icon: &quot;success&quot;,
+                  confirmButtonText: &#x27;Iniciar Sesión&#x27;,
+                  background: &#x27;#252527&#x27;,
+                  color: &#x27;#f2f1ee&#x27;,
+                  confirmButtonColor: &quot;#ff8a1c&quot;,
+                  allowEscapeKey: false,
+                  allowOutsideClick: false,
+                  showClass: { popup: &#x60;
+                          animate__animated
+                          animate__fadeInUp
+                          animate__faster
+                        &#x60; },
+                  hideClass: { popup: &#x60;
+                          animate__animated
+                          animate__fadeOutDown
+                          animate__faster
+                        &#x60; },
+                }).then((result) &#x3D;&gt; {
+                  if (result.isConfirmed) {
+                    this.router.navigate([&#x27;/sign-in&#x27;]).then(() &#x3D;&gt; {
+                      window.location.reload();
+                    });
+                  }
+                })
+              },
+              error: (error) &#x3D;&gt; {
+                console.log(error);
+                Swal.fire({
+                  toast: true,
+                  text: &quot;Error en el registro de usuario, por favor inténtalo más tarde.&quot;,
+                  icon: &quot;error&quot;,
+                  showConfirmButton: false,
+                  position: &quot;top-end&quot;,
+                  timer: 4000,
+                  background: &#x27;#f2f1ee&#x27;,
+                  color: &#x27;#4b4b4c&#x27;,
+                  timerProgressBar: true,
+                  showClass: { popup: &#x60;
+                        animate__animated
+                        animate__fadeInUp
+                        animate__faster
+                      &#x60; },
+                  hideClass: { popup: &#x60;
+                        animate__animated
+                        animate__fadeOutDown
+                        animate__faster
+                      &#x60; }
+                })
+              }
+            })
+          }else if (emailExist) {
+            Swal.fire({
+              toast: true,
+              text: &quot;El email ingresado ya existe.&quot;,
+              icon: &quot;error&quot;,
+              showConfirmButton: false,
+              position: &quot;top-end&quot;,
+              timer: 4000,
+              background: &#x27;#f2f1ee&#x27;,
+              color: &#x27;#4b4b4c&#x27;,
+              timerProgressBar: true,
+              showClass: { popup: &#x60;
+                        animate__animated
+                        animate__fadeInUp
+                        animate__faster
+                      &#x60; },
+              hideClass: { popup: &#x60;
+                        animate__animated
+                        animate__fadeOutDown
+                        animate__faster
+                      &#x60; }
+            })
+          } else if (usernameExist) {
+            Swal.fire({
+              toast: true,
+              text: &quot;El nombre de usuario ingresado ya existe.&quot;,
+              icon: &quot;error&quot;,
+              showConfirmButton: false,
+              position: &quot;top-end&quot;,
+              timer: 4000,
+              background: &#x27;#f2f1ee&#x27;,
+              color: &#x27;#4b4b4c&#x27;,
+              timerProgressBar: true,
+              showClass: { popup: &#x60;
+                        animate__animated
+                        animate__fadeInUp
+                        animate__faster
+                      &#x60; },
+              hideClass: { popup: &#x60;
+                        animate__animated
+                        animate__fadeOutDown
+                        animate__faster
+                      &#x60; }
+            })
+          }
+        }
+      })
     }
   }
 
@@ -688,7 +884,7 @@ export class SignUp {
 
         &lt;div class&#x3D;&quot;md:col-4&quot;&gt;
           &lt;label for&#x3D;&quot;birthday&quot; class&#x3D;&quot;form-label&quot;&gt;Fecha de Nacimiento&lt;/label&gt;
-          &lt;input type&#x3D;&quot;text&quot; placeholder&#x3D;&quot;Ingresa tu fecha de nacimiento&quot; class&#x3D;&quot;form-control&quot; id&#x3D;&quot;birthday&quot; data-bs-toggle&#x3D;&quot;datepicker&quot; autocomplete&#x3D;&quot;off&quot; formControlName&#x3D;&quot;birthday&quot; [ngClass]&#x3D;&quot;{&#x27;is-valid border border-success&#x27;: signUpForm.get(&#x27;birthday&#x27;)?.valid &amp;&amp; signUpForm.get(&#x27;birthday&#x27;)?.touched, &#x27;is-invalid border border-danger&#x27;: signUpForm.get(&#x27;birthday&#x27;)?.invalid &amp;&amp; signUpForm.get(&#x27;birthday&#x27;)?.touched}&quot;&gt;
+          &lt;input type&#x3D;&quot;date&quot; placeholder&#x3D;&quot;Ingresa tu fecha de nacimiento&quot; class&#x3D;&quot;form-control&quot; id&#x3D;&quot;birthday&quot; formControlName&#x3D;&quot;birthday&quot; [ngClass]&#x3D;&quot;{&#x27;is-valid border border-success&#x27;: signUpForm.get(&#x27;birthday&#x27;)?.valid &amp;&amp; signUpForm.get(&#x27;birthday&#x27;)?.touched, &#x27;is-invalid border border-danger&#x27;: signUpForm.get(&#x27;birthday&#x27;)?.invalid &amp;&amp; signUpForm.get(&#x27;birthday&#x27;)?.touched}&quot;&gt;
           @if (signUpForm.get(&#x27;birthday&#x27;)?.hasError(&#x27;required&#x27;) &amp;&amp; signUpForm.get(&#x27;birthday&#x27;)?.touched) {
             &lt;div class&#x3D;&quot;invalid-feedback&quot;&gt;&lt;i class&#x3D;&quot;bi bi-exclamation-circle-fill&quot;&gt;&lt;/i&gt; Este campo es obligatorio.&lt;/div&gt;
           } @else if (signUpForm.get(&#x27;birthday&#x27;)?.hasError(&#x27;minAge&#x27;) &amp;&amp; signUpForm.get(&#x27;birthday&#x27;)?.touched){
@@ -819,8 +1015,8 @@ export class SignUp {
 <script src="../js/libs/htmlparser.js"></script>
 <script src="../js/libs/deep-iterator.js"></script>
 <script>
-        var COMPONENT_TEMPLATE = '<div><router-outlet>  <div class="container-fluid md:container my-9" id="sign-up-container">    <div class="container-fluid p-5 md:p-8" id="first-container">      <div class="container-fluid d-flex justify-content-start align-items-center">        <h1 class="text-center md:text-start">Registro de Usuario</h1>      </div>      <div class="container-fluid d-flex justify-content-center md:justify-content-end align-items-center">        <p>¿Ya tienes cuenta? <a href="/sign-in">Inicia Sesión</a></p>      </div>      <form class="row g-5" action="" id="sign-up-form" [formGroup]="signUpForm" (ngSubmit)="onSubmit()" data-bs-validate novalidate>        <div class="md:col-6">          <label for="firstName" class="form-label">Nombre</label>          <input type="text" placeholder="Ingresa tu nombre" id="firstName" name="firstName" class="form-control" formControlName="firstName" [ngClass]="{\'is-valid border border-success\': signUpForm.get(\'firstName\')?.valid && signUpForm.get(\'firstName\')?.touched, \'is-invalid border border-danger\': signUpForm.get(\'firstName\')?.invalid && signUpForm.get(\'firstName\')?.touched}" />          @if (signUpForm.get(\'firstName\')?.hasError(\'required\') && signUpForm.get(\'firstName\')?.touched) {            <div class="invalid-feedback"><i class="bi bi-exclamation-circle-fill"></i> Este campo es obligatorio.</div>          } @else if (signUpForm.get(\'firstName\')?.hasError(\'validName\') && signUpForm.get(\'firstName\')?.touched) {            <div class="invalid-feedback"><i class="bi bi-exclamation-circle-fill"></i> El nombre sólo permite letras.</div>          }@else if (signUpForm.get(\'firstName\')?.hasError(\'noTrailingSpaces\') && signUpForm.get(\'firstName\')?.touched) {            <div class="invalid-feedback"><i class="bi bi-exclamation-circle-fill"></i> Ingresa un nombre válido.</div>          } @else {            <div class="valid-feedback"><i class="bi bi-check-circle-fill"></i> Se ve bien.</div>          }        </div>        <div class="md:col-6">          <label for="lastname" class="form-label">Apellido</label>          <input type="text" placeholder="Ingresa tu apellido" id="lastName" name="lastName" class="form-control" formControlName="lastName" [ngClass]="{\'is-valid border border-success\': signUpForm.get(\'lastName\')?.valid && signUpForm.get(\'lastName\')?.touched, \'is-invalid border border-danger\': signUpForm.get(\'lastName\')?.invalid && signUpForm.get(\'lastName\')?.touched}" />          @if (signUpForm.get(\'lastName\')?.hasError(\'required\') && signUpForm.get(\'lastName\')?.touched) {            <div class="invalid-feedback"><i class="bi bi-exclamation-circle-fill"></i> Este campo es obligatorio.</div>          } @else if (signUpForm.get(\'lastName\')?.hasError(\'validName\') && signUpForm.get(\'lastName\')?.touched) {            <div class="invalid-feedback"><i class="bi bi-exclamation-circle-fill"></i> El apellido sólo permite letras.</div>          } @else if (signUpForm.get(\'lastName\')?.hasError(\'noTrailingSpaces\') && signUpForm.get(\'lastName\')?.touched) {            <div class="invalid-feedback"><i class="bi bi-exclamation-circle-fill"></i> Ingresa un apellido válido.</div>          } @else {            <div class="valid-feedback"><i class="bi bi-check-circle-fill"></i> Se ve bien.</div>          }        </div>        <div class="md:col-8">          <label for="address" class="form-label">Dirección de Despacho (opcional)</label>          <input type="text" placeholder="Ingresa una dirección de despacho" id="address" name="address" class="form-control" formControlName="address" />        </div>        <div class="md:col-4">          <label for="birthday" class="form-label">Fecha de Nacimiento</label>          <input type="text" placeholder="Ingresa tu fecha de nacimiento" class="form-control" id="birthday" data-bs-toggle="datepicker" autocomplete="off" formControlName="birthday" [ngClass]="{\'is-valid border border-success\': signUpForm.get(\'birthday\')?.valid && signUpForm.get(\'birthday\')?.touched, \'is-invalid border border-danger\': signUpForm.get(\'birthday\')?.invalid && signUpForm.get(\'birthday\')?.touched}">          @if (signUpForm.get(\'birthday\')?.hasError(\'required\') && signUpForm.get(\'birthday\')?.touched) {            <div class="invalid-feedback"><i class="bi bi-exclamation-circle-fill"></i> Este campo es obligatorio.</div>          } @else if (signUpForm.get(\'birthday\')?.hasError(\'minAge\') && signUpForm.get(\'birthday\')?.touched){            <div class="invalid-feedback"><i class="bi bi-exclamation-circle-fill"></i> Debes ser mayor de 13 años para suscribirte.</div>          } @else if (signUpForm.get(\'birthday\')?.hasError(\'futureDate\') && signUpForm.get(\'birthday\')?.touched) {            <div class="invalid-feedback"><i class="bi bi-exclamation-circle-fill"></i> No puedes ingresar una fecha del futuro</div>          } @else {            <div class="valid-feedback"><i class="bi bi-check-circle-fill"></i> Se ve bien.</div>          }        </div>        <div class="md:col-6">          <label for="email" class="form-label">Correo Electrónico</label>          <input type="email" placeholder="email@example.com" id="email" name="email" class="form-control" formControlName="email" [ngClass]="{\'is-valid border border-success\': signUpForm.get(\'email\')?.valid && signUpForm.get(\'email\')?.touched, \'is-invalid border border-danger\': signUpForm.get(\'email\')?.invalid && signUpForm.get(\'email\')?.touched}" />          @if (signUpForm.get(\'email\')?.hasError(\'required\') && signUpForm.get(\'email\')?.touched) {            <div class="invalid-feedback"><i class="bi bi-exclamation-circle-fill"></i> Este campo es obligatorio.</div>          } @else if (signUpForm.get(\'email\')?.hasError(\'email\') && signUpForm.get(\'email\')?.touched){            <div class="invalid-feedback"><i class="bi bi-exclamation-circle-fill"></i> Ingresa un correo válido</div>          } @else {            <div class="valid-feedback"><i class="bi bi-check-circle-fill"></i> Se ve bien.</div>          }        </div>        <div class="md:col-6">          <label for="username" class="form-label">Nombre de Usuario</label>          <input type="text" placeholder="Ingresa un nombre de usuario" id="username" name="username" class="form-control" formControlName="username" [ngClass]="{\'is-valid border border-success\': signUpForm.get(\'username\')?.valid && signUpForm.get(\'username\')?.touched, \'is-invalid border border-danger\': signUpForm.get(\'username\')?.invalid && signUpForm.get(\'username\')?.touched}" />          @if (signUpForm.get(\'username\')?.hasError(\'required\') && signUpForm.get(\'username\')?.touched) {            <div class="invalid-feedback"><i class="bi bi-exclamation-circle-fill"></i> Este campo es obligatorio.</div>          } @else if (signUpForm.get(\'username\')?.hasError(\'validUsername\') && signUpForm.get(\'username\')?.touched) {            <div class="invalid-feedback"><i class="bi bi-exclamation-circle-fill"></i> El nombre de usuario sólo permite letras, números y guiones bajos.</div>          } @else {            <div class="valid-feedback"><i class="bi bi-check-circle-fill"></i> Se ve bien.</div>          }        </div>        <div class="md:col-6">          <label for="password" class="form-label">Contraseña</label>          <input type="password" placeholder="Ingresa una contraseña" id="password" name="password" class="form-control" formControlName="password" [ngClass]="{\'is-valid border border-success\': signUpForm.get(\'password\')?.valid && signUpForm.get(\'password\')?.touched, \'is-invalid border border-danger\': signUpForm.get(\'password\')?.invalid && signUpForm.get(\'password\')?.touched}" />          @if (signUpForm.get(\'password\')?.hasError(\'required\') && signUpForm.get(\'password\')?.touched) {            <div class="invalid-feedback"><i class="bi bi-exclamation-circle-fill"></i> Este campo es obligatorio.</div>          } @else if (signUpForm.get(\'password\')?.hasError(\'hasNoUpperCase\') && signUpForm.get(\'password\')?.touched) {            <div class="invalid-feedback"><i class="bi bi-exclamation-circle-fill"></i> La contraseña debe tener al menos una mayúscula.</div>          } @else if (signUpForm.get(\'password\')?.hasError(\'hasNoLowerCase\') && signUpForm.get(\'password\')?.touched) {            <div class="invalid-feedback"><i class="bi bi-exclamation-circle-fill"></i> La contraseña debe tener al menos una minúscula.</div>          } @else if (signUpForm.get(\'password\')?.hasError(\'hasNoNumber\') && signUpForm.get(\'password\')?.touched) {            <div class="invalid-feedback"><i class="bi bi-exclamation-circle-fill"></i> La contraseña debe tener al menos un dígito.</div>          } @else if (signUpForm.get(\'password\')?.hasError(\'minLengthMaxLength\') && signUpForm.get(\'password\')?.touched) {            <div class="invalid-feedback"><i class="bi bi-exclamation-circle-fill"></i> La contraseña debe tener entre 6 y 18 caracteres.</div>          } @else {            <div class="valid-feedback"><i class="bi bi-check-circle-fill"></i> Se ve bien.</div>          }        </div>        <div class="md:col-6">          <label for="confirm-password" class="form-label">Confirmar Contraseña</label>          <input type="password" placeholder="Repite tu contraseña" id="confirmPassword" name="confirmPassword" class="form-control" formControlName="confirmPassword" [ngClass]="{\'is-valid border border-success\': signUpForm.get(\'confirmPassword\')?.valid && signUpForm.get(\'confirmPassword\')?.touched, \'is-invalid border border-danger\': signUpForm.get(\'confirmPassword\')?.invalid && signUpForm.get(\'confirmPassword\')?.touched}" />          @if (signUpForm.get(\'confirmPassword\')?.hasError(\'required\') && signUpForm.get(\'confirmPassword\')?.touched) {            <div class="invalid-feedback"><i class="bi bi-exclamation-circle-fill"></i> Este campo es obligatorio.</div>          } @else if (signUpForm.get(\'confirmPassword\')?.hasError(\'passwordNotMatch\') && signUpForm.get(\'confirmPassword\')?.touched) {            <div class="invalid-feedback"><i class="bi bi-exclamation-circle-fill"></i> Las contraseñas no coinciden.</div>          } @else {            <div class="valid-feedback"><i class="bi bi-check-circle-fill"></i> Se ve bien.</div>          }        </div>        <div class="col-12 gap-5 d-flex flex-column md:flex-row justify-content-center md:justify-content-end align-items-center">          <button type="submit" class="cta-button">Enviar</button>          <button type="button" class="primary-button" (click)="clearForm()">Limpiar</button>        </div>      </form>    </div>  </div></router-outlet></div>'
-    var COMPONENTS = [{'name': 'Accesorios', 'selector': 'app-accesorios'},{'name': 'AdminDashboard', 'selector': 'app-admin-dashboard'},{'name': 'App', 'selector': 'app-root'},{'name': 'Cart', 'selector': 'app-cart'},{'name': 'Envios', 'selector': 'app-envios'},{'name': 'Footer', 'selector': 'app-footer'},{'name': 'Home', 'selector': 'app-home'},{'name': 'JuegosCartas', 'selector': 'app-juegos-cartas'},{'name': 'JuegosMesa', 'selector': 'app-juegos-mesa'},{'name': 'JuegosRol', 'selector': 'app-juegos-rol'},{'name': 'Navbar', 'selector': 'app-navbar'},{'name': 'NotFound', 'selector': 'app-not-found'},{'name': 'PasswordRecovery', 'selector': 'app-password-recovery'},{'name': 'PasswordReset', 'selector': 'app-password-reset'},{'name': 'Privacidad', 'selector': 'app-privacidad'},{'name': 'Producto', 'selector': 'app-producto'},{'name': 'SignIn', 'selector': 'app-sign-in'},{'name': 'SignUp', 'selector': 'app-sign-up'},{'name': 'Terminos', 'selector': 'app-terminos'},{'name': 'Tienda', 'selector': 'app-tienda'},{'name': 'UserProfile', 'selector': 'app-user-profile'}];
+        var COMPONENT_TEMPLATE = '<div><router-outlet>  <div class="container-fluid md:container my-9" id="sign-up-container">    <div class="container-fluid p-5 md:p-8" id="first-container">      <div class="container-fluid d-flex justify-content-start align-items-center">        <h1 class="text-center md:text-start">Registro de Usuario</h1>      </div>      <div class="container-fluid d-flex justify-content-center md:justify-content-end align-items-center">        <p>¿Ya tienes cuenta? <a href="/sign-in">Inicia Sesión</a></p>      </div>      <form class="row g-5" action="" id="sign-up-form" [formGroup]="signUpForm" (ngSubmit)="onSubmit()" data-bs-validate novalidate>        <div class="md:col-6">          <label for="firstName" class="form-label">Nombre</label>          <input type="text" placeholder="Ingresa tu nombre" id="firstName" name="firstName" class="form-control" formControlName="firstName" [ngClass]="{\'is-valid border border-success\': signUpForm.get(\'firstName\')?.valid && signUpForm.get(\'firstName\')?.touched, \'is-invalid border border-danger\': signUpForm.get(\'firstName\')?.invalid && signUpForm.get(\'firstName\')?.touched}" />          @if (signUpForm.get(\'firstName\')?.hasError(\'required\') && signUpForm.get(\'firstName\')?.touched) {            <div class="invalid-feedback"><i class="bi bi-exclamation-circle-fill"></i> Este campo es obligatorio.</div>          } @else if (signUpForm.get(\'firstName\')?.hasError(\'validName\') && signUpForm.get(\'firstName\')?.touched) {            <div class="invalid-feedback"><i class="bi bi-exclamation-circle-fill"></i> El nombre sólo permite letras.</div>          }@else if (signUpForm.get(\'firstName\')?.hasError(\'noTrailingSpaces\') && signUpForm.get(\'firstName\')?.touched) {            <div class="invalid-feedback"><i class="bi bi-exclamation-circle-fill"></i> Ingresa un nombre válido.</div>          } @else {            <div class="valid-feedback"><i class="bi bi-check-circle-fill"></i> Se ve bien.</div>          }        </div>        <div class="md:col-6">          <label for="lastname" class="form-label">Apellido</label>          <input type="text" placeholder="Ingresa tu apellido" id="lastName" name="lastName" class="form-control" formControlName="lastName" [ngClass]="{\'is-valid border border-success\': signUpForm.get(\'lastName\')?.valid && signUpForm.get(\'lastName\')?.touched, \'is-invalid border border-danger\': signUpForm.get(\'lastName\')?.invalid && signUpForm.get(\'lastName\')?.touched}" />          @if (signUpForm.get(\'lastName\')?.hasError(\'required\') && signUpForm.get(\'lastName\')?.touched) {            <div class="invalid-feedback"><i class="bi bi-exclamation-circle-fill"></i> Este campo es obligatorio.</div>          } @else if (signUpForm.get(\'lastName\')?.hasError(\'validName\') && signUpForm.get(\'lastName\')?.touched) {            <div class="invalid-feedback"><i class="bi bi-exclamation-circle-fill"></i> El apellido sólo permite letras.</div>          } @else if (signUpForm.get(\'lastName\')?.hasError(\'noTrailingSpaces\') && signUpForm.get(\'lastName\')?.touched) {            <div class="invalid-feedback"><i class="bi bi-exclamation-circle-fill"></i> Ingresa un apellido válido.</div>          } @else {            <div class="valid-feedback"><i class="bi bi-check-circle-fill"></i> Se ve bien.</div>          }        </div>        <div class="md:col-8">          <label for="address" class="form-label">Dirección de Despacho (opcional)</label>          <input type="text" placeholder="Ingresa una dirección de despacho" id="address" name="address" class="form-control" formControlName="address" />        </div>        <div class="md:col-4">          <label for="birthday" class="form-label">Fecha de Nacimiento</label>          <input type="date" placeholder="Ingresa tu fecha de nacimiento" class="form-control" id="birthday" formControlName="birthday" [ngClass]="{\'is-valid border border-success\': signUpForm.get(\'birthday\')?.valid && signUpForm.get(\'birthday\')?.touched, \'is-invalid border border-danger\': signUpForm.get(\'birthday\')?.invalid && signUpForm.get(\'birthday\')?.touched}">          @if (signUpForm.get(\'birthday\')?.hasError(\'required\') && signUpForm.get(\'birthday\')?.touched) {            <div class="invalid-feedback"><i class="bi bi-exclamation-circle-fill"></i> Este campo es obligatorio.</div>          } @else if (signUpForm.get(\'birthday\')?.hasError(\'minAge\') && signUpForm.get(\'birthday\')?.touched){            <div class="invalid-feedback"><i class="bi bi-exclamation-circle-fill"></i> Debes ser mayor de 13 años para suscribirte.</div>          } @else if (signUpForm.get(\'birthday\')?.hasError(\'futureDate\') && signUpForm.get(\'birthday\')?.touched) {            <div class="invalid-feedback"><i class="bi bi-exclamation-circle-fill"></i> No puedes ingresar una fecha del futuro</div>          } @else {            <div class="valid-feedback"><i class="bi bi-check-circle-fill"></i> Se ve bien.</div>          }        </div>        <div class="md:col-6">          <label for="email" class="form-label">Correo Electrónico</label>          <input type="email" placeholder="email@example.com" id="email" name="email" class="form-control" formControlName="email" [ngClass]="{\'is-valid border border-success\': signUpForm.get(\'email\')?.valid && signUpForm.get(\'email\')?.touched, \'is-invalid border border-danger\': signUpForm.get(\'email\')?.invalid && signUpForm.get(\'email\')?.touched}" />          @if (signUpForm.get(\'email\')?.hasError(\'required\') && signUpForm.get(\'email\')?.touched) {            <div class="invalid-feedback"><i class="bi bi-exclamation-circle-fill"></i> Este campo es obligatorio.</div>          } @else if (signUpForm.get(\'email\')?.hasError(\'email\') && signUpForm.get(\'email\')?.touched){            <div class="invalid-feedback"><i class="bi bi-exclamation-circle-fill"></i> Ingresa un correo válido</div>          } @else {            <div class="valid-feedback"><i class="bi bi-check-circle-fill"></i> Se ve bien.</div>          }        </div>        <div class="md:col-6">          <label for="username" class="form-label">Nombre de Usuario</label>          <input type="text" placeholder="Ingresa un nombre de usuario" id="username" name="username" class="form-control" formControlName="username" [ngClass]="{\'is-valid border border-success\': signUpForm.get(\'username\')?.valid && signUpForm.get(\'username\')?.touched, \'is-invalid border border-danger\': signUpForm.get(\'username\')?.invalid && signUpForm.get(\'username\')?.touched}" />          @if (signUpForm.get(\'username\')?.hasError(\'required\') && signUpForm.get(\'username\')?.touched) {            <div class="invalid-feedback"><i class="bi bi-exclamation-circle-fill"></i> Este campo es obligatorio.</div>          } @else if (signUpForm.get(\'username\')?.hasError(\'validUsername\') && signUpForm.get(\'username\')?.touched) {            <div class="invalid-feedback"><i class="bi bi-exclamation-circle-fill"></i> El nombre de usuario sólo permite letras, números y guiones bajos.</div>          } @else {            <div class="valid-feedback"><i class="bi bi-check-circle-fill"></i> Se ve bien.</div>          }        </div>        <div class="md:col-6">          <label for="password" class="form-label">Contraseña</label>          <input type="password" placeholder="Ingresa una contraseña" id="password" name="password" class="form-control" formControlName="password" [ngClass]="{\'is-valid border border-success\': signUpForm.get(\'password\')?.valid && signUpForm.get(\'password\')?.touched, \'is-invalid border border-danger\': signUpForm.get(\'password\')?.invalid && signUpForm.get(\'password\')?.touched}" />          @if (signUpForm.get(\'password\')?.hasError(\'required\') && signUpForm.get(\'password\')?.touched) {            <div class="invalid-feedback"><i class="bi bi-exclamation-circle-fill"></i> Este campo es obligatorio.</div>          } @else if (signUpForm.get(\'password\')?.hasError(\'hasNoUpperCase\') && signUpForm.get(\'password\')?.touched) {            <div class="invalid-feedback"><i class="bi bi-exclamation-circle-fill"></i> La contraseña debe tener al menos una mayúscula.</div>          } @else if (signUpForm.get(\'password\')?.hasError(\'hasNoLowerCase\') && signUpForm.get(\'password\')?.touched) {            <div class="invalid-feedback"><i class="bi bi-exclamation-circle-fill"></i> La contraseña debe tener al menos una minúscula.</div>          } @else if (signUpForm.get(\'password\')?.hasError(\'hasNoNumber\') && signUpForm.get(\'password\')?.touched) {            <div class="invalid-feedback"><i class="bi bi-exclamation-circle-fill"></i> La contraseña debe tener al menos un dígito.</div>          } @else if (signUpForm.get(\'password\')?.hasError(\'minLengthMaxLength\') && signUpForm.get(\'password\')?.touched) {            <div class="invalid-feedback"><i class="bi bi-exclamation-circle-fill"></i> La contraseña debe tener entre 6 y 18 caracteres.</div>          } @else {            <div class="valid-feedback"><i class="bi bi-check-circle-fill"></i> Se ve bien.</div>          }        </div>        <div class="md:col-6">          <label for="confirm-password" class="form-label">Confirmar Contraseña</label>          <input type="password" placeholder="Repite tu contraseña" id="confirmPassword" name="confirmPassword" class="form-control" formControlName="confirmPassword" [ngClass]="{\'is-valid border border-success\': signUpForm.get(\'confirmPassword\')?.valid && signUpForm.get(\'confirmPassword\')?.touched, \'is-invalid border border-danger\': signUpForm.get(\'confirmPassword\')?.invalid && signUpForm.get(\'confirmPassword\')?.touched}" />          @if (signUpForm.get(\'confirmPassword\')?.hasError(\'required\') && signUpForm.get(\'confirmPassword\')?.touched) {            <div class="invalid-feedback"><i class="bi bi-exclamation-circle-fill"></i> Este campo es obligatorio.</div>          } @else if (signUpForm.get(\'confirmPassword\')?.hasError(\'passwordNotMatch\') && signUpForm.get(\'confirmPassword\')?.touched) {            <div class="invalid-feedback"><i class="bi bi-exclamation-circle-fill"></i> Las contraseñas no coinciden.</div>          } @else {            <div class="valid-feedback"><i class="bi bi-check-circle-fill"></i> Se ve bien.</div>          }        </div>        <div class="col-12 gap-5 d-flex flex-column md:flex-row justify-content-center md:justify-content-end align-items-center">          <button type="submit" class="cta-button">Enviar</button>          <button type="button" class="primary-button" (click)="clearForm()">Limpiar</button>        </div>      </form>    </div>  </div></router-outlet></div>'
+    var COMPONENTS = [{'name': 'Accesorios', 'selector': 'app-accesorios'},{'name': 'AdminDashboard', 'selector': 'app-admin-dashboard'},{'name': 'App', 'selector': 'app-root'},{'name': 'Cart', 'selector': 'app-cart'},{'name': 'Envios', 'selector': 'app-envios'},{'name': 'Footer', 'selector': 'app-footer'},{'name': 'Home', 'selector': 'app-home'},{'name': 'JuegosCartas', 'selector': 'app-juegos-cartas'},{'name': 'JuegosMesa', 'selector': 'app-juegos-mesa'},{'name': 'JuegosRol', 'selector': 'app-juegos-rol'},{'name': 'Navbar', 'selector': 'app-navbar'},{'name': 'NotFound', 'selector': 'app-not-found'},{'name': 'Pagos', 'selector': 'app-pagos'},{'name': 'PasswordRecovery', 'selector': 'app-password-recovery'},{'name': 'PasswordReset', 'selector': 'app-password-reset'},{'name': 'Privacidad', 'selector': 'app-privacidad'},{'name': 'Producto', 'selector': 'app-producto'},{'name': 'SignIn', 'selector': 'app-sign-in'},{'name': 'SignUp', 'selector': 'app-sign-up'},{'name': 'TemplatePlaygroundComponent', 'selector': 'template-playground-root'},{'name': 'Terminos', 'selector': 'app-terminos'},{'name': 'Tienda', 'selector': 'app-tienda'},{'name': 'UserProfile', 'selector': 'app-user-profile'}];
     var DIRECTIVES = [];
     var ACTUAL_COMPONENT = {'name': 'SignUp'};
 </script>

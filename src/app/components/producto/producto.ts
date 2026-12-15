@@ -74,7 +74,8 @@ export class Producto {
   }
 
   /*
-  * @description función que permite agregar un producto al carro de compras
+  * @description función que permite agregar un producto al carro de compras a través del servicio de carrito de compras, donde crear o actualiza el carrito de compras según corresponda.
+  * @param recibe como parámetro una variable de tipo string que es el identificador del producto
   */
   addToCart(id: string) {
 

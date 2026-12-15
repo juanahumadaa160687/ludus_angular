@@ -74,7 +74,7 @@
                 <div>
                   <h5 class="">{{producto.name}}</h5>
                   <p class="card-text" id="description">{{ producto.description }}</p>
-                  <p class="card-title text-end"><a href="/producto/{{ producto.id }}">Ver más</a></p>
+                  <p class="card-title text-end"><a routerLink="/producto/{{ producto.id }}">Ver más</a></p>
                 </div>
                 <div>
                   <h5 class="card-title price">{{currency_format.format(producto.price - producto.price * producto.discount/100)}}</h5>

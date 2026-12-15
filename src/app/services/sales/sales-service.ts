@@ -16,18 +16,36 @@ export class SalesService {
 
   constructor(private http: HttpClient) {}
 
+  /*
+   * @description Servicio que trae todas las ventas registradas.
+   * @return Regresa un arreglo de tipo Sales
+   */
   getSales(): Observable<Sales[]> {
     return this.http.get<Sales[]>(`${this.salesUrl}`, this.httpOptions);
   }
 
+  /*
+   * @description Servicio que trae todas las ventas de un mes y año específico.
+   * @params Requiere de un mes y año (number)
+   * @return Regresa un arreglo de tipo Sales
+   */
   getSalesPerMonthYear(month: number, year: number): Observable<Sales[]> {
     return this.http.get<Sales[]>(`${this.salesUrl}?month=${month}&year=${year}`, this.httpOptions);
   }
 
+  /*
+   * @description Servicio que trae todas las ventas de un año específico.
+   * @params Requiere de un año (number)
+   * @return Regresa un arreglo de tipo Sales
+   */
   getSalesByYear(year: number): Observable<Sales[]> {
     return this.http.get<Sales[]>(`${this.salesUrl}?year=${year}`, this.httpOptions);
   }
 
+  /*
+   * @description Servicio que permite crear una venta.
+   * @params Requiere de un elemento Sales
+   */
   createSale(sale: Sales): Observable<any> {
     return this.http.post(`${this.salesUrl}`, sale, this.httpOptions);
   }

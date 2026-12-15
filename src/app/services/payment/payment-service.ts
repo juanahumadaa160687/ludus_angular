@@ -18,22 +18,18 @@ export class PaymentService {
 
   constructor(private httpClient: HttpClient) {}
 
-  getPayments(): Observable<Pagos[]> {
-    return this.httpClient.get<Pagos[]>(this.paymentsUrl, this.httpOptions);
-  }
-
+  /*
+   *@description Servicio que trae todos los pagos realizados por un usuario.
+   * @params Necesita del identificador del usuario (string)
+   * @return Regresa un array de tipo Pagos
+   */
   getPaymentsByUser(id: string): Observable<Pagos[]> {
     return this.httpClient.get<Pagos[]>(`${this.paymentsUrl}?usuario=${id}`, this.httpOptions);
   }
-
-  updateUserPaymentState(id: string, estado:string): Observable<any> {
-    return this.httpClient.patch(`${this.paymentsUrl}/${id}`, estado, this.httpOptions);
-  }
-
-  getPayment(id: string): Observable<Pagos> {
-    return this.httpClient.get<Pagos>(`${this.paymentsUrl}/${id}`, this.httpOptions);
-  }
-
+  /*
+   *@description Servicio que permite crear un pago.
+   *@params necesita de un elemento Pagos.
+   */
   createPayment(payment: Pagos): Observable<any> {
     return this.httpClient.post( `${this.paymentsUrl}`, payment, this.httpOptions);
   }

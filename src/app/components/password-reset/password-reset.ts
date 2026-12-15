@@ -1,5 +1,5 @@
 import {Component, signal} from '@angular/core';
-import {ActivatedRoute, Router, RouterOutlet} from '@angular/router';
+import {ActivatedRoute, Router, RouterLink, RouterOutlet} from '@angular/router';
 import {FormBuilder, FormGroup, ReactiveFormsModule, Validators} from '@angular/forms';
 import {
   hasNoLowerCase,
@@ -17,7 +17,8 @@ import {Usuarios} from '../../models/Usuarios';
   imports: [
     RouterOutlet,
     ReactiveFormsModule,
-    NgClass
+    NgClass,
+    RouterLink
   ],
   providers: [UsersService],
   selector: 'app-password-reset',
@@ -61,6 +62,7 @@ export class PasswordReset {
   }
 
   ngOnInit() {
+
     this.usersService.getLoggedUser().subscribe({
       next: user => {
         this.logged_user.set(user || [])
@@ -69,7 +71,7 @@ export class PasswordReset {
   }
 
   /*
-  * @description función que recibe el nuevo password, si es valido, modifica el password del usuario y lo lleva a iniciar sesión nuevamente
+  * @description función que recibe el nuevo password, si es válido, modifica el password del usuario y lo lleva a iniciar sesión nuevamente
   */
   onSubmit() {
 

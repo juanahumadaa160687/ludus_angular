@@ -115,6 +115,9 @@ export class Cart {
     })
   }
 
+  /*
+   *@description Función que permite obtener el subtotal de los productos del carrito
+   */
   calcularSubtotal(){
     this.shoppingCartService.getCart().subscribe({
       next: items => {
@@ -135,9 +138,9 @@ export class Cart {
   }
 
   /*
-* @description función que permite eliminar un producto del carro de compras
-* @param identificador del producto a eliminar
-*/
+  * @description función que permite eliminar un producto del carro de compras
+  * @param identificador del producto a eliminar
+  */
   deleteItem(id: string) {
     this.shoppingCartService.getCart().subscribe({
       next: cart => {
@@ -163,6 +166,10 @@ export class Cart {
     })
   }
 
+  /*
+   * @description Función que permite detectar el cambio del valor de la cantidad del producto, asociada a un producto en particular
+   * @params Requiere del identificador del producto
+   */
   onChange(id: string){
     this.shoppingCartService.getCart().subscribe({
       next: data => {

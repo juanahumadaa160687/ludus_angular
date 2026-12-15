@@ -153,6 +153,12 @@
     <div class="tab-pane fade active in" id="info">
 
 
+    <p class="comment">
+        <h3>Implements</h3>
+    </p>
+    <p class="comment">
+                    <code><a href="https://angular.dev/api/core/OnInit" target="_blank" >OnInit</a></code>
+    </p>
 
 
 <section data-compodoc="block-metadata">
@@ -173,6 +179,13 @@
 
 
 
+            <tr>
+                <td class="col-md-3">providers</td>
+                <td class="col-md-9">
+                                <code><a href="../injectables/UsersService.html" target="_self" >UsersService</a></code>
+                                <code><a href="../injectables/ShoppingCartService.html" target="_self" >ShoppingCartService</a></code>
+                </td>
+            </tr>
 
 
             <tr>
@@ -245,6 +258,15 @@
                                 <li>
                                             <code><a href="https://angular.dev/api/router/RouterLink" target="_blank" >RouterLink</a></code>
                                 </li>
+                                <li>
+                                            <code><a href="../injectables/UsersService.html" target="_self" >UsersService</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="../injectables/ShoppingCartService.html" target="_self" >ShoppingCartService</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="https://angular.dev/api/core/OnInit" target="_blank" >OnInit</a></code>
+                                </li>
                         </ul>
                 </div>
             </div>
@@ -281,6 +303,10 @@
                         <ul class="index-list">
                             <li>
                                 <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#ngOnInit" >ngOnInit</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
                                 <a href="#signOut" >signOut</a>
                             </li>
                         </ul>
@@ -301,12 +327,12 @@
             <tbody>
                 <tr>
                     <td class="col-md-4">
-<code>constructor(router: <a href="https://angular.dev/api/router/Router" target="_blank">Router</a>)</code>
+<code>constructor(usersService: <a href="../injectables/UsersService.html" target="_self">UsersService</a>, router: <a href="https://angular.dev/api/router/Router" target="_blank">Router</a>, shoppingCartService: <a href="../injectables/ShoppingCartService.html" target="_self">ShoppingCartService</a>)</code>
                     </td>
                 </tr>
                         <tr>
                             <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="15" class="link-to-prism">src/app/components/navbar/navbar.ts:15</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="20" class="link-to-prism">src/app/components/navbar/navbar.ts:20</a></div>
                             </td>
                         </tr>
 
@@ -324,10 +350,34 @@
                                         </thead>
                                         <tbody>
                                                 <tr>
+                                                        <td>usersService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/UsersService.html" target="_self" >UsersService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
                                                         <td>router</td>
                                                   
                                                         <td>
                                                                         <code><a href="https://angular.dev/api/router/Router" target="_blank" >Router</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>shoppingCartService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/ShoppingCartService.html" target="_self" >ShoppingCartService</a></code>
                                                         </td>
                                                   
                                                     <td>
@@ -357,6 +407,43 @@
         <tbody>
             <tr>
                 <td class="col-md-4">
+                    <a name="ngOnInit"></a>
+                    <span class="name">
+                        <span ><b>ngOnInit</b></span>
+                        <a href="#ngOnInit"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>ngOnInit()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="24"
+                                    class="link-to-prism">src/app/components/navbar/navbar.ts:24</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
                     <a name="signOut"></a>
                     <span class="name">
                         <span ><b>signOut</b></span>
@@ -373,8 +460,8 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="24"
-                                    class="link-to-prism">src/app/components/navbar/navbar.ts:24</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="35"
+                                    class="link-to-prism">src/app/components/navbar/navbar.ts:35</a></div>
                         </td>
                     </tr>
 
@@ -416,12 +503,12 @@
                 </tr>
                 <tr>
                     <td class="col-md-4">
-                        <i>Default value : </i><code>getSessionStorage(&#x27;usuario&#x27;) || {}</code>
+                        <i>Default value : </i><code>signal&lt;Usuarios&gt;({} as Usuarios)</code>
                     </td>
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="19" class="link-to-prism">src/app/components/navbar/navbar.ts:19</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="20" class="link-to-prism">src/app/components/navbar/navbar.ts:20</a></div>
                         </td>
                     </tr>
 
@@ -434,32 +521,52 @@
 
 
     <div class="tab-pane fade  tab-source-code" id="source">
-        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import {Component} from &#x27;@angular/core&#x27;;
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import {Component, OnInit, signal} from &#x27;@angular/core&#x27;;
 import {NgOptimizedImage} from &#x27;@angular/common&#x27;;
-import {clearSessionStorage, getSessionStorage} from &#x27;../../utils/storage&#x27;;
 import {Router, RouterLink} from &#x27;@angular/router&#x27;;
+import {UsersService} from &#x27;../../services/users/users-service&#x27;;
+import {Usuarios} from &#x27;../../models/Usuarios&#x27;;
+import {ShoppingCartService} from &#x27;../../services/shopping-cart/shopping-cart-service&#x27;;
 
 @Component({
   imports: [
     NgOptimizedImage,
     RouterLink
   ],
+  providers: [UsersService, ShoppingCartService],
   selector: &#x27;app-navbar&#x27;,
   styleUrl: &#x27;./navbar.css&#x27;,
   templateUrl: &#x27;./navbar.html&#x27;,
 })
-export class Navbar {
+export class Navbar implements OnInit {
 
-  constructor(private router: Router) {}
+  usuario &#x3D; signal&lt;Usuarios&gt;({} as Usuarios);
 
-  usuario &#x3D; getSessionStorage(&#x27;usuario&#x27;) || {};
+  constructor(private usersService: UsersService, private router: Router, private shoppingCartService: ShoppingCartService) {}
+
+  ngOnInit() {
+    this.usersService.getLoggedUser().subscribe({
+      next: success &#x3D;&gt; {
+          this.usuario.set(success[0] || [])
+      }
+    })
+  }
 
   /*
   * @description función para cerrar sesión
   */
   signOut(){
-    clearSessionStorage()
-    window.location.href&#x3D;&quot;/home&quot;;
+    this.shoppingCartService.deleteCart(this.usuario().id).subscribe({
+      next: () &#x3D;&gt; {
+        this.usersService.updateUserStatus(this.usuario().id, false, this.usuario().logged_at).subscribe({
+          next: () &#x3D;&gt; {
+            this.router.navigate([&#x27;/home&#x27;]).then(() &#x3D;&gt; {
+              window.location.reload();
+            });
+          }
+        })
+      }
+    })
   }
 }
 </code></pre>
@@ -468,9 +575,9 @@ export class Navbar {
     <div class="tab-pane fade " id="templateData">
         <pre class="line-numbers"><code class="language-html">
   &lt;header&gt;
-    &lt;nav class&#x3D;&quot;navbar md:navbar-expand sticky-top&quot; id&#x3D;&quot;navbar&quot;&gt;
+    &lt;nav class&#x3D;&quot;navbar md:navbar-expand&quot; id&#x3D;&quot;navbar&quot;&gt;
       &lt;div class&#x3D;&quot;container-fluid&quot;&gt;
-        &lt;img ngSrc&#x3D;&quot;img/logo_ludus.png&quot; alt&#x3D;&quot;Ludus Arcanus Logo&quot; width&#x3D;&quot;65&quot; height&#x3D;&quot;40&quot; class&#x3D;&quot;d-inline-block&quot;&gt;
+        &lt;img ngSrc&#x3D;&quot;img/logo_ludus.png&quot; alt&#x3D;&quot;Ludus Arcanus Logo&quot; width&#x3D;&quot;65&quot; height&#x3D;&quot;40&quot; class&#x3D;&quot;d-inline-block&quot; priority&#x3D;&quot;&quot;&gt;
         &lt;button class&#x3D;&quot;btn-icon navbar-toggler&quot; type&#x3D;&quot;button&quot; data-bs-toggle&#x3D;&quot;drawer&quot; data-bs-target&#x3D;&quot;#navbarDrawer&quot; aria-controls&#x3D;&quot;navbarDrawer&quot; aria-expanded&#x3D;&quot;false&quot; aria-label&#x3D;&quot;Toggle navigation&quot;&gt;
           &lt;span class&#x3D;&quot;navbar-toggler-icon&quot; aria-hidden&#x3D;&quot;true&quot;&gt;&lt;/span&gt;
         &lt;/button&gt;
@@ -481,7 +588,7 @@ export class Navbar {
           &lt;/div&gt;
           &lt;div class&#x3D;&quot;drawer-body mb-2 md:mb-0&quot;&gt;
             &lt;ul class&#x3D;&quot;nav navbar-nav me-auto&quot;&gt;
-              @if (usuario.role &#x3D;&#x3D;&#x3D; &#x27;cliente&#x27;){
+              @if (usuario().role &#x3D;&#x3D;&#x3D; &#x27;cliente&#x27;){
                 &lt;li class&#x3D;&quot;nav-item&quot;&gt;
                   &lt;a class&#x3D;&quot;nav-link&quot; aria-current&#x3D;&quot;page&quot; routerLink&#x3D;&quot;/home&quot;&gt;Home&lt;/a&gt;
                 &lt;/li&gt;
@@ -500,25 +607,25 @@ export class Navbar {
                 &lt;/li&gt;
                 &lt;li class&#x3D;&quot;nav-item&quot;&gt;
                   &lt;a class&#x3D;&quot;nav-link&quot; aria-current&#x3D;&quot;page&quot; routerLink&#x3D;&quot;/cart&quot;&gt;
-                    &lt;i class&#x3D;&quot;bi bi-cart4&quot;&gt;&lt;/i&gt;
+                    &lt;i class&#x3D;&quot;bi bi-cart4&quot; style&#x3D;&quot;font-size: 15pt&quot;&gt;&lt;/i&gt;
                   &lt;/a&gt;
                 &lt;/li&gt;
                 &lt;li class&#x3D;&quot;nav-item&quot; id&#x3D;&quot;user-avatar&quot;&gt;
                   &lt;a routerLink&#x3D;&quot;/profile&quot; class&#x3D;&quot;nav-link&quot;&gt;
-                    &lt;span class&#x3D;&quot;avatar&quot;&gt;
-                      &lt;img class&#x3D;&quot;avatar-img&quot; src&#x3D;&quot;{{ usuario.avatar_img }}&quot; alt&#x3D;&quot;avatar del usuario&quot; width&#x3D;&quot;40&quot; height&#x3D;&quot;40&quot; /&gt;
-                    &lt;/span&gt;
-                    Bienvenido {{ usuario.first_name }} {{ usuario.last_name }}
+                  &lt;span class&#x3D;&quot;avatar&quot;&gt;
+                    &lt;img class&#x3D;&quot;avatar-img&quot; src&#x3D;&quot;{{ usuario().image }}&quot; alt&#x3D;&quot;avatar del usuario&quot; width&#x3D;&quot;40&quot; height&#x3D;&quot;40&quot; /&gt;
+                  &lt;/span&gt;
+                    {{ usuario().first_name }} {{ usuario().last_name }}
                   &lt;/a&gt;
                 &lt;/li&gt;
                 &lt;li class&#x3D;&quot;nav-item&quot;&gt;
                   &lt;a class&#x3D;&quot;nav-link&quot; role&#x3D;&quot;button&quot; (click)&#x3D;&quot;signOut()&quot;&gt;Cerrar Sesión&lt;/a&gt;
                 &lt;/li&gt;
-              } @else if (usuario.role &#x3D;&#x3D;&#x3D; &#x27;administrador&#x27;){
+              } @else if (usuario().role &#x3D;&#x3D;&#x3D; &#x27;administrador&#x27;){
                 &lt;li class&#x3D;&quot;nav-item&quot;&gt;
                   &lt;a class&#x3D;&quot;nav-link&quot; role&#x3D;&quot;button&quot; (click)&#x3D;&quot;signOut()&quot;&gt;Cerrar Sesión&lt;/a&gt;
                 &lt;/li&gt;
-              } @else{
+              } @else {
                 &lt;li class&#x3D;&quot;nav-item&quot;&gt;
                   &lt;a class&#x3D;&quot;nav-link&quot; aria-current&#x3D;&quot;page&quot; routerLink&#x3D;&quot;/home&quot;&gt;Home&lt;/a&gt;
                 &lt;/li&gt;
@@ -561,7 +668,8 @@ export class Navbar {
                     <code>./navbar.css</code>
                 </p>
                 <pre class="line-numbers"><code class="language-scss">#navbar{
-  background-color: var(--color-surface-a10);
+  background-color: transparent;
+
   padding: 0.7rem 1rem;
   display: flex;
   justify-content: space-between;
@@ -577,11 +685,10 @@ export class Navbar {
   }
 
   .drawer{
-    background-color: rgba(20, 20, 20, 0.7);
-    backdrop-filter: blur(5px);
+    background-color: transparent;
 
     .drawer-title{
-      color: var(--color-accent-a10);
+      color: var(--color-primary-a10);
     }
 
     .btn-close{
@@ -590,9 +697,9 @@ export class Navbar {
   }
 
   .menu{
-    background-color: var(--color-surface-a10);
-    color: var(--color-primary-a10);
-    border-radius: 0;
+    background-color: transparent;
+    z-index: 99999;
+
     width: 200px;
 
     .menu-item{
@@ -613,6 +720,7 @@ export class Navbar {
       background-color: transparent;
     }
   }
+
 
   ul{
     list-style: none;
@@ -635,7 +743,7 @@ export class Navbar {
     .cta-button{
       width: 100px;
       color: var(--cta-button-color);
-      background-color: var(--cta-button-background);
+      background-color: transparent;
       border: var(--cta-button-border);
 
       &amp;:hover{
@@ -677,8 +785,8 @@ span{
 <script src="../js/libs/htmlparser.js"></script>
 <script src="../js/libs/deep-iterator.js"></script>
 <script>
-        var COMPONENT_TEMPLATE = '<div>  <header>    <nav class="navbar md:navbar-expand sticky-top" id="navbar">      <div class="container-fluid">        <img ngSrc="img/logo_ludus.png" alt="Ludus Arcanus Logo" width="65" height="40" class="d-inline-block">        <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer" data-bs-target="#navbarDrawer" aria-controls="navbarDrawer" aria-expanded="false" aria-label="Toggle navigation">          <span class="navbar-toggler-icon" aria-hidden="true"></span>        </button>        <dialog class="drawer drawer-end" tabindex="-1" id="navbarDrawer" aria-labelledby="navbarDrawerLabel">          <div class="drawer-header">            <h5 class="drawer-title" id="navbarDrawerLabel">Ludus Arcanus Store</h5>            <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>          </div>          <div class="drawer-body mb-2 md:mb-0">            <ul class="nav navbar-nav me-auto">              @if (usuario.role === \'cliente\'){                <li class="nav-item">                  <a class="nav-link" aria-current="page" routerLink="/home">Home</a>                </li>                <li class="nav-item">                  <button class="nav-link" type="button" data-bs-toggle="menu" aria-expanded="false" id="dropdownMenuButton">                    Tienda <i class="bi bi-caret-down-fill"></i>                  </button>                  <div class="menu">                    <a class="menu-item" routerLink="/juegos-mesa">Juegos de Mesa</a>                    <a class="menu-item" routerLink="/juegos-cartas">Juegos de Cartas</a>                    <a class="menu-item" routerLink="/juegos-rol">Juegos de Rol</a>                    <a class="menu-item" routerLink="/accesorios">Accesorios</a>                    <hr class="menu-divider">                    <a class="menu-item" aria-current="page" href="/tienda">Ofertas</a>                  </div>                </li>                <li class="nav-item">                  <a class="nav-link" aria-current="page" routerLink="/cart">                    <i class="bi bi-cart4"></i>                  </a>                </li>                <li class="nav-item" id="user-avatar">                  <a routerLink="/profile" class="nav-link">                    <span class="avatar">                      <img class="avatar-img" src="{{ usuario.avatar_img }}" alt="avatar del usuario" width="40" height="40" />                    </span>                    Bienvenido {{ usuario.first_name }} {{ usuario.last_name }}                  </a>                </li>                <li class="nav-item">                  <a class="nav-link" role="button" (click)="signOut()">Cerrar Sesión</a>                </li>              } @else if (usuario.role === \'administrador\'){                <li class="nav-item">                  <a class="nav-link" role="button" (click)="signOut()">Cerrar Sesión</a>                </li>              } @else{                <li class="nav-item">                  <a class="nav-link" aria-current="page" routerLink="/home">Home</a>                </li>                <li class="nav-item">                  <button class="nav-link" type="button" data-bs-toggle="menu" aria-expanded="false" id="dropdownMenuButton">                    Tienda <i class="bi bi-caret-down-fill"></i>                  </button>                  <div class="menu">                    <a class="menu-item" routerLink="/juegos-mesa">Juegos de Mesa</a>                    <a class="menu-item" routerLink="/juegos-cartas">Juegos de Cartas</a>                    <a class="menu-item" routerLink="/juegos-rol">Juegos de Rol</a>                    <a class="menu-item" routerLink="/accesorios">Accesorios</a>                    <hr class="menu-divider">                    <a class="menu-item" aria-current="page" href="/tienda">Ofertas</a>                  </div>                </li>                <li class="nav-item d-none">                  <a class="nav-link" aria-current="page" routerLink="/cart">                    <i class="bi bi-cart4"></i>                  </a>                </li>                <li class="nav-item">                  <a class="nav-link" aria-current="page" routerLink="/sign-in">Ingresar</a>                </li>                <li class="nav-item">                  <a class="nav-link cta-button" aria-current="page" routerLink="/sign-up">Registrate</a>                </li>              }            </ul>          </div>        </dialog>      </div>    </nav>  </header></div>'
-    var COMPONENTS = [{'name': 'Accesorios', 'selector': 'app-accesorios'},{'name': 'AdminDashboard', 'selector': 'app-admin-dashboard'},{'name': 'App', 'selector': 'app-root'},{'name': 'Cart', 'selector': 'app-cart'},{'name': 'Envios', 'selector': 'app-envios'},{'name': 'Footer', 'selector': 'app-footer'},{'name': 'Home', 'selector': 'app-home'},{'name': 'JuegosCartas', 'selector': 'app-juegos-cartas'},{'name': 'JuegosMesa', 'selector': 'app-juegos-mesa'},{'name': 'JuegosRol', 'selector': 'app-juegos-rol'},{'name': 'Navbar', 'selector': 'app-navbar'},{'name': 'NotFound', 'selector': 'app-not-found'},{'name': 'PasswordRecovery', 'selector': 'app-password-recovery'},{'name': 'PasswordReset', 'selector': 'app-password-reset'},{'name': 'Privacidad', 'selector': 'app-privacidad'},{'name': 'Producto', 'selector': 'app-producto'},{'name': 'SignIn', 'selector': 'app-sign-in'},{'name': 'SignUp', 'selector': 'app-sign-up'},{'name': 'Terminos', 'selector': 'app-terminos'},{'name': 'Tienda', 'selector': 'app-tienda'},{'name': 'UserProfile', 'selector': 'app-user-profile'}];
+        var COMPONENT_TEMPLATE = '<div>  <header>    <nav class="navbar md:navbar-expand" id="navbar">      <div class="container-fluid">        <img ngSrc="img/logo_ludus.png" alt="Ludus Arcanus Logo" width="65" height="40" class="d-inline-block" priority="">        <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer" data-bs-target="#navbarDrawer" aria-controls="navbarDrawer" aria-expanded="false" aria-label="Toggle navigation">          <span class="navbar-toggler-icon" aria-hidden="true"></span>        </button>        <dialog class="drawer drawer-end" tabindex="-1" id="navbarDrawer" aria-labelledby="navbarDrawerLabel">          <div class="drawer-header">            <h5 class="drawer-title" id="navbarDrawerLabel">Ludus Arcanus Store</h5>            <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>          </div>          <div class="drawer-body mb-2 md:mb-0">            <ul class="nav navbar-nav me-auto">              @if (usuario().role === \'cliente\'){                <li class="nav-item">                  <a class="nav-link" aria-current="page" routerLink="/home">Home</a>                </li>                <li class="nav-item">                  <button class="nav-link" type="button" data-bs-toggle="menu" aria-expanded="false" id="dropdownMenuButton">                    Tienda <i class="bi bi-caret-down-fill"></i>                  </button>                  <div class="menu">                    <a class="menu-item" routerLink="/juegos-mesa">Juegos de Mesa</a>                    <a class="menu-item" routerLink="/juegos-cartas">Juegos de Cartas</a>                    <a class="menu-item" routerLink="/juegos-rol">Juegos de Rol</a>                    <a class="menu-item" routerLink="/accesorios">Accesorios</a>                    <hr class="menu-divider">                    <a class="menu-item" aria-current="page" href="/tienda">Ofertas</a>                  </div>                </li>                <li class="nav-item">                  <a class="nav-link" aria-current="page" routerLink="/cart">                    <i class="bi bi-cart4" style="font-size: 15pt"></i>                  </a>                </li>                <li class="nav-item" id="user-avatar">                  <a routerLink="/profile" class="nav-link">                  <span class="avatar">                    <img class="avatar-img" src="{{ usuario().image }}" alt="avatar del usuario" width="40" height="40" />                  </span>                    {{ usuario().first_name }} {{ usuario().last_name }}                  </a>                </li>                <li class="nav-item">                  <a class="nav-link" role="button" (click)="signOut()">Cerrar Sesión</a>                </li>              } @else if (usuario().role === \'administrador\'){                <li class="nav-item">                  <a class="nav-link" role="button" (click)="signOut()">Cerrar Sesión</a>                </li>              } @else {                <li class="nav-item">                  <a class="nav-link" aria-current="page" routerLink="/home">Home</a>                </li>                <li class="nav-item">                  <button class="nav-link" type="button" data-bs-toggle="menu" aria-expanded="false" id="dropdownMenuButton">                    Tienda <i class="bi bi-caret-down-fill"></i>                  </button>                  <div class="menu">                    <a class="menu-item" routerLink="/juegos-mesa">Juegos de Mesa</a>                    <a class="menu-item" routerLink="/juegos-cartas">Juegos de Cartas</a>                    <a class="menu-item" routerLink="/juegos-rol">Juegos de Rol</a>                    <a class="menu-item" routerLink="/accesorios">Accesorios</a>                    <hr class="menu-divider">                    <a class="menu-item" aria-current="page" href="/tienda">Ofertas</a>                  </div>                </li>                <li class="nav-item d-none">                  <a class="nav-link" aria-current="page" routerLink="/cart">                    <i class="bi bi-cart4"></i>                  </a>                </li>                <li class="nav-item">                  <a class="nav-link" aria-current="page" routerLink="/sign-in">Ingresar</a>                </li>                <li class="nav-item">                  <a class="nav-link cta-button" aria-current="page" routerLink="/sign-up">Registrate</a>                </li>              }            </ul>          </div>        </dialog>      </div>    </nav>  </header></div>'
+    var COMPONENTS = [{'name': 'Accesorios', 'selector': 'app-accesorios'},{'name': 'AdminDashboard', 'selector': 'app-admin-dashboard'},{'name': 'App', 'selector': 'app-root'},{'name': 'Cart', 'selector': 'app-cart'},{'name': 'Envios', 'selector': 'app-envios'},{'name': 'Footer', 'selector': 'app-footer'},{'name': 'Home', 'selector': 'app-home'},{'name': 'JuegosCartas', 'selector': 'app-juegos-cartas'},{'name': 'JuegosMesa', 'selector': 'app-juegos-mesa'},{'name': 'JuegosRol', 'selector': 'app-juegos-rol'},{'name': 'Navbar', 'selector': 'app-navbar'},{'name': 'NotFound', 'selector': 'app-not-found'},{'name': 'Pagos', 'selector': 'app-pagos'},{'name': 'PasswordRecovery', 'selector': 'app-password-recovery'},{'name': 'PasswordReset', 'selector': 'app-password-reset'},{'name': 'Privacidad', 'selector': 'app-privacidad'},{'name': 'Producto', 'selector': 'app-producto'},{'name': 'SignIn', 'selector': 'app-sign-in'},{'name': 'SignUp', 'selector': 'app-sign-up'},{'name': 'TemplatePlaygroundComponent', 'selector': 'template-playground-root'},{'name': 'Terminos', 'selector': 'app-terminos'},{'name': 'Tienda', 'selector': 'app-tienda'},{'name': 'UserProfile', 'selector': 'app-user-profile'}];
     var DIRECTIVES = [];
     var ACTUAL_COMPONENT = {'name': 'Navbar'};
 </script>

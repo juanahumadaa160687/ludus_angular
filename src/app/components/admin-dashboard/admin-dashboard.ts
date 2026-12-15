@@ -153,6 +153,10 @@ export class AdminDashboard implements OnInit {
       }
     })
 
+    /*
+     * @description Servicio de ventas que trae las ventas de un determinado mes y del año actual y las guarda en un signal
+     * @params Recibe el mes y el año actual, ambos en formato número
+     */
     let data: number[] = []
     let d = 0
     for (let i = 0; i < 12; i++) {
