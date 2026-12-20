@@ -86,42 +86,18 @@ export class Tienda implements OnInit {
   */
   addToCart(producto_id: string) {
 
-    if(this.user()) {
-      this.shoppingCartService.getCart().subscribe({
-        next: (cart) => {
+      if(this.user()) {
+        this.shoppingCartService.getCart().subscribe({
+          next: (cart) => {
 
-          let user_cart = cart.findIndex(c => c.id === this.user().id)
+            let user_cart = cart.findIndex(c => c.id === this.user().id)
 
-          if (cart[user_cart]) {
-            // Si el carrito existe, actualizamos los items
-            const existingItemIndex = cart[user_cart].items.findIndex(item => item.producto.id === producto_id);
-            if (existingItemIndex !== -1) {
-              // Si el producto ya está en el carrito, actualizamos la cantidad
-              cart[user_cart].items[existingItemIndex].quantity = this.cantidad();
-
-              if (cart[user_cart].items[existingItemIndex].producto.stock < this.cantidad()) {
-                Swal.fire({
-                  toast: true,
-                  text: 'No existe stock suficiente para la cantidad de producto que deseas.',
-                  icon: 'error',
-                  showConfirmButton: false,
-                  position: "top-end",
-                  timer: 4000,
-                  background: '#f2f1ee',
-                  color: '#4b4b4c',
-                  timerProgressBar: true,
-                  showClass: { popup: `
-                      animate__animated
-                      animate__fadeInUp
-                      animate__faster
-                    ` },
-                  hideClass: { popup: `
-                      animate__animated
-                      animate__fadeOutDown
-                      animate__faster
-                    ` }
-                });
-              }else {
+            if (cart[user_cart]) {
+              // Si el carrito existe, actualizamos los items
+              const existingItemIndex = cart[user_cart].items.findIndex(item => item.producto.id === producto_id);
+              if (existingItemIndex !== -1) {
+                // Si el producto ya está en el carrito, actualizamos la cantidad
+                cart[user_cart].items[existingItemIndex].quantity += this.cantidad();
                 this.shoppingCartService.updateCart(this.user().id, cart[user_cart].items, new Date()).subscribe({
                   next: () => {
                     Swal.fire({
@@ -157,36 +133,11 @@ export class Tienda implements OnInit {
                     });
                   }
                 })
-              }
-            } else {
-              // Si el producto no está en el carrito, se agrega
-              this.productsService.getProduct(producto_id).subscribe({
-                next: (item) => {
-                  this.producto.set(item)
-
-                  if (this.producto().stock < this.cantidad()) {
-                    Swal.fire({
-                      toast: true,
-                      text: 'No existe stock suficiente para la cantidad de producto que deseas.',
-                      icon: 'error',
-                      showConfirmButton: false,
-                      position: "top-end",
-                      timer: 4000,
-                      background: '#f2f1ee',
-                      color: '#4b4b4c',
-                      timerProgressBar: true,
-                      showClass: { popup: `
-                      animate__animated
-                      animate__fadeInUp
-                      animate__faster
-                    ` },
-                      hideClass: { popup: `
-                      animate__animated
-                      animate__fadeOutDown
-                      animate__faster
-                    ` }
-                    });
-                  }else {
+              } else {
+                // Si el producto no está en el carrito, se agrega
+                this.productsService.getProduct(producto_id).subscribe({
+                  next: (item) => {
+                    this.producto.set(item)
                     cart[user_cart].items.push({producto: item, quantity: this.cantidad()})
                     this.shoppingCartService.updateCart(this.user().id, cart[user_cart].items, new Date()).subscribe({
                       next: () => {
@@ -246,37 +197,12 @@ export class Tienda implements OnInit {
                       }
                     });
                   }
-                }
-              })
-            }
-          } else {
-            // Si el carrito no existe, se crea
-            this.productsService.getProduct(producto_id).subscribe({
-              next: (item) => {
-
-                if (item.stock < this.cantidad()){
-                  Swal.fire({
-                    toast: true,
-                    text: 'No existe stock suficiente para la cantidad de producto que deseas.',
-                    icon: 'error',
-                    showConfirmButton: false,
-                    position: "top-end",
-                    timer: 4000,
-                    background: '#f2f1ee',
-                    color: '#4b4b4c',
-                    timerProgressBar: true,
-                    showClass: { popup: `
-                      animate__animated
-                      animate__fadeInUp
-                      animate__faster
-                    ` },
-                    hideClass: { popup: `
-                      animate__animated
-                      animate__fadeOutDown
-                      animate__faster
-                    ` }
-                  });
-                }else{
+                })
+              }
+            } else {
+              // Si el carrito no existe, se crea
+              this.productsService.getProduct(producto_id).subscribe({
+                next: (item) => {
                   let shop_cart: ShoppingCart = {
                     id: this.user().id,
                     items: [
@@ -345,97 +271,96 @@ export class Tienda implements OnInit {
                       });
                     }
                   });
+                },
+                error: (error) => {
+                  console.log('Error al obtener el producto:', error)
+                  Swal.fire({
+                    toast: true,
+                    text: 'No se pudo agregar el producto. Por favor, inténtalo de nuevo más tarde.',
+                    icon: 'error',
+                    showConfirmButton: false,
+                    position: "top-end",
+                    timer: 4000,
+                    background: '#f2f1ee',
+                    color: '#4b4b4c',
+                    timerProgressBar: true,
+                    showClass: { popup: `
+                      animate__animated
+                      animate__fadeInUp
+                      animate__faster
+                    ` },
+                    hideClass: { popup: `
+                      animate__animated
+                      animate__fadeOutDown
+                      animate__faster
+                    ` }
+                  });
                 }
-              },
-              error: (error) => {
-                console.log('Error al obtener el producto:', error)
-                Swal.fire({
-                  toast: true,
-                  text: 'No se pudo agregar el producto. Por favor, inténtalo de nuevo más tarde.',
-                  icon: 'error',
-                  showConfirmButton: false,
-                  position: "top-end",
-                  timer: 4000,
-                  background: '#f2f1ee',
-                  color: '#4b4b4c',
-                  timerProgressBar: true,
-                  showClass: { popup: `
+              })
+            }
+          },
+          error: (error) => {
+            console.error('Error al obtener el carrito:', error);
+            Swal.fire({
+              toast: true,
+              text: 'No se pudo agregar el producto. Por favor, inténtalo de nuevo más tarde.',
+              icon: 'error',
+              showConfirmButton: false,
+              position: "top-end",
+              timer: 4000,
+              background: '#f2f1ee',
+              color: '#4b4b4c',
+              timerProgressBar: true,
+              showClass: { popup: `
                       animate__animated
                       animate__fadeInUp
                       animate__faster
                     ` },
-                  hideClass: { popup: `
+              hideClass: { popup: `
                       animate__animated
                       animate__fadeOutDown
                       animate__faster
                     ` }
-                });
-              }
-            })
+            });
           }
-        },
-        error: (error) => {
-          console.error('Error al obtener el carrito:', error);
-          Swal.fire({
-            toast: true,
-            text: 'No se pudo agregar el producto. Por favor, inténtalo de nuevo más tarde.',
-            icon: 'error',
-            showConfirmButton: false,
-            position: "top-end",
-            timer: 4000,
-            background: '#f2f1ee',
-            color: '#4b4b4c',
-            timerProgressBar: true,
-            showClass: { popup: `
+        });
+      }else {
+        Swal.fire({
+          title: 'Error',
+          text: 'Debes iniciar sesión para agregar productos al carrito',
+          icon: 'error',
+          background: '#252527',
+          color: '#f2f1ee',
+          cancelButtonColor: '#c10016',
+          confirmButtonColor: "#ff8a1c",
+          confirmButtonText: 'Iniciar Sesión',
+          showConfirmButton: true,
+          cancelButtonText: 'Crear Cuenta',
+          showCancelButton: true,
+          showClass: { popup: `
                       animate__animated
                       animate__fadeInUp
                       animate__faster
                     ` },
-            hideClass: { popup: `
+          hideClass: { popup: `
                       animate__animated
                       animate__fadeOutDown
                       animate__faster
                     ` }
-          });
-        }
-      });
-    }else {
-      Swal.fire({
-        title: 'Error',
-        text: 'Debes iniciar sesión para agregar productos al carrito',
-        icon: 'error',
-        background: '#252527',
-        color: '#f2f1ee',
-        cancelButtonColor: '#c10016',
-        confirmButtonColor: "#ff8a1c",
-        confirmButtonText: 'Iniciar Sesión',
-        showConfirmButton: true,
-        cancelButtonText: 'Crear Cuenta',
-        showCancelButton: true,
-        showClass: { popup: `
-                      animate__animated
-                      animate__fadeInUp
-                      animate__faster
-                    ` },
-        hideClass: { popup: `
-                      animate__animated
-                      animate__fadeOutDown
-                      animate__faster
-                    ` }
-      }).then(result => {
-        if (result.isConfirmed) {
-          this.router.navigate(['/sign-in']).then(() => {
-            window.location.reload();
-          });
-        } else if (result.isConfirmed) {
-          this.router.navigate(['/sign-up']).then(() => {
-            window.location.reload();
-          });
-        }else {
-          return
-        }
-      });
-    }
+        }).then(result => {
+          if (result.isConfirmed) {
+            this.router.navigate(['/sign-in']).then(() => {
+              window.location.reload();
+            });
+          } else if (result.isConfirmed) {
+            this.router.navigate(['/sign-up']).then(() => {
+              window.location.reload();
+            });
+          }else {
+            return
+          }
+        });
+      }
 
   }
 }
