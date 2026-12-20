@@ -21,7 +21,7 @@
                 <div class="d-none lg:d-flex justify-content-center align-items-center">
                   <p class="mb-0 text-center">{{item.quantity}} unidad(es)</p>
                 </div>
-                @if (item.quantity <= 0){
+                @if (item.producto.stock <= 0){
                   <div class="d-none md:d-flex justify-content-center align-items-center">
                     <p class="mb-0 text-center">Producto sin unidades</p>
                   </div>
