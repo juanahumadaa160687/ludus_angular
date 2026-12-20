@@ -1,0 +1,7 @@
+services:
+  ludus-angular:
+    build: .
+    container_name: ludus-angular
+    restart: unless-stopped
+    ports:
+      - "80:80"
