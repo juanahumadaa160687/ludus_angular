@@ -28,7 +28,7 @@
   }
 
   .menu{
-    background-color: transparent;
+    background-color: rgba(0, 0, 0, 0.6);
     z-index: 99999;
 
     width: 200px;

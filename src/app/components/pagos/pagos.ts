@@ -162,13 +162,20 @@ export class Pagos implements OnInit {
       next: () => {
         this.shoppingCartService.getCart().subscribe({
           next: cart => {
-            let productos: any;
+
+            let productos: any = [];
 
             let user_cart = cart.findIndex(d => d.id === this.usuario().id)
 
             cart[user_cart].items.forEach(v => {
               productos.push({category: v.producto.category, price: v.producto.price, quantity: v.quantity})
             })
+
+            cart[user_cart].items.map((item) => {
+              let stock = item.producto.stock - item.quantity
+              this.productsService.updateStock(item.producto.id, stock).subscribe()
+            })
+
             let newSale = {
               id: id,
               month: new Date().getMonth(),
@@ -176,19 +183,42 @@ export class Pagos implements OnInit {
               total: total,
               items: productos
             }
+
+            this.shoppingCartService.deleteCart(this.usuario().id).subscribe()
+
             this.salesService.createSale(newSale).subscribe({
-              error: err => {
-                console.log(err)
+              next: () => {
                 Swal.fire({
-                  icon: 'error',
-                  text: 'No se ha podido completar el pago, intente nuevamente.',
-                  toast: true,
-                  showConfirmButton: false,
-                  position: "top-end",
-                  timer: 4000,
-                  background: '#f2f1ee',
-                  color: '#4b4b4c',
-                  timerProgressBar: true,
+                  icon: "success",
+                  title: "Éxito",
+                  text: "Pago realizado correctamente, recibirá un correo de confirmación",
+                  background: '#252527',
+                  color: '#f2f1ee',
+                  confirmButtonColor: "#ff8a1c",
+                  confirmButtonText: 'Aceptar',
+                  showClass: { popup: `
+                        animate__animated
+                        animate__fadeInUp
+                        animate__faster
+                      ` },
+                  hideClass: { popup: `
+                        animate__animated
+                        animate__fadeOutDown
+                        animate__faster
+                      ` }
+                }).then(() => {
+                  this.router.navigate(['/home'])
+                })
+              },
+              error: err => {
+                Swal.fire({
+                  icon: "error",
+                  title: "Algo anda mal",
+                  text: "El pago no se realizó, intenta nuevamente",
+                  background: '#252527',
+                  color: '#f2f1ee',
+                  confirmButtonColor: "#ff8a1c",
+                  confirmButtonText: 'Aceptar',
                   showClass: { popup: `
                         animate__animated
                         animate__fadeInUp
@@ -201,40 +231,6 @@ export class Pagos implements OnInit {
                       ` }
                 })
               }
-            })
-          }
-        })
-      },
-      complete: () => {
-        Swal.fire({
-          icon: "success",
-          title: "Éxito",
-          text: "Pago realizado correctamente, recibirá un correo de confirmación",
-          background: '#252527',
-          color: '#f2f1ee',
-          confirmButtonColor: "#ff8a1c",
-          confirmButtonText: 'Aceptar',
-          showClass: { popup: `
-                        animate__animated
-                        animate__fadeInUp
-                        animate__faster
-                      ` },
-          hideClass: { popup: `
-                        animate__animated
-                        animate__fadeOutDown
-                        animate__faster
-                      ` }
-        }).then((result) => {
-          if (result.isConfirmed) {
-            productos.forEach(p => {
-              this.productsService.updateStock(p.producto.id, p.producto.stock - p.quantity).subscribe({
-                next: () => {}
-              })
-              this.shoppingCartService.deleteCart(this.usuario().id).subscribe({
-                next: () => {
-                  this.router.navigate(['/home']);
-                }
-              })
             })
           }
         })

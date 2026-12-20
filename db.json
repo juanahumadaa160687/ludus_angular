@@ -150,7 +150,7 @@
       "category": "juegos-cartas",
       "description": "Con estrategias más avanzadas y cartas poderosas adicionales, las nuevas barajas Combate Deluxe de JCC Pokémon ofrecen un paso adelante a los jugadores que están listos para un desafío. Cada baraja de 60 cartas contiene 3 cartas holográficas y todo lo que necesitas para ponerte a jugar de inmediato. ¡Que empiece el combate Deluxe!",
       "brand": "The Pokémon Company",
-      "stock": 17,
+      "stock": 12,
       "price": 24990,
       "sale": true,
       "discount": 10,
@@ -397,10 +397,10 @@
       "password": "iH8+W@~7wD",
       "role": "cliente",
       "image": "https://api.dicebear.com/10.x/pixelbot/svg?tags=animation&seed=e44e2ed9",
-      "is_logged": false,
+      "is_logged": true,
       "created_at": "2026-11-10T12:44:37.357Z",
       "updated_at": "2026-11-10T12:44:37.357Z",
-      "logged_at": "2026-12-15T00:29:13.017Z"
+      "logged_at": "2026-12-20T17:12:18.904Z"
     },
     {
       "id": "732e2705-3688-4375-8613-2f9cd325479d",
@@ -470,9 +470,40 @@
   "cart": [
     {
       "id": "e44e2ed9-df4b-427a-9620-aa3caa2e1b0c",
-      "items": [],
-      "created_at": "2026-12-15T00:29:23.178Z",
-      "updated_at": "2026-12-15T00:29:58.992Z"
+      "items": [
+        {
+          "producto": {
+            "id": "ce4f69bb-d4ce-4bec-bc12-3d3f033a4d8d",
+            "name": "El Señor de los Anillos: Aventura hacia el monte del destino",
+            "category": "juegos-mesa",
+            "description": "En El Señor de los Anillos: Aventura hacia el Monte del Destino, los jugadores siguen la historia del peligroso viaje de Frodo para destruir el Anillo Único en los fuegos del Monte del Destino. Está acompañado por su conocida Comunidad, encargada de protegerlo de los peligros que enfrentará en el camino.",
+            "brand": "Devir",
+            "stock": 14,
+            "price": 36990,
+            "sale": true,
+            "discount": 10,
+            "image": "lotr_aventura.webp"
+          },
+          "quantity": 1
+        },
+        {
+          "producto": {
+            "id": "fae621c9-43a4-413b-a3f3-bf893965b2ef",
+            "name": "Ark Nova",
+            "category": "juegos-mesa",
+            "description": "En Ark Nova, planearás y diseñarás un zoológico moderno y científicamente administrado. Con el objetivo final de ser propietario del establecimiento zoológico más exitoso, construirás recintos, albergarás animales y apoyarás proyectos de conservación en todo el mundo.",
+            "brand": "Devir",
+            "stock": 11,
+            "price": 81990,
+            "sale": true,
+            "discount": 20,
+            "image": "ark_nova.webp"
+          },
+          "quantity": 5
+        }
+      ],
+      "created_at": "2026-12-20T19:48:30.839Z",
+      "updated_at": "2026-12-20T19:49:01.033Z"
     }
   ],
   "cities": [
@@ -1014,6 +1045,216 @@
       },
       "estado": "Pagado",
       "created_at": "2026-12-15T01:15:15.595Z"
+    },
+    {
+      "id": "70397f51-3fd9-4279-a46d-cc9118356a38",
+      "valor": 442920,
+      "metodo_pago": "",
+      "user_id": "e44e2ed9-df4b-427a-9620-aa3caa2e1b0c",
+      "envio": {
+        "direccion": "2988 Melvin Way",
+        "comuna": "",
+        "region": "",
+        "empresa": "Retiro en Tienda",
+        "valor": 0
+      },
+      "estado": "Pagado",
+      "created_at": "2026-12-20T18:50:17.582Z"
+    },
+    {
+      "id": "42463db4-6db6-4668-bd5a-5abe08baf9bd",
+      "valor": 124950,
+      "metodo_pago": "",
+      "user_id": "e44e2ed9-df4b-427a-9620-aa3caa2e1b0c",
+      "envio": {
+        "direccion": "2988 Melvin Way",
+        "comuna": "",
+        "region": "",
+        "empresa": "Retiro en Tienda",
+        "valor": 0
+      },
+      "estado": "Pagado",
+      "created_at": "2026-12-20T18:57:41.569Z"
+    },
+    {
+      "id": "d1ba864c-8f8f-4546-a265-41efcaaf3e6f",
+      "valor": 124950,
+      "metodo_pago": "",
+      "user_id": "e44e2ed9-df4b-427a-9620-aa3caa2e1b0c",
+      "envio": {
+        "direccion": "2988 Melvin Way",
+        "comuna": "",
+        "region": "",
+        "empresa": "Retiro en Tienda",
+        "valor": 0
+      },
+      "estado": "Pagado",
+      "created_at": "2026-12-20T18:57:45.007Z"
+    },
+    {
+      "id": "201adc88-f441-48cb-b586-0090d4b73d82",
+      "valor": 124950,
+      "metodo_pago": "",
+      "user_id": "e44e2ed9-df4b-427a-9620-aa3caa2e1b0c",
+      "envio": {
+        "direccion": "2988 Melvin Way",
+        "comuna": "",
+        "region": "",
+        "empresa": "Retiro en Tienda",
+        "valor": 0
+      },
+      "estado": "Pagado",
+      "created_at": "2026-12-20T19:00:40.424Z"
+    },
+    {
+      "id": "3ccd7017-d39e-485d-b866-1f2750e2761c",
+      "valor": 124950,
+      "metodo_pago": "",
+      "user_id": "e44e2ed9-df4b-427a-9620-aa3caa2e1b0c",
+      "envio": {
+        "direccion": "2988 Melvin Way",
+        "comuna": "",
+        "region": "",
+        "empresa": "Retiro en Tienda",
+        "valor": 0
+      },
+      "estado": "Pagado",
+      "created_at": "2026-12-20T19:07:04.488Z"
+    },
+    {
+      "id": "0d940d1e-c725-44d5-8dbd-7d8ad2ba5bec",
+      "valor": 0,
+      "metodo_pago": "",
+      "user_id": "e44e2ed9-df4b-427a-9620-aa3caa2e1b0c",
+      "envio": {
+        "direccion": "2988 Melvin Way",
+        "comuna": "",
+        "region": "",
+        "empresa": "Starken",
+        "valor": 8000
+      },
+      "estado": "Pagado",
+      "created_at": "2026-12-20T19:14:19.268Z"
+    },
+    {
+      "id": "fcd09f25-8735-406e-8fd6-75d17cdd7121",
+      "valor": 124950,
+      "metodo_pago": "",
+      "user_id": "e44e2ed9-df4b-427a-9620-aa3caa2e1b0c",
+      "envio": {
+        "direccion": "2988 Melvin Way",
+        "comuna": "",
+        "region": "",
+        "empresa": "Retiro en Tienda",
+        "valor": 0
+      },
+      "estado": "Pagado",
+      "created_at": "2026-12-20T19:14:53.750Z"
+    },
+    {
+      "id": "eb53d655-5462-4ec3-9d88-e0e77935de1e",
+      "valor": 124950,
+      "metodo_pago": "",
+      "user_id": "e44e2ed9-df4b-427a-9620-aa3caa2e1b0c",
+      "envio": {
+        "direccion": "2988 Melvin Way",
+        "comuna": "",
+        "region": "",
+        "empresa": "Retiro en Tienda",
+        "valor": 0
+      },
+      "estado": "Pagado",
+      "created_at": "2026-12-20T19:18:07.183Z"
+    },
+    {
+      "id": "173c8570-0161-44e5-913d-86b8f183acd8",
+      "valor": 124950,
+      "metodo_pago": "",
+      "user_id": "e44e2ed9-df4b-427a-9620-aa3caa2e1b0c",
+      "envio": {
+        "direccion": "2988 Melvin Way",
+        "comuna": "",
+        "region": "",
+        "empresa": "Retiro en Tienda",
+        "valor": 0
+      },
+      "estado": "Pagado",
+      "created_at": "2026-12-20T19:20:02.992Z"
+    },
+    {
+      "id": "17904c31-13d3-4d68-be56-030d2d859975",
+      "valor": 124950,
+      "metodo_pago": "",
+      "user_id": "e44e2ed9-df4b-427a-9620-aa3caa2e1b0c",
+      "envio": {
+        "direccion": "2988 Melvin Way",
+        "comuna": "",
+        "region": "",
+        "empresa": "Retiro en Tienda",
+        "valor": 0
+      },
+      "estado": "Pagado",
+      "created_at": "2026-12-20T19:22:33.050Z"
+    },
+    {
+      "id": "bd871205-fe1c-489a-b2ad-9f5e6f79646e",
+      "valor": 124950,
+      "metodo_pago": "",
+      "user_id": "e44e2ed9-df4b-427a-9620-aa3caa2e1b0c",
+      "envio": {
+        "direccion": "2988 Melvin Way",
+        "comuna": "",
+        "region": "",
+        "empresa": "Chilexpress",
+        "valor": 10500
+      },
+      "estado": "Pagado",
+      "created_at": "2026-12-20T19:27:53.693Z"
+    },
+    {
+      "id": "3c3566cd-cb32-48f5-b533-b9c43ae5f824",
+      "valor": 124950,
+      "metodo_pago": "",
+      "user_id": "e44e2ed9-df4b-427a-9620-aa3caa2e1b0c",
+      "envio": {
+        "direccion": "2988 Melvin Way",
+        "comuna": "",
+        "region": "",
+        "empresa": "Bluexpress",
+        "valor": 12500
+      },
+      "estado": "Pagado",
+      "created_at": "2026-12-20T19:29:28.750Z"
+    },
+    {
+      "id": "9d87d07e-3516-43f5-b01e-d9f9f0835490",
+      "valor": 124950,
+      "metodo_pago": "",
+      "user_id": "e44e2ed9-df4b-427a-9620-aa3caa2e1b0c",
+      "envio": {
+        "direccion": "2988 Melvin Way",
+        "comuna": "",
+        "region": "",
+        "empresa": "Retiro en Tienda",
+        "valor": 0
+      },
+      "estado": "Pagado",
+      "created_at": "2026-12-20T19:30:47.004Z"
+    },
+    {
+      "id": "1401da27-dc1e-45ea-a09a-605ddfd68030",
+      "valor": 0,
+      "metodo_pago": "",
+      "user_id": "e44e2ed9-df4b-427a-9620-aa3caa2e1b0c",
+      "envio": {
+        "direccion": "2988 Melvin Way",
+        "comuna": "",
+        "region": "",
+        "empresa": "Retiro en Tienda",
+        "valor": 0
+      },
+      "estado": "Pagado",
+      "created_at": "2026-12-20T19:33:49.568Z"
     }
   ],
   "sales": [
@@ -1302,6 +1543,110 @@
           "category": "accesorios",
           "price": 32990,
           "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "fcd09f25-8735-406e-8fd6-75d17cdd7121",
+      "month": 11,
+      "year": 2026,
+      "total": 124950,
+      "items": [
+        {
+          "category": "juegos-cartas",
+          "price": 24990,
+          "quantity": 5
+        }
+      ]
+    },
+    {
+      "id": "eb53d655-5462-4ec3-9d88-e0e77935de1e",
+      "month": 11,
+      "year": 2026,
+      "total": 124950,
+      "items": [
+        {
+          "category": "juegos-cartas",
+          "price": 24990,
+          "quantity": 5
+        }
+      ]
+    },
+    {
+      "id": "173c8570-0161-44e5-913d-86b8f183acd8",
+      "month": 11,
+      "year": 2026,
+      "total": 124950,
+      "items": [
+        {
+          "category": "juegos-cartas",
+          "price": 24990,
+          "quantity": 5
+        }
+      ]
+    },
+    {
+      "id": "17904c31-13d3-4d68-be56-030d2d859975",
+      "month": 11,
+      "year": 2026,
+      "total": 124950,
+      "items": [
+        {
+          "category": "juegos-cartas",
+          "price": 24990,
+          "quantity": 5
+        }
+      ]
+    },
+    {
+      "id": "bd871205-fe1c-489a-b2ad-9f5e6f79646e",
+      "month": 11,
+      "year": 2026,
+      "total": 124950,
+      "items": [
+        {
+          "category": "juegos-cartas",
+          "price": 24990,
+          "quantity": 5
+        }
+      ]
+    },
+    {
+      "id": "3c3566cd-cb32-48f5-b533-b9c43ae5f824",
+      "month": 11,
+      "year": 2026,
+      "total": 124950,
+      "items": [
+        {
+          "category": "juegos-cartas",
+          "price": 24990,
+          "quantity": 5
+        }
+      ]
+    },
+    {
+      "id": "9d87d07e-3516-43f5-b01e-d9f9f0835490",
+      "month": 11,
+      "year": 2026,
+      "total": 124950,
+      "items": [
+        {
+          "category": "juegos-cartas",
+          "price": 24990,
+          "quantity": 5
+        }
+      ]
+    },
+    {
+      "id": "1401da27-dc1e-45ea-a09a-605ddfd68030",
+      "month": 11,
+      "year": 2026,
+      "total": 0,
+      "items": [
+        {
+          "category": "juegos-cartas",
+          "price": 24990,
+          "quantity": 5
         }
       ]
     }

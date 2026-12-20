@@ -53,7 +53,7 @@ export class Cart {
 
   value: any[] = []
 
-  constructor(private usersService: UsersService, private shoppingCartService: ShoppingCartService, private router: Router) {}
+  constructor(private usersService: UsersService, private shoppingCartService: ShoppingCartService, private router: Router, private productsService: ProductsService) {}
 
   ngOnInit() {
     this.usersService.getLoggedUser().subscribe({
@@ -76,7 +76,6 @@ export class Cart {
           })
         }else {
           this.usuario.set(user[0]);
-          console.log(this.usuario());
         }
       }
     })
@@ -167,21 +166,46 @@ export class Cart {
    * @params Requiere del identificador del producto
    */
   onChange(id: string){
-    this.shoppingCartService.getCart().subscribe({
-      next: data => {
-        let index = this.cart().items.findIndex((producto: any) => producto.producto.id === id);
 
-        this.cart().items[index].quantity = this.value[index].cantidad
+    let index = this.cart().items.findIndex((producto: any) => producto.producto.id === id);
 
-        this.value[index].cantidad = this.cart().items[index].quantity
+    let nuevo_stock = this.cart().items[index].producto.stock - this.value[index].cantidad;
 
-        this.shoppingCartService.updateCart(this.usuario().id, this.cart().items, new Date()).subscribe({
-          next: () => {
-            this.calcularSubtotal()
-            this.loadItems()
-          }
-        })
-      }
-    })
+    if (nuevo_stock <= 0) {
+
+      Swal.fire({
+        toast: true,
+        text: 'El producto no tiene stock suficiente.',
+        icon: 'error',
+        showConfirmButton: false,
+        position: "top-end",
+        timer: 4000,
+        background: '#f2f1ee',
+        color: '#4b4b4c',
+        timerProgressBar: true,
+        showClass: {
+          popup: `
+                      animate__animated
+                      animate__fadeInUp
+                      animate__faster
+                    `
+        },
+        hideClass: {
+          popup: `
+                      animate__animated
+                      animate__fadeOutDown
+                      animate__faster
+                    `
+        }
+      })
+    }else{
+      this.cart().items[index].quantity = this.value[index].cantidad
+      this.shoppingCartService.updateCart(this.usuario().id, this.cart().items, new Date()).subscribe({
+        next: () => {
+          this.calcularSubtotal()
+          this.loadItems()
+        }
+      })
+    }
   }
 }

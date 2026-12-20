@@ -67,6 +67,6 @@ export class ProductsService {
    *@params el identificador del producto (string) y el nuevo stock (number)
    */
   updateStock(id: string, stock: number): Observable<any> {
-    return this.httpClient.patch(`${this.productsUrl}/${id}`, stock, this.httpOptions);
+    return this.httpClient.patch(`${this.productsUrl}/${id}`, {stock}, this.httpOptions);
   }
 }

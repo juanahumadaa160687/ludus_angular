@@ -21,9 +21,15 @@
                 <div class="d-none lg:d-flex justify-content-center align-items-center">
                   <p class="mb-0 text-center">{{item.quantity}} unidad(es)</p>
                 </div>
-                <div class="d-none md:d-flex justify-content-center align-items-center">
-                  <input class="form-control" type="number" [(ngModel)]="value[index].cantidad" [name]="index.toString()" [id]="index.toString()" (change)="onChange(item.producto.id)">
-                </div>
+                @if (item.quantity <= 0){
+                  <div class="d-none md:d-flex justify-content-center align-items-center">
+                    <p class="mb-0 text-center">Producto sin unidades</p>
+                  </div>
+                } @else {
+                  <div class="d-none md:d-flex justify-content-center align-items-center">
+                    <input class="form-control" type="number" [(ngModel)]="value[index].cantidad" [name]="index.toString()" [id]="index.toString()" (change)="onChange(item.producto.id)">
+                  </div>
+                }
                 <div class="d-flex justify-content-center align-items-center">
                   <h5 class="mb-0 text-center">{{currency_format.format(item.producto.price * item.quantity)}}</h5>
                 </div>
@@ -55,6 +61,7 @@
         <h4>Subtotal {{currency_format.format(subtotal())}}</h4>
       </div>
       <div class="d-flex flex-column md:flex-row-reverse align-items-end gap-4 mt-8">
+
         <button class="cta-button" routerLink="/payment">Continuar</button>
         <button class="primary-button" routerLink="/tienda">Seguir Comprando</button>
       </div>

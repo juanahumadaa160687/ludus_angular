@@ -81,6 +81,7 @@ export class Accesorios implements OnInit {
   * @param recibe como parámetro una variable de tipo string que es el identificador del producto
   */
   addAccessoryToCart(id: string){
+
     if(this.usuario()) {
       this.shoppingCartService.getCart().subscribe({
         next: (cart) => {
@@ -92,58 +93,209 @@ export class Accesorios implements OnInit {
             const existingItemIndex = cart[user_cart].items.findIndex(item => item.producto.id === id);
             if (existingItemIndex !== -1) {
               // Si el producto ya está en el carrito, actualizamos la cantidad
-              cart[user_cart].items[existingItemIndex].quantity += this.cantidad();
-              this.shoppingCartService.updateCart(this.usuario().id, cart[user_cart].items, new Date()).subscribe({
-                next: () => {
-                  Swal.fire({
-                    title: 'Éxito',
-                    text: 'Producto agregado al carrito',
-                    icon: 'success',
-                    confirmButtonText: 'Ir al carrito',
-                    background: '#252527',
-                    color: '#f2f1ee',
-                    cancelButtonColor: '#cebbab',
-                    confirmButtonColor: "#ff8a1c",
-                    cancelButtonText: 'Seguir Comprando',
-                    showClass: { popup: `
-                        animate__animated
-                        animate__fadeInUp
-                        animate__faster
-                      ` },
-                    hideClass: { popup: `
-                        animate__animated
-                        animate__fadeOutDown
-                        animate__faster
-                      ` }
-                  }).then((result) => {
-                    if(result.isConfirmed) {
-                      this.router.navigate(['/cart']).then(() => {
-                        window.location.reload();
-                      });
-                    }else {
-                      return
-                    }
-                  });
-                }
-              })
+              cart[user_cart].items[existingItemIndex].quantity = this.cantidad();
+
+              if (cart[user_cart].items[existingItemIndex].producto.stock < this.cantidad()) {
+                Swal.fire({
+                  toast: true,
+                  text: 'No existe stock suficiente para la cantidad de producto que deseas.',
+                  icon: 'error',
+                  showConfirmButton: false,
+                  position: "top-end",
+                  timer: 4000,
+                  background: '#f2f1ee',
+                  color: '#4b4b4c',
+                  timerProgressBar: true,
+                  showClass: { popup: `
+                      animate__animated
+                      animate__fadeInUp
+                      animate__faster
+                    ` },
+                  hideClass: { popup: `
+                      animate__animated
+                      animate__fadeOutDown
+                      animate__faster
+                    ` }
+                });
+              }else {
+                this.shoppingCartService.updateCart(this.usuario().id, cart[user_cart].items, new Date()).subscribe({
+                  next: () => {
+                    Swal.fire({
+                      title: 'Éxito',
+                      text: 'Producto agregado al carrito',
+                      icon: 'success',
+                      showConfirmButton: true,
+                      confirmButtonText: 'Ir al Carrito',
+                      showCancelButton: true,
+                      cancelButtonText: 'Seguir Comprando',
+                      background: '#252527',
+                      color: '#f2f1ee',
+                      cancelButtonColor: '#c10016',
+                      confirmButtonColor: "#ff8a1c",
+                      showClass: { popup: `
+                      animate__animated
+                      animate__fadeInUp
+                      animate__faster
+                    ` },
+                      hideClass: { popup: `
+                      animate__animated
+                      animate__fadeOutDown
+                      animate__faster
+                    ` }
+                    }).then((result) => {
+                      if(result.isConfirmed) {
+                        this.router.navigate(['/cart']).then(() => {
+                          window.location.reload();
+                        });
+                      }else {
+                        return
+                      }
+                    });
+                  }
+                })
+              }
             } else {
-              // Si el producto no está en el carrito, lo agregamos
+              // Si el producto no está en el carrito, se agrega
               this.productsService.getProduct(id).subscribe({
                 next: (item) => {
                   this.producto.set(item)
-                  cart[user_cart].items.push({producto: item, quantity: this.cantidad()})
-                  this.shoppingCartService.updateCart(this.usuario().id, cart[user_cart].items, new Date()).subscribe({
+
+                  if (this.producto().stock < this.cantidad()) {
+                    Swal.fire({
+                      toast: true,
+                      text: 'No existe stock suficiente para la cantidad de producto que deseas.',
+                      icon: 'error',
+                      showConfirmButton: false,
+                      position: "top-end",
+                      timer: 4000,
+                      background: '#f2f1ee',
+                      color: '#4b4b4c',
+                      timerProgressBar: true,
+                      showClass: { popup: `
+                      animate__animated
+                      animate__fadeInUp
+                      animate__faster
+                    ` },
+                      hideClass: { popup: `
+                      animate__animated
+                      animate__fadeOutDown
+                      animate__faster
+                    ` }
+                    });
+                  }else {
+                    cart[user_cart].items.push({producto: item, quantity: this.cantidad()})
+                    this.shoppingCartService.updateCart(this.usuario().id, cart[user_cart].items, new Date()).subscribe({
+                      next: () => {
+                        Swal.fire({
+                          title: 'Éxito',
+                          text: 'Producto agregado al carrito',
+                          icon: 'success',
+                          showConfirmButton: true,
+                          confirmButtonText: 'Ir al Carrito',
+                          showCancelButton: true,
+                          cancelButtonText: 'Seguir Comprando',
+                          background: '#252527',
+                          color: '#f2f1ee',
+                          cancelButtonColor: '#c10016',
+                          confirmButtonColor: "#ff8a1c",
+                          showClass: { popup: `
+                          animate__animated
+                          animate__fadeInUp
+                          animate__faster
+                        ` },
+                          hideClass: { popup: `
+                          animate__animated
+                          animate__fadeOutDown
+                          animate__faster
+                        ` }
+                        }).then((result) => {
+                          if(result.isConfirmed) {
+                            this.router.navigate(['/cart']).then(() => {
+                              window.location.reload();
+                            })
+                          }
+                        });
+                      },
+                      error: (error) => {
+                        console.error('Error al actualizar el carrito:', error);
+                        Swal.fire({
+                          toast: true,
+                          text: 'No se pudo agregar el producto. Por favor, inténtalo de nuevo más tarde.',
+                          icon: 'error',
+                          showConfirmButton: false,
+                          position: "top-end",
+                          timer: 4000,
+                          background: '#f2f1ee',
+                          color: '#4b4b4c',
+                          timerProgressBar: true,
+                          showClass: { popup: `
+                          animate__animated
+                          animate__fadeInUp
+                          animate__faster
+                        ` },
+                          hideClass: { popup: `
+                          animate__animated
+                          animate__fadeOutDown
+                          animate__faster
+                        ` }
+                        });
+                      }
+                    });
+                  }
+                }
+              })
+            }
+          } else {
+            // Si el carrito no existe, se crea
+            this.productsService.getProduct(id).subscribe({
+              next: (item) => {
+
+                if (item.stock < this.cantidad()){
+                  Swal.fire({
+                    toast: true,
+                    text: 'No existe stock suficiente para la cantidad de producto que deseas.',
+                    icon: 'error',
+                    showConfirmButton: false,
+                    position: "top-end",
+                    timer: 4000,
+                    background: '#f2f1ee',
+                    color: '#4b4b4c',
+                    timerProgressBar: true,
+                    showClass: { popup: `
+                      animate__animated
+                      animate__fadeInUp
+                      animate__faster
+                    ` },
+                    hideClass: { popup: `
+                      animate__animated
+                      animate__fadeOutDown
+                      animate__faster
+                    ` }
+                  });
+                }else{
+                  let shop_cart: ShoppingCart = {
+                    id: this.usuario().id,
+                    items: [
+                      {
+                        producto: item,
+                        quantity: this.cantidad()
+                      }
+                    ],
+                    created_at: new Date(),
+                    updated_at: new Date(),
+                  }
+                  this.shoppingCartService.createCart(shop_cart).subscribe({
                     next: () => {
                       Swal.fire({
                         title: 'Éxito',
                         text: 'Producto agregado al carrito',
                         icon: 'success',
                         confirmButtonText: 'Ir al carrito',
+                        cancelButtonText: 'Seguir Comprando',
                         background: '#252527',
                         color: '#f2f1ee',
-                        cancelButtonColor: '#cebbab',
+                        cancelButtonColor: '#c10016',
                         confirmButtonColor: "#ff8a1c",
-                        cancelButtonText: 'Seguir Comprando',
                         showClass: { popup: `
                         animate__animated
                         animate__fadeInUp
@@ -165,15 +317,16 @@ export class Accesorios implements OnInit {
                       });
                     },
                     error: (error) => {
-                      console.error('Error al actualizar el carrito:', error);
+                      console.error('Error al crear el carrito:', error);
                       Swal.fire({
-                        title: 'Error',
+                        toast: true,
                         text: 'No se pudo el producto. Por favor, inténtalo de nuevo más tarde.',
                         icon: 'error',
                         showConfirmButton: false,
-                        background: '#252527',
-                        color: '#f2f1ee',
-                        timer: 3000,
+                        position: "top-end",
+                        timer: 4000,
+                        background: '#f2f1ee',
+                        color: '#4b4b4c',
                         timerProgressBar: true,
                         showClass: { popup: `
                         animate__animated
@@ -189,101 +342,29 @@ export class Accesorios implements OnInit {
                     }
                   });
                 }
-              })
-            }
-          } else {
-            // Si el carrito no existe, lo creamos
-            this.productsService.getProduct(id).subscribe({
-              next: (item) => {
-                let shop_cart: ShoppingCart = {
-                  id: this.usuario().id,
-                  items: [
-                    {
-                      producto: item,
-                      quantity: this.cantidad()
-                    }
-                  ],
-                  created_at: new Date(),
-                  updated_at: new Date()
-                }
-                this.shoppingCartService.createCart(shop_cart).subscribe({
-                  next: () => {
-                    Swal.fire({
-                      title: 'Éxito',
-                      text: 'Producto agregado al carrito',
-                      icon: 'success',
-                      background: '#252527',
-                      color: '#f2f1ee',
-                      cancelButtonColor: '#cebbab',
-                      confirmButtonColor: "#ff8a1c",
-                      confirmButtonText: 'Ir al carrito',
-                      cancelButtonText: 'Seguir Comprando',
-                      showClass: { popup: `
-                        animate__animated
-                        animate__fadeInUp
-                        animate__faster
-                      ` },
-                      hideClass: { popup: `
-                        animate__animated
-                        animate__fadeOutDown
-                        animate__faster
-                      ` }
-                    }).then((result) => {
-                      if(result.isConfirmed) {
-                        this.router.navigate(['/cart']).then(() => {
-                          window.location.reload();
-                        });
-                      }else {
-                        return
-                      }
-                    });
-                  },
-                  error: (error) => {
-                    console.error('Error al crear el carrito:', error);
-                    Swal.fire({
-                      text: 'No se pudo el producto. Por favor, inténtalo de nuevo más tarde.',
-                      icon: 'error',
-                      toast: true,
-                      position: "top-end",
-                      timer: 4000,
-                      background: '#f2f1ee',
-                      color: '#4b4b4c',
-                      timerProgressBar: true,
-                      showClass: { popup: `
-                        animate__animated
-                        animate__fadeInUp
-                        animate__faster
-                      ` },
-                      hideClass: { popup: `
-                        animate__animated
-                        animate__fadeOutDown
-                        animate__faster
-                      ` }
-                    });
-                  }
-                });
               },
               error: (error) => {
                 console.log('Error al obtener el producto:', error)
                 Swal.fire({
-                  text: 'No se pudo el producto. Por favor, inténtalo de nuevo más tarde.',
-                  icon: 'error',
                   toast: true,
+                  text: 'No se pudo agregar el producto. Por favor, inténtalo de nuevo más tarde.',
+                  icon: 'error',
+                  showConfirmButton: false,
                   position: "top-end",
                   timer: 4000,
                   background: '#f2f1ee',
                   color: '#4b4b4c',
                   timerProgressBar: true,
                   showClass: { popup: `
-                        animate__animated
-                        animate__fadeInUp
-                        animate__faster
-                      ` },
+                      animate__animated
+                      animate__fadeInUp
+                      animate__faster
+                    ` },
                   hideClass: { popup: `
-                        animate__animated
-                        animate__fadeOutDown
-                        animate__faster
-                      ` }
+                      animate__animated
+                      animate__fadeOutDown
+                      animate__faster
+                    ` }
                 });
               }
             })
@@ -292,9 +373,9 @@ export class Accesorios implements OnInit {
         error: (error) => {
           console.error('Error al obtener el carrito:', error);
           Swal.fire({
-            text: 'No se pudo el producto. Por favor, inténtalo de nuevo más tarde.',
-            icon: 'error',
             toast: true,
+            text: 'No se pudo agregar el producto. Por favor, inténtalo de nuevo más tarde.',
+            icon: 'error',
             showConfirmButton: false,
             position: "top-end",
             timer: 4000,
@@ -302,15 +383,15 @@ export class Accesorios implements OnInit {
             color: '#4b4b4c',
             timerProgressBar: true,
             showClass: { popup: `
-                        animate__animated
-                        animate__fadeInUp
-                        animate__faster
-                      ` },
+                      animate__animated
+                      animate__fadeInUp
+                      animate__faster
+                    ` },
             hideClass: { popup: `
-                        animate__animated
-                        animate__fadeOutDown
-                        animate__faster
-                      ` }
+                      animate__animated
+                      animate__fadeOutDown
+                      animate__faster
+                    ` }
           });
         }
       });
@@ -321,7 +402,7 @@ export class Accesorios implements OnInit {
         icon: 'error',
         background: '#252527',
         color: '#f2f1ee',
-        cancelButtonColor: '#cebbab',
+        cancelButtonColor: '#c10016',
         confirmButtonColor: "#ff8a1c",
         confirmButtonText: 'Iniciar Sesión',
         showConfirmButton: true,
@@ -351,5 +432,6 @@ export class Accesorios implements OnInit {
         }
       });
     }
+
   }
 }
