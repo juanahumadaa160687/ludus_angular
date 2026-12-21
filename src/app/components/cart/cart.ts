@@ -1,13 +1,9 @@
-import {ChangeDetectorRef, Component, signal} from '@angular/core';
+import {Component, signal} from '@angular/core';
 import {Router, RouterLink, RouterOutlet} from '@angular/router';
 import {
-  FormArray,
-  FormBuilder,
-  FormControl,
   FormGroup,
   FormsModule,
-  ReactiveFormsModule,
-  Validators
+  ReactiveFormsModule
 } from '@angular/forms';
 import {ShoppingCart} from '../../models/ShoppingCart';
 import {ShoppingCartService} from '../../services/shopping-cart/shopping-cart-service';
@@ -53,7 +49,7 @@ export class Cart {
 
   value: any[] = []
 
-  constructor(private usersService: UsersService, private shoppingCartService: ShoppingCartService, private router: Router, private productsService: ProductsService) {}
+  constructor(private usersService: UsersService, private shoppingCartService: ShoppingCartService, private router: Router) {}
 
   ngOnInit() {
     this.usersService.getLoggedUser().subscribe({
@@ -89,22 +85,24 @@ export class Cart {
     this.shoppingCartService.getCart().subscribe({
       next: data => {
 
-        let user_cart = data.findIndex(index => index.id === this.usuario().id)
+        let user_cart = data.findIndex((index) => index.id === this.usuario().id);
+
         this.cart.set(data[user_cart] || []);
 
         let items: any[] = [];
 
         if (!data[user_cart]) {
           this.loading.set(false);
-          this.cart_items.set(items)
-        }else {
+          this.cart_items.set(items);
+        } else {
           data[user_cart].items.forEach((product, index) => {
             items.push(product);
-            this.value.push({index: index, cantidad: product.quantity});
-          })
-          this.cart_items.set(items)
+            this.value.push({ index: index, cantidad: product.quantity });
+          });
+          this.cart_items.set(items);
           this.loading.set(false);
         }
+
       },
       error: (error: any) => {
         console.log("Error al cargar los productos:", error);
@@ -148,13 +146,15 @@ export class Cart {
         this.cart().items.splice(producto, 1)
         this.shoppingCartService.updateCart(this.usuario().id, this.cart().items, new Date()).subscribe({
           next: () => {
-            window.location.reload()
+            this.loadItems()
+            this.calcularSubtotal()
           }
         })
       } else {
         this.shoppingCartService.updateCart(this.usuario().id, this.cart().items, new Date()).subscribe({
           next: () => {
-            window.location.reload()
+            this.loadItems()
+            this.calcularSubtotal()
           }
         })
       }

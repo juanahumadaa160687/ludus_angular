@@ -123,7 +123,6 @@ export class JuegosMesa {
                   }).then((result) => {
                     if(result.isConfirmed) {
                       this.router.navigate(['/cart']).then(() => {
-                        window.location.reload();
                       });
                     }else {
                       return
@@ -135,6 +134,7 @@ export class JuegosMesa {
               // Si el producto no está en el carrito, lo agregamos
               this.productsService.getProduct(id).subscribe({
                 next: (item) => {
+
                   this.producto.set(item)
                   cart[user_cart].items.push({producto: item, quantity: this.cantidad()})
                   this.shoppingCartService.updateCart(this.user().id, cart[user_cart].items, new Date()).subscribe({
@@ -162,7 +162,6 @@ export class JuegosMesa {
                       }).then((result) => {
                         if(result.isConfirmed) {
                           this.router.navigate(['/cart']).then(() => {
-                            window.location.reload();
                           });
                         }else {
                           return
@@ -236,7 +235,6 @@ export class JuegosMesa {
                     }).then((result) => {
                       if(result.isConfirmed) {
                         this.router.navigate(['/cart']).then(() => {
-                          window.location.reload();
                         });
                       }else {
                         return
@@ -344,11 +342,9 @@ export class JuegosMesa {
       }).then(result => {
         if (result.isConfirmed) {
           this.router.navigate(['/sign-in']).then(() => {
-            window.location.reload();
           });
         } else if (result.isConfirmed) {
           this.router.navigate(['/sign-up']).then(() => {
-            window.location.reload();
           });
         }else {
           return

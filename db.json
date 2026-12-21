@@ -484,41 +484,11 @@
             "discount": 20,
             "image": "ark_nova.webp"
           },
-          "quantity": 3
-        },
-        {
-          "producto": {
-            "id": "ca622073-2b1c-4cdc-a90c-07e938d262eb",
-            "name": "El Resurgir del Dragón: Ecos de Tiranía",
-            "category": "juegos-rol",
-            "description": "Cientos de metros bajo la superficie, en las profundidades de Vajra, antiguos peligros amenazan con desatarse. Una conspiración se ha puesto en marcha, y sus agentes recorren los túneles en busca de una antigua ciudad subterránea, ahora ocupada por los peligrosos duérgar. Si alguien no pone fin al conflicto, pronto toda la región se sumirá en el caos.",
-            "brand": "Nosolorol",
-            "stock": 6,
-            "price": 9990,
-            "sale": true,
-            "discount": 20,
-            "image": "ecos_tirania.webp"
-          },
-          "quantity": 1
-        },
-        {
-          "producto": {
-            "id": "8bb3600e-8451-4a0d-ab97-dc3dde589440",
-            "name": "Pokemon TCG: Baraja de Combate Deluxe Ninetales",
-            "category": "juegos-cartas",
-            "description": "Con estrategias más avanzadas y cartas poderosas adicionales, las nuevas barajas Combate Deluxe de JCC Pokémon ofrecen un paso adelante a los jugadores que están listos para un desafío. Cada baraja de 60 cartas contiene 3 cartas holográficas y todo lo que necesitas para ponerte a jugar de inmediato. ¡Que empiece el combate Deluxe!",
-            "brand": "The Pokémon Company",
-            "stock": 12,
-            "price": 24990,
-            "sale": true,
-            "discount": 10,
-            "image": "pokemon_ninetales.webp"
-          },
           "quantity": 1
         }
       ],
-      "created_at": "2026-12-20T19:48:30.839Z",
-      "updated_at": "2026-12-20T20:17:10.447Z"
+      "created_at": "2026-12-20T23:36:35.925Z",
+      "updated_at": "2026-12-20T23:57:07.883Z"
     }
   ],
   "cities": [

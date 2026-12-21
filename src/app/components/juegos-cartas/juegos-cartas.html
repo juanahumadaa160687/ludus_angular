@@ -66,7 +66,11 @@
                   </form>
                 </div>
                 <div class="d-flex justify-content-end">
-                  <button class="buy-button btn-solid" (click)="addToCart(producto.id)"><i class="bi bi-cart4"></i></button>
+                  @if (producto.stock === 0) {
+                    <button class="buy-button btn-solid" (click)="addToCart(producto.id)" disabled><i class="bi bi-cart4"></i></button>
+                  }@else {
+                    <button class="buy-button btn-solid" (click)="addToCart(producto.id)"><i class="bi bi-cart4"></i></button>
+                  }
                 </div>
               </div>
             </div>

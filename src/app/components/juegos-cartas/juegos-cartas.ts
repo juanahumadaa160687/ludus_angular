@@ -124,7 +124,6 @@ export class JuegosCartas implements OnInit {
                   }).then((result) => {
                     if(result.isConfirmed) {
                       this.router.navigate(['/cart']).then(() => {
-                        window.location.reload();
                       });
                     }else {
                       return
@@ -163,7 +162,6 @@ export class JuegosCartas implements OnInit {
                       }).then((result) => {
                         if(result.isConfirmed) {
                           this.router.navigate(['/cart']).then(() => {
-                            window.location.reload();
                           });
                         }else {
                           return
@@ -237,7 +235,6 @@ export class JuegosCartas implements OnInit {
                     }).then((result) => {
                       if(result.isConfirmed) {
                         this.router.navigate(['/cart']).then(() => {
-                          window.location.reload();
                         });
                       }else {
                         return
@@ -345,11 +342,9 @@ export class JuegosCartas implements OnInit {
       }).then(result => {
         if (result.isConfirmed) {
           this.router.navigate(['/sign-in']).then(() => {
-            window.location.reload();
           });
         } else if (result.isConfirmed) {
           this.router.navigate(['/sign-up']).then(() => {
-            window.location.reload();
           });
         }else {
           return
