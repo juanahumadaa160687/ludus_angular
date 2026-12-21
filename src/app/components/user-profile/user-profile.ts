@@ -67,7 +67,7 @@ export class UserProfile implements OnInit {
         this.pedidos.set(user)
         let data: any[] = [];
         user.forEach(u => {
-          data.push({id: u.id, fecha: `${new Date(u.created_at).getDay()}-${new Date(u.created_at).getMonth()}-${new Date(u.created_at).getFullYear()}`, valor: this.currency_format.format(u.valor), estado: u.estado})
+          data.push({id: u.id, fecha: new Date(u.created_at), valor: this.currency_format.format(u.valor), estado: u.estado})
         })
 
         let table = new Tabulator("#pedidos-table", {
